@@ -70,7 +70,7 @@ public:
     bool acquireConnectedCalcParent(frm::BaseProcAccessor* accessor) const;
     bool acquireConnectedCalcChild(frm::BaseProcAccessor* accessor) const;
     bool hasConnectedCalcParent() const;
-    bool checkFlag2B() const;
+    bool isInvisible() const;
 
     bool deleteLater(frm::BaseProc::DeleteReason reason) const;
     bool fadeoutDelete(frm::BaseProc::DeleteReason reason) const;
@@ -78,10 +78,10 @@ public:
     bool wakeUp(frm::BaseProc::SleepWakeReason reason) const;
     bool wakeUpWithProperties(int x, const sead::Matrix34f& mtx, const sead::Vector3f& vel,
                               const sead::Vector3f& ang_vel, const sead::Vector3f& scale,
-                              bool is_life_infinite, int i, int life) const;
+                              bool keep_life, int i, int life) const;
     bool wakeUpWithProperties(const sead::Matrix34f& mtx, const sead::Vector3f& vel,
                               const sead::Vector3f& ang_vel, const sead::Vector3f& scale,
-                              bool is_life_infinite, int i, int life) const;
+                              bool keep_life, int i, int life) const;
     bool isStateSleep() const;
     bool isStateCalc() const;
     bool isDeletedOrDeleting() const;
@@ -103,7 +103,7 @@ public:
 
     bool getSameGroupActorName(sead::SafeString* name) const;
 
-    bool checkFlag18() const;
+    bool isStoppedByEvent() const;
     bool isPlayerTheConnectedParent() const;
 
     const sead::Vector3f& getAttentionPos() const;
@@ -116,7 +116,7 @@ public:
     bool isFlyingBalloon() const;
     u32 getBalloonHungActorBaseProcID() const;
 
-    bool checkFlag25() const;
+    bool isInCarryBox() const;
 
     f32 getHorseMoveRadius() const;
     f32 getHorseAvoidOffset() const;

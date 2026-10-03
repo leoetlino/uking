@@ -21,8 +21,8 @@ Actor::Actor(const CreateArg& arg) : frm::BaseProc(arg) {
     mJobHandlers[frm::BaseProcMgr::getPostSensorJobType()] = &mPostSensorJob;
     mJobHandlers[frm::BaseProcMgr::getFrameEndJobType()] = &mFrameEndJob;
 
-    mUnk1.actor = this;
-    mUnk1._4 = 0;
+    mModelUserData.actor = this;
+    mModelUserData.model_index = 0;
 }
 
 Actor::~Actor() {
