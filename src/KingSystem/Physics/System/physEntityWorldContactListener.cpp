@@ -21,6 +21,11 @@ namespace ksys::phys {
 
 using ContactFlag = RigidBodyMotionEntity::ContactFlag;
 
+enum ContactConstraintUserDataFlag {
+    MagneMassScalingApplied = 1,
+    KeepContactDisabled = 0x10000,
+};
+
 static bool shouldDisableEntityContact(sead::BitFlag32 enabled_layers_a,
                                        sead::BitFlag32 enabled_layers_b, ContactLayer layer_a,
                                        ContactLayer layer_b) {
@@ -99,7 +104,7 @@ void EntityWorldContactListener::collisionAddedCallback(const hkpCollisionEvent&
         body_b->onCollisionAdded();
     }
 
-    if (!should_disable && m15(body_a, body_b)) {
+    if (!should_disable && shouldRecordImpulseEntry(body_a, body_b)) {
         mMgr->addImpulseEntry(body_a, body_b);
     }
 }
@@ -113,7 +118,7 @@ void EntityWorldContactListener::collisionRemovedCallback(const hkpCollisionEven
     removeSoftContactModifier(event, body_a, body_b);
 }
 
-bool EntityWorldContactListener::m15(RigidBody* body_a, RigidBody* body_b) {
+bool EntityWorldContactListener::shouldRecordImpulseEntry(RigidBody* body_a, RigidBody* body_b) {
     if (body_a->isIgnoreMaxImpulseOff() && body_b->isIgnoreMaxImpulseOff() &&
         (body_a->getMaxImpulse() >= 0 || body_b->getMaxImpulse() >= 0)) {
         return true;
@@ -149,9 +154,8 @@ bool EntityWorldContactListener::isObjectOrGroundObjectOrNPCOrTree(const hkpCdBo
     return isObjectOrGroundObjectOrNPCOrTree(*body);
 }
 
-// TODO: rename
-static bool unkLayerCheck(const RigidBody* body_a, const RigidBody* body_b, ContactLayer layer_a,
-                          ContactLayer layer_b) {
+static bool isPlayerOrNpcVsObjectOrCharacter(const RigidBody* body_a, const RigidBody* body_b,
+                                             ContactLayer layer_a, ContactLayer layer_b) {
     if (layer_a.value() == ContactLayer::EntityPlayer ||
         layer_a.value() == ContactLayer::EntityNPC) {
         switch (layer_b.value()) {
@@ -191,7 +195,8 @@ bool EntityWorldContactListener::filterContactPoint(u32 enabled_layers_a, u32 en
                                                     ContactLayer layer_a, ContactLayer layer_b,
                                                     const hkpContactPointEvent& event) {
     if (shouldDisableEntityContact(enabled_layers_a, enabled_layers_b, layer_a, layer_b) ||
-        (_91 && unkLayerCheck(body_a, body_b, layer_a, layer_b))) {
+        (mIgnoreObjectAndNpcContacts &&
+         isPlayerOrNpcVsObjectOrCharacter(body_a, body_b, layer_a, layer_b))) {
         disableContact(event);
 
         if (event.m_type == hkpContactPointEvent::TYPE_MANIFOLD &&
@@ -206,7 +211,7 @@ bool EntityWorldContactListener::filterContactPoint(u32 enabled_layers_a, u32 en
         auto* constraint = event.m_contactMgr->getConstraintInstance();
         if (constraint == nullptr ||
             constraint->getData()->getType() != hkpConstraintData::CONSTRAINT_TYPE_CONTACT ||
-            !(constraint->getUserData() & 0x10000)) {
+            !(constraint->getUserData() & KeepContactDisabled)) {
             // Clear the contact disabled flag.
             enableContact(event);
         }
@@ -214,10 +219,9 @@ bool EntityWorldContactListener::filterContactPoint(u32 enabled_layers_a, u32 en
     return true;
 }
 
-void EntityWorldContactListener::m11(const hkpContactPointEvent& event,
-                                     const RigidBodyCollisionMasks& masks_a,
-                                     const RigidBodyCollisionMasks& masks_b, RigidBody* body_a,
-                                     RigidBody* body_b) {
+void EntityWorldContactListener::applyContactMaterialProperties(
+    const hkpContactPointEvent& event, const RigidBodyCollisionMasks& masks_a,
+    const RigidBodyCollisionMasks& masks_b, RigidBody* body_a, RigidBody* body_b) {
     auto* hk_point_properties = event.m_contactPointProperties;
 
     const MaterialMask mat_mask_a{masks_a.material_mask};
@@ -325,8 +329,7 @@ static bool removeMassChangerModifier(const hkpCollisionEvent& event) {
 
     if (constraint &&
         constraint->getData()->getType() == hkpConstraintData::CONSTRAINT_TYPE_CONTACT) {
-        // TODO: add named constants for this flag?
-        constraint->m_userData &= ~1;
+        constraint->m_userData &= ~MagneMassScalingApplied;
     }
 
     return true;
@@ -412,7 +415,7 @@ EntityWorldContactListener::setMagneMassScalingForContact(const hkpCollisionEven
 
     if (auto* constraint = event.m_contactMgr->getConstraintInstance()) {
         if (constraint->getData()->getType() == hkpConstraintData::CONSTRAINT_TYPE_CONTACT)
-            constraint->m_userData |= 1;
+            constraint->m_userData |= MagneMassScalingApplied;
     }
 }
 
@@ -531,7 +534,7 @@ bool EntityWorldContactListener::regularContactPointCallback(const hkpContactPoi
         ContactListener::regularContactPointCallback(event, body_a, body_b, &material_masks);
 
     if (event.m_contactPointProperties->m_flags & hkpContactPointProperties::CONTACT_IS_NEW &&
-        m15(body_a, body_b)) {
+        shouldRecordImpulseEntry(body_a, body_b)) {
         sead::Vector3f position, normal;
         storeToVec3(&position, event.m_contactPoint->getPosition());
         storeToVec3(&normal, event.m_contactPoint->getSeparatingNormal());
