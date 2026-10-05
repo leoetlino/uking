@@ -123,7 +123,7 @@ bool AutoPlacement::isActorInEcosystemAreaAtPos(const sead::SafeString& name, u3
 bool AutoPlacementRayCast::configure() {
     auto lock = sead::makeScopedLock(mCS);
 
-    if (AutoPlacementMgr::instance()->auto9())
+    if (AutoPlacementMgr::instance()->isSuspended())
         return true;
 
     if (mRaycast == nullptr || mState != State::Initialized)
@@ -179,7 +179,7 @@ bool AutoPlacement::isGroupLocatorUnavailable(PlacementGroup* grp, bool check_ex
 bool AutoPlacement::canSpawnEntryAtPos(ActorSpawnInfo* info, const sead::Vector3f& pos) {
     auto* mgr = AutoPlacementMgr::instance();
     u32 placement_type = info->flow->placement_type;
-    if (mgr->auto0(pos, placement_type)) {
+    if (mgr->isPosInNonAutoPlacementArea(pos, placement_type)) {
         if (mNearFlag != 0xFF) {
             return false;
         }
@@ -188,13 +188,13 @@ bool AutoPlacement::canSpawnEntryAtPos(ActorSpawnInfo* info, const sead::Vector3
         }
     }
 
-    if ((mNearFlag != 0xFF && mgr->auto11(pos)) ||
+    if ((mNearFlag != 0xFF && mgr->isAutoPlacementForbiddenAtPos(pos)) ||
         (!isActorInEcosystemAreaAtPos(info->name, placement_type, pos))) {
         return false;
     }
 
     if (mNearFlag != 0xFE && mNearFlag != 0xFF) {
-        if (AutoPlacementMgr::instance()->auto2(info->name, pos))
+        if (AutoPlacementMgr::instance()->hasNearbyGroupWithActorName(info->name, pos))
             return false;
     }
     return true;
@@ -259,7 +259,7 @@ void AutoPlacement::stepAllRaycasts() {
 void AutoPlacementRayCast::stepRaycast() {
     auto lock = sead::makeScopedLock(mCS);
 
-    if (AutoPlacementMgr::instance()->auto9()) {
+    if (AutoPlacementMgr::instance()->isSuspended()) {
         if (mRaycast != nullptr) {
             mRaycast->release();
             mRaycast = nullptr;
