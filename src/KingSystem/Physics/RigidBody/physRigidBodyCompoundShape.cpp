@@ -11,12 +11,12 @@ CompoundShapeRigidBody* CompoundShapeRigidBody::make(RigidBodyInstanceParam* par
 
 CompoundShapeRigidBody::CompoundShapeRigidBody(hkpRigidBody* hk_body, CompoundShape* shape,
                                                ContactLayerType layer_type,
-                                               const sead::SafeString& name, bool set_flag_10,
+                                               const sead::SafeString& name, bool owns_shape,
                                                sead::Heap* heap)
-    : RigidBodyFromShape(hk_body, layer_type, name, set_flag_10, heap), mShape(shape) {}
+    : RigidBodyFromShape(hk_body, layer_type, name, owns_shape, heap), mShape(shape) {}
 
 CompoundShapeRigidBody::~CompoundShapeRigidBody() {
-    if (hasFlag(RigidBody::Flag::_10) && mShape) {
+    if (hasFlag(RigidBody::Flag::OwnsShape) && mShape) {
         util::safeDelete(mShape);
     }
 }
@@ -72,11 +72,12 @@ const Shape* CompoundShapeRigidBody::getShape_() const {
     return mShape;
 }
 
-u32 CompoundShapeRigidBody::getCollisionMasks(RigidBody::CollisionMasks* masks, const u32* unk,
+u32 CompoundShapeRigidBody::getCollisionMasks(RigidBody::CollisionMasks* masks,
+                                              const u32* shape_key,
                                               const sead::Vector3f& contact_point) {
     masks->enabled_layers = ~mContactMask;
     masks->collision_filter_info = getCollisionFilterInfo();
-    masks->material_mask = getMaterialMask(unk != nullptr ? int(*unk) : 0).getRawData();
+    masks->material_mask = getMaterialMask(shape_key != nullptr ? int(*shape_key) : 0).getRawData();
     return 0;
 }
 

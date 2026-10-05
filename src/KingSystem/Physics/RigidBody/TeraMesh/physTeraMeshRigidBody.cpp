@@ -19,12 +19,13 @@ TeraMeshRigidBody::~TeraMeshRigidBody() {
     }
 }
 
-u32 TeraMeshRigidBody::getCollisionMasks(RigidBody::CollisionMasks* masks, const u32* unk,
+u32 TeraMeshRigidBody::getCollisionMasks(RigidBody::CollisionMasks* masks, const u32* shape_key,
                                          const sead::Vector3f& contact_point) {
     const auto* collidable = getHkBody()->getCollidable();
     masks->enabled_layers = ~mContactMask;
-    if (unk != nullptr) {
-        getCollisionMasksFromCollidable(masks, &masks->collision_filter_info, *collidable, unk);
+    if (shape_key != nullptr) {
+        getCollisionMasksFromCollidable(masks, &masks->collision_filter_info, *collidable,
+                                        shape_key);
         return 0;
     }
     masks->material_mask = collidable->getShape()->getUserData();
