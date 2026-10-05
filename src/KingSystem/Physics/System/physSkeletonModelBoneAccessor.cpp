@@ -163,8 +163,8 @@ bool ModelSkeleton::constructFromModel(SkeletonModelBoneAccessor::ModelBoneFilte
 
 }  // namespace detail
 
-static int sSkeletonModelBoneAccessorUnkMode;
-static bool sSkeletonModelBoneAccessorUnkFlag;
+static int sSkeletonModelBoneAccessorScaleModeOverride;
+static bool sSkeletonModelBoneAccessorDebugCheckBoneScale;
 
 SkeletonModelBoneAccessor::SkeletonModelBoneAccessor() = default;
 
@@ -192,8 +192,8 @@ bool SkeletonModelBoneAccessor::init(const hkaSkeleton* skeleton, gsys::Model* m
             bone_name = bone_name.cstr() + separator_index + 1;
 
         mBoneAccessKeys[i].key.search(model, bone_name);
-        mBoneAccessKeys[i]._38 = true;
-        mBoneAccessKeys[i]._39 = true;
+        mBoneAccessKeys[i].copy_to_havok = true;
+        mBoneAccessKeys[i].copy_to_model = true;
     }
 
     mModel = model;
@@ -252,7 +252,7 @@ const char* SkeletonModelBoneAccessor::getBoneName(int index) const {
 void SkeletonModelBoneAccessor::copyModelPoseToHavok(EnableScale enable_scale) const {
     auto& hk_bones = getPose()->accessUnsyncedPoseLocalSpace();
 
-    switch (getUnkMode()) {
+    switch (getScaleModeOverride()) {
     case 2:
         enable_scale = EnableScale::Yes;
         break;
@@ -265,7 +265,7 @@ void SkeletonModelBoneAccessor::copyModelPoseToHavok(EnableScale enable_scale) c
         if (!mBoneAccessKeys[bone_idx].key.isValid())
             continue;
 
-        if (!mBoneAccessKeys[bone_idx]._38)
+        if (!mBoneAccessKeys[bone_idx].copy_to_havok)
             continue;
 
         const auto key = mBoneAccessKeys[bone_idx].key.getKey();
@@ -278,9 +278,9 @@ void SkeletonModelBoneAccessor::copyModelPoseToHavok(EnableScale enable_scale) c
         if (util::isMatrixInvalid(transform))
             continue;
 
-        if ((!bool(enable_scale) || getUnkFlag()) &&
+        if ((!bool(enable_scale) || getDebugCheckBoneScale()) &&
             !scale.equals(sead::Vector3f::ones, sead::Mathf::epsilon())) {
-            if (getUnkFlag()) {
+            if (getDebugCheckBoneScale()) {
                 // leftover debug code
                 static_cast<void>(getModelUnit(bone_idx)->getName().include("Link"));
             }
@@ -303,7 +303,7 @@ void SkeletonModelBoneAccessor::copyHavokPoseToModel(EnableScale enable_scale) c
     bool not_first_bone = false;
 
     for (int bone_idx = 0, n = mBoneAccessKeys.getSize(); bone_idx < n; ++bone_idx) {
-        if (!mBoneAccessKeys[bone_idx]._39)
+        if (!mBoneAccessKeys[bone_idx].copy_to_model)
             continue;
 
         if (!mBoneAccessKeys[bone_idx].key.isValid())
@@ -334,9 +334,9 @@ void SkeletonModelBoneAccessor::copyHavokPoseToModel(EnableScale enable_scale) c
         }
 
         if (!util::isMatrixInvalid(transform)) {
-            if ((!bool(enable_scale) || getUnkFlag()) &&
+            if ((!bool(enable_scale) || getDebugCheckBoneScale()) &&
                 !scale.equals(sead::Vector3f::ones, sead::Mathf::epsilon())) {
-                if (getUnkFlag()) {
+                if (getDebugCheckBoneScale()) {
                     // leftover debug code
                     static_cast<void>(getModelUnit(bone_idx)->getName().include("Link"));
                 }
@@ -352,12 +352,12 @@ void SkeletonModelBoneAccessor::copyHavokPoseToModel(EnableScale enable_scale) c
     }
 }
 
-int& SkeletonModelBoneAccessor::getUnkMode() {
-    return sSkeletonModelBoneAccessorUnkMode;
+int& SkeletonModelBoneAccessor::getScaleModeOverride() {
+    return sSkeletonModelBoneAccessorScaleModeOverride;
 }
 
-bool& SkeletonModelBoneAccessor::getUnkFlag() {
-    return sSkeletonModelBoneAccessorUnkFlag;
+bool& SkeletonModelBoneAccessor::getDebugCheckBoneScale() {
+    return sSkeletonModelBoneAccessorDebugCheckBoneScale;
 }
 
 gsys::ModelUnit* SkeletonModelBoneAccessor::getModelUnit(int bone_idx) const {
