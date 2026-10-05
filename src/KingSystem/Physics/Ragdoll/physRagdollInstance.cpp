@@ -725,9 +725,9 @@ void RagdollInstance::updateGravityFactorOverride() {
     if (System::instance() == nullptr)
         return;
 
-    const float factor_divisor = System::instance()->get6c();
+    const float interval_ratio = System::instance()->getIntervalRatio();
     for (int i = 0, n = mBoneRigidBodies.size(); i < n; ++i) {
-        mBoneRigidBodies[i]->setGravityFactor(mGravityFactorOverride / factor_divisor);
+        mBoneRigidBodies[i]->setGravityFactor(mGravityFactorOverride / interval_ratio);
     }
 }
 

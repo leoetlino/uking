@@ -277,7 +277,7 @@ static void updateMotionAccessorFlagsForMagneMassScaling(RigidBody* body_a, Rigi
 
 void EntityWorldContactListener::setMagneMassScalingForContactIfNeeded(
     const hkpCollisionEvent& event, RigidBody* body_a, RigidBody* body_b) {
-    if (!System::instance()->getEntityContactListenerField90())
+    if (!System::instance()->isMagneMassScalingActive())
         return;
 
     if (!needsMagneMassScaling(event, body_a, body_b))
@@ -507,19 +507,19 @@ bool EntityWorldContactListener::regularContactPointCallback(const hkpContactPoi
         auto* modifier = hkpWorldConstraintUtil::findModifier(
             constraint, hkpConstraintAtom::TYPE_MODIFIER_MASS_CHANGER);
 
-        const bool field90 = System::instance()->getEntityContactListenerField90();
+        const bool is_magne_mass_scaling_active = System::instance()->isMagneMassScalingActive();
 
         if (modifier && constraint->getUserData() & 1) {
             clearCallbackDelay(event);
 
-            if (field90 && islandHasMagneMassScalingSource(event)) {
+            if (is_magne_mass_scaling_active && islandHasMagneMassScalingSource(event)) {
                 updateMotionFlagsAtEndOfStep(event, body_a, body_b);
             } else {
                 body_a->getEntityMotionAccessor()->getContactFlags().makeAllZero();
                 body_b->getEntityMotionAccessor()->getContactFlags().makeAllZero();
                 removeMassChangerModifier(event);
             }
-        } else if (field90 && needsMagneMassScaling(event, body_a, body_b) &&
+        } else if (is_magne_mass_scaling_active && needsMagneMassScaling(event, body_a, body_b) &&
                    !shouldDisableEntityContact(body_a, body_b)) {
             updateMotionAccessorFlagsForMagneMassScaling(body_a, body_b);
             setMagneMassScalingForContact(event, body_a, body_b);
