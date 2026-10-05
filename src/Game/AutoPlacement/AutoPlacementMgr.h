@@ -26,13 +26,13 @@ public:
     // 0x0000007100654e44
     bool threadFn();
     // 0x0000007100656030
-    bool auto9();
+    bool isSuspended();
     // 0x0000007100656d24
-    bool auto2(const sead::SafeString& name, const sead::Vector3f& pos);
+    bool hasNearbyGroupWithActorName(const sead::SafeString& name, const sead::Vector3f& pos);
     // 0x0000007100659188
-    bool auto0(const sead::Vector3f& pos, u32 placement_type);
+    bool isPosInNonAutoPlacementArea(const sead::Vector3f& pos, u32 placement_type);
     // 0x0000007100659350
-    bool auto11(const sead::Vector3f& pos);
+    bool isAutoPlacementForbiddenAtPos(const sead::Vector3f& pos);
 
     sead::DelegateR<AutoPlacementMgr, bool> mDelegate;
 };

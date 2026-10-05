@@ -32,7 +32,7 @@ struct Indicator {
     void finalize();
 
     void acquireActors();
-    void sub_7100FD4FC4();
+    bool acquireActorIfMatching(act::Actor* actor);
     const IndicatorActor* getActor(int idx) const;
     const IndicatorActor* getLocation(int idx) const;
 
