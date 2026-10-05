@@ -38,7 +38,7 @@ void Manager::cleanUp() {
 bool Manager::isExemptFromAttentionOff(act::Actor* actor) const {
     for (int i = 0; i < mQuests.size(); ++i) {
         const auto* quest = mQuests[i];
-        if (quest->x_6(actor))
+        if (quest->isExemptFromAttentionOff(actor))
             return true;
     }
     return false;
@@ -51,15 +51,15 @@ void Manager::acquireCurrentStepIndicatorActorLinks(act::Actor* actor) {
 
     for (int i = 0; i < mQuests.size(); ++i) {
         Quest* quest = mQuests[i];
-        if (quest->_c != 2 && quest->flagStuff())
-            quest->x_9(actor);
+        if (quest->_c != 2 && quest->isUnlocked())
+            quest->acquireCurrentStepIndicatorActorLink(actor);
     }
 }
 
 bool Manager::acquireCurrentStepActorLinks(act::Actor* actor) const {
     auto end = mQuests.end();
     for (auto it = mQuests.begin(); it != end; ++it) {
-        if (it->_c != 2 && it->flagStuff() && !it->x_8(actor))
+        if (it->_c != 2 && it->isUnlocked() && !it->acquireCurrentStepActorLink(actor))
             return false;
     }
     return true;
@@ -119,7 +119,7 @@ bool Manager::setQuestStep(const sead::SafeString& quest_name, const sead::SafeS
         if (copy_name) {
             it->_e0 = true;
             if (step_name.isEmpty())
-                it->_e8.copy(it->x_11());
+                it->_e8.copy(it->getNextStepName());
         }
         if (force_run_telop)
             it->mForceRunTelop = true;
