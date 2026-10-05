@@ -13,13 +13,13 @@ class ClosestPointQueryWithInfo : public ClosestPointQuery {
     SEAD_RTTI_OVERRIDE(ClosestPointQueryWithInfo, ClosestPointQuery)
 public:
     enum class Status {
-        _1 = 1,
-        _2 = 2,
-        _3 = 3,
+        OwnsContactPointInfo = 1,
+        OwnsRigidBody = 2,
+        OwnsContactPointInfoAndRigidBody = 3,
     };
 
-    ClosestPointQueryWithInfo(RigidBody* body, int num_points, const sead::SafeString& name, int a,
-                              LowPriority low_priority);
+    ClosestPointQueryWithInfo(RigidBody* body, int num_points, const sead::SafeString& name,
+                              int overflow_mode, LowPriority low_priority);
     ~ClosestPointQueryWithInfo() override;
 
 protected:
@@ -33,21 +33,23 @@ public:
     SphereBasedClosestPointQuery(const sead::Vector3f& position, float sphere_radius,
                                  ContactLayer layer, GroundHit ground_hit,
                                  SystemGroupHandler* group_handler, int num_points,
-                                 const sead::SafeString& name, int a, LowPriority low_priority);
+                                 const sead::SafeString& name, int overflow_mode,
+                                 LowPriority low_priority);
 
     SphereBasedClosestPointQuery(const sead::Vector3f& position, float sphere_radius,
                                  ContactLayer layer, const LayerMaskBuilder& layer_mask_builder,
-                                 int num_points, const sead::SafeString& name, int a,
+                                 int num_points, const sead::SafeString& name, int overflow_mode,
                                  LowPriority low_priority);
 
     SphereBasedClosestPointQuery(const sead::Vector3f& position, float sphere_radius,
                                  const SensorCollisionMask& mask, SystemGroupHandler* group_handler,
-                                 int num_points, const sead::SafeString& name, int a,
+                                 int num_points, const sead::SafeString& name, int overflow_mode,
                                  LowPriority low_priority);
 
     // TODO: figure out if this is really only used with spheres
     SphereBasedClosestPointQuery(RigidBody* sphere, const sead::Vector3f& position, int num_points,
-                                 const sead::SafeString& name, int a, LowPriority low_priority);
+                                 const sead::SafeString& name, int overflow_mode,
+                                 LowPriority low_priority);
 
     ~SphereBasedClosestPointQuery() override;
 
