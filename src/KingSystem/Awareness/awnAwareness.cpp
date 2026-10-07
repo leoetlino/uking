@@ -249,9 +249,9 @@ void Awareness::Instances::calc() {
     }
 }
 
-void Awareness::Instances::clearDetections(bool check_334) {
+void Awareness::Instances::clearDetections(bool only_flagged) {
     for (int i = 0; i < count; ++i) {
-        if (!check_334 || get(i)->_334 < 0)
+        if (!only_flagged || get(i)->mFlags < 0)
             get(i)->clearDetections();
     }
 }

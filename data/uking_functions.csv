@@ -36200,10 +36200,10 @@ Address,Quality,Size,Name
 0x00000071005db904,U,000104,uking::ai::isEquippedWeaponDrawn
 0x00000071005db96c,U,000500,uking::ai::findShieldSlotIndex
 0x00000071005dbb60,U,000308,uking::ai::getEquippedWeaponTypeBySlot
-0x00000071005dbc94,U,000392,uking::ai::startThrownPhysics
+0x00000071005dbc94,U,000392,uking::ai::enableContactImpulseDamage
 0x00000071005dbe1c,U,000268,uking::ai::enableCharacterControllerContactImpulseDamage
 0x00000071005dbf28,U,000260,uking::ai::enableRigidBodyContactImpulseDamage
-0x00000071005dc02c,U,000300,uking::ai::stopThrownPhysics
+0x00000071005dc02c,U,000300,uking::ai::disableContactImpulseDamage
 0x00000071005dc158,U,000176,uking::ai::disableCharacterControllerContactImpulseDamage
 0x00000071005dc208,U,000104,uking::ai::attachGrabbedActor
 0x00000071005dc270,U,000064,uking::ai::setCarriedStateThrownScaledVelocityMaybe
