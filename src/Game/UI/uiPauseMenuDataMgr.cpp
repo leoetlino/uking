@@ -296,16 +296,16 @@ void PauseMenuDataMgr::initForNewSave() {
     setFlag_KorokNutsNum(0);
     setFlag_DungeonClearSealNum(0);
     setFlag_FairyCountCheck(false);
-    _444fc = {};
+    mPauseMenuOpenMode = {};
     resetItemAndPointers();
     mIsPouchForQuest = false;
     for (auto& x : mHeldItems)
         x = {};
-    _44504 = {};
-    _44508 = {};
-    _4450c = {};
-    _44510 = {};
-    _44514 = {};
+    mNumSmallSwords = {};
+    mNumLargeSwords = {};
+    mNumSpears = {};
+    mNumShields = {};
+    mNumBows = {};
     mRitoSoulItem = {};
     mGoronSoulItem = {};
     mZoraSoulItem = {};
@@ -330,7 +330,7 @@ void PauseMenuDataMgr::loadFromGameData() {
     for (auto& x : mHeldItems)
         x = {};
     resetItemAndPointers();
-    _444fc = 0;
+    mPauseMenuOpenMode = 0;
     mIsPouchForQuest = false;
     resetEquippedItemArray();
 
@@ -968,7 +968,7 @@ void PauseMenuDataMgr::doAddToPouch(PouchItemType type, const sead::SafeString& 
 
                 mLastAddedItem = &item;
                 resetItem();
-                _444fc = 0;
+                mPauseMenuOpenMode = 0;
                 return;
             }
         }
@@ -1043,7 +1043,7 @@ void PauseMenuDataMgr::doAddToPouch(PouchItemType type, const sead::SafeString& 
 
         mLastAddedItem = added_item;
         resetItem();
-        _444fc = 0;
+        mPauseMenuOpenMode = 0;
         return;
     }
 
@@ -1110,7 +1110,7 @@ void PauseMenuDataMgr::doAddToPouch(PouchItemType type, const sead::SafeString& 
     added_item->mValue = value;
     mLastAddedItem = added_item;
     resetItem();
-    _444fc = 0;
+    mPauseMenuOpenMode = 0;
 }
 
 void PauseMenuDataMgr::saveToGameData(const sead::OffsetList<PouchItem>& list) const {
@@ -1589,7 +1589,7 @@ void PauseMenuDataMgr::removeHeldItems() {
     for (s32 i = 0, n = mHeldItems.size(); i < n; ++i) {
         auto& entry = mHeldItems[i];
         auto* item = entry.item;
-        if (item && item->getValue() == 0 && !entry._9)
+        if (item && item->getValue() == 0 && !entry.held_again)
             destroyAndRecycleItem(mItemLists, item);
         entry = {};
     }
@@ -1614,15 +1614,15 @@ bool PauseMenuDataMgr::removeHeldItem(ksys::frm::BaseProcLink* link) {
             auto& entry = mHeldItems[i];
             if (found) {
                 mHeldItems[i - 1].item = entry.item;
-                mHeldItems[i - 1]._8 = entry._8;
-                mHeldItems[i - 1]._9 = entry._9;
+                mHeldItems[i - 1].spawned_actor = entry.spawned_actor;
+                mHeldItems[i - 1].held_again = entry.held_again;
                 continue;
             }
 
             if (!entry.item || name != entry.item->getName())
                 continue;
 
-            if (entry.item->getValue() == 0 && !entry._9) {
+            if (entry.item->getValue() == 0 && !entry.held_again) {
                 const auto lock = sead::makeScopedLock(cs);
                 auto* item = entry.item;
                 destroyAndRecycleItem(mItemLists, item);
@@ -3054,12 +3054,12 @@ void PauseMenuDataMgr::holdItem(PouchItem* item) {
             for (auto& info : mHeldItems) {
                 if (info.item) {
                     if (info.item == item) {
-                        info._9 = true;
+                        info.held_again = true;
                     }
                 } else {
                     info.item = item;
-                    info._8 = true;
-                    info._9 = false;
+                    info.spawned_actor = true;
+                    info.held_again = false;
                     uking::act::spawnDroppedInventoryItem(
                         item->getName().cstr(), ActorHeapUtil::instance()->getBaseProcHeap(), -1,
                         SleepAfterInit::No, nullptr, SpawnViaCarryBox::Yes, 0.8, -0.8);
