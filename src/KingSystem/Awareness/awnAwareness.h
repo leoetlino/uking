@@ -45,8 +45,8 @@ private:
         void clearJobs();
         void calc();
 
-        void* _8{};
-        void* _10{};
+        void* mHead{};
+        void* mTail{};
     };
 
     struct TerrorFilter {
@@ -89,7 +89,7 @@ private:
         bool registerInstance(AwarenessInstance* instance);
         void deregisterInstance(AwarenessInstance* instance);
         void calc();
-        void clearDetections(bool check_334);
+        void clearDetections(bool only_flagged);
         AwarenessInstance*& get(int i) { return instances[i].instance; }
         AwarenessInstance*& operator[](int i) { return get(i); }
 
