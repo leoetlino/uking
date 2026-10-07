@@ -82,7 +82,7 @@ sead::DirectResource* TempResourceLoader::tryFinishLoad(Context* context) {
     mHandle.parseResource(context);
 
     if (!mHandle.isSuccess()) {
-        if (mHandle.getStatus() != ResourceBinder::Status::_3) {
+        if (mHandle.getStatus() != ResourceBinder::Status::NoMemory) {
             mFlags.reset(Flag::Loading);
             sead::FormatFixedSafeString<256> message(
                 "(TempResourceLoader) メモリ不足以外のエラーでした。: %s(%d)\n",
@@ -138,7 +138,7 @@ sead::DirectResource* TempResourceLoader::load(TempResourceLoader::LoadArg& arg)
             if (mHandle.isSuccess())
                 break;
 
-            if (mHandle.getStatus() != ResourceBinder::Status::_3) {
+            if (mHandle.getStatus() != ResourceBinder::Status::NoMemory) {
                 mFlags.reset(Flag::Loading);
                 sead::FormatFixedSafeString<256> message(
                     "(TempResourceLoader) メモリ不足以外のエラーでした。: %s(%d)\n",

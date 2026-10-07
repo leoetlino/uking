@@ -40,7 +40,7 @@ ResourceBinder::Status ResourceMgr::loadResource(const ControlTaskData& data) {
     auto* handle = data.mResHandle;
     if (handle->isLinked()) {
         stubbedLogFunction();
-        return ResourceBinder::Status::_8;
+        return ResourceBinder::Status::AlreadyRequested;
     }
 
     {
@@ -84,14 +84,14 @@ ResourceBinder::Status ResourceMgr::loadResource(const ControlTaskData& data) {
             } else if (removed) {
                 unit->updateStatus();
                 unit->attachBinder(handle);
-                return unit->getRefCount() == 1 ? ResourceBinder::Status::_6 :
-                                                  ResourceBinder::Status::_5;
+                return unit->getRefCount() == 1 ? ResourceBinder::Status::FromCacheUnreferenced :
+                                                  ResourceBinder::Status::FromCache;
             }
         }
     }
 
     if (data.mHasResLoadReq)
-        return ResourceBinder::Status::_8;
+        return ResourceBinder::Status::AlreadyRequested;
 
     ResourceUnit* result;
 
@@ -128,7 +128,7 @@ ResourceBinder::Status ResourceMgr::loadResource(const ControlTaskData& data) {
     }
 
     if (!result)
-        return ResourceBinder::Status::_3;
+        return ResourceBinder::Status::NoMemory;
 
     {
         auto lock = sead::makeScopedLock(gCacheCriticalSection);
@@ -151,9 +151,9 @@ ResourceBinder::Status ResourceMgr::loadResource(const ControlTaskData& data) {
 
     ResourceUnit::RequestInitLoadArg load_arg;
     load_arg.lane_id = lane_id;
-    load_arg.has_handle = data.mResLoadReq._8;
+    load_arg.has_handle = data.mResLoadReq.mInitLoadSignalsEvent;
     result->requestInitLoad(load_arg);
-    return ResourceBinder::Status::_7;
+    return ResourceBinder::Status::RequestOk;
 }
 
 void ResourceMgr::eraseUnit(ResourceUnit* unit) {
