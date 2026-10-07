@@ -77,6 +77,8 @@ private:
     ksys::phys::RayCastForRequest* mRaycast{};
     u8 _8880{};
     u8 mUnderwater{};
+    bool mHitForbiddenObject{};
+    bool mHitAirWallHorse{};
     sead::Vector3f mVec1{};
     sead::Vector3f mQueryVec{};
     u32 _889c{};
@@ -141,7 +143,6 @@ public:
     s32 reevaluateCurrentGroup(AutoPlacementFlowRes* res);
     s32 sub_7100650908();
     void stepAllRaycasts();
-    void sub_7100650C28(ksys::phys::RigidBody* rb);
 
 private:
     struct ObjectRef {

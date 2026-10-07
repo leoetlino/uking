@@ -296,12 +296,12 @@ void AutoPlacementRayCast::stepRaycast() {
     mState = next;
 }
 
-void AutoPlacement::sub_7100650C28(ksys::phys::RigidBody* rb) {
+void AutoPlacementRayCast::sub_7100650C28(ksys::phys::RigidBody* rb) {
     if (rb == nullptr)
         return;
 
     if (rb->getContactLayer() == ksys::phys::ContactLayer::EntityTree)
-        mNearFlag.setDirect(1);
+        mHitForbiddenObject = true;
 
     auto* tag = sead::DynamicCast<ksys::act::PhysicsUserTag>(rb->getUserTag());
     if (tag == nullptr)
@@ -311,10 +311,10 @@ void AutoPlacement::sub_7100650C28(ksys::phys::RigidBody* rb) {
     if (actor == nullptr)
         return;
 
-    mNearFlag.set(ksys::game::hasTag(actor, ksys::act::tags::Tree) ||
-                  ksys::game::hasTag(actor, ksys::act::tags::AutoPlacementForbidCreate));
+    mHitForbiddenObject |= ksys::game::hasTag(actor, ksys::act::tags::Tree) ||
+                           ksys::game::hasTag(actor, ksys::act::tags::AutoPlacementForbidCreate);
 
-    _b.set(actor->getName() == "AirWallHorse");
+    mHitAirWallHorse |= actor->getName() == "AirWallHorse";
 }
 
 const char* AutoPlacementRayCast::getMaterialName() const {
