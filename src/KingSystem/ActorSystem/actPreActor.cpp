@@ -15,7 +15,7 @@ namespace ksys::act {
 // NON_MATCHING
 PreActor::PreActor() {
     mHardModeFlags.makeAllZero();
-    _b = 0xFF;
+    mMassDrawFadeCounter = 0xFF;
     _18 = nullptr;
     _20 = nullptr;
     mProc = nullptr;
@@ -69,7 +69,7 @@ void PreActor::initData(map::MubinIter* iter, u8 idx, u32 actor_data_idx, PreAct
     mTraverseDistInt = 0;
     mHashId = 0;
     mHardModeFlags.makeAllZero();
-    _b = 0xFF;
+    mMassDrawFadeCounter = 0xFF;
     mProc = nullptr;
     mLinkData = nullptr;
     iter->tryGetFloatArrayByKey(&mTranslate.x, "Translate");
@@ -482,7 +482,7 @@ void PreActor::spawnGenGroupActorsIfNeeded(PreActor* obj) {
         mLinkData->spawnGenGroupActors(obj);
 }
 
-void PreActor::promoteMapPassiveToActiveMaybe() {
+void PreActor::promoteMapPassiveToActive() {
     if (mActorFlags8.isOn(ActorFlag8::MapPassive) ||
         mActorFlags8.isOn(ActorFlag8::PreBuildModelMaybe)) {
         mActorFlags8.reset(ActorFlag8::MapPassive);

@@ -87,7 +87,7 @@ MapLinkDefType PreActorLink::getTypeForName(const sead::SafeString& name) {
     return buf[idx].type;
 }
 
-bool PreActorLink::isSignalDrivenLinkTypeMaybe(MapLinkDefType t) {
+bool PreActorLink::isSignalDrivenLinkType(MapLinkDefType t) {
     switch (t) {
     case MapLinkDefType::Create:
     case MapLinkDefType::Delete:

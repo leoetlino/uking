@@ -121,7 +121,7 @@ public:
     AreaCullingMgr* mAreaCullingMgr;
     u8 _e8[0x538 - 0xe8];
     sead::SafeArray<PreActorInfo, 6000> mPreActorInfos;
-    u8 _261b38[0x2a8058 - 0x261b38];
+    u8 mPreActorInfoMap[0x2a8058 - 0x261b38];
     u32 mPreActorInfoMapSize;
     u8 _2a805c[0x2a80d0 - 0x2a805c];
 };
