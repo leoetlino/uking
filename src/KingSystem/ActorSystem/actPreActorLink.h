@@ -69,7 +69,7 @@ struct PreActorLink {
     const char* getDescription() const;
     static const char* getDescriptionForType(MapLinkDefType t);
     static MapLinkDefType getTypeForName(const sead::SafeString& name);
-    static bool isSignalDrivenLinkTypeMaybe(MapLinkDefType t);
+    static bool isSignalDrivenLinkType(MapLinkDefType t);
     static bool isPlacementLODOrForSaleLink(MapLinkDefType t);
 
     PreActor* other_obj = nullptr;
