@@ -66,8 +66,8 @@ public:
     u32 getDamage() override;
     s32 getField48() override { return mField_48; }
     s32 getMinShieldDmg() override { return mMinShieldDmg; }
-    s32 getField50() override { return mField_50; }
-    s32 getField54() override { return mField_54; }
+    s32 getDamageKind() override { return mDamageKind; }
+    s32 getDamageReaction() override { return mDamageReaction; }
     bool checkDamageFlags() override { return false; }
     s32 getDamageCause() override { return mDamageCause; }
     virtual f32 getStasisBlowPowerRatio() { return 0.0f; }
@@ -91,22 +91,22 @@ public:
     virtual bool getDamageDir(sead::Vector3f* dir) { return false; }
 
     //(FIXME: incomplete)
-    virtual s64 m29(s64 a2);
+    virtual bool getDirFromAttacker(sead::Vector3f* dir);
 
-    // qword pointer? (FIXME: incomplete)
-    virtual s64 m30(u64 a2);
+    // (FIXME: incomplete)
+    virtual bool getKnockbackDir(sead::Vector3f* dir);
 
     virtual bool getHitDirection(sead::Vector3f* dir) { return false; }
     virtual s32 getDamageImpulse() { return 0; }
     virtual s64 getAttackOtherMaterialMask() { return 0; }
-    virtual s64 tgSensorMaterialOnHitMaybe() { return 0; }
+    virtual s64 getAttackSelfMaterialMask() { return 0; }
     virtual bool getAttackerMtx(sead::Matrix34f* mtx) { return false; }
 
     // FIXME: incomplete. Return dummy Base Proc Link
     virtual ksys::frm::BaseProcLink* getAttacker();
 
     // FIXME: incomplete. Same as getAttacker, but return different Actor ProcLink I assume.
-    virtual s64 m37();
+    virtual s64 getDamageSourceProcLink();
 
     virtual s32 isDamageRigidBody() { return 0; }
 
@@ -124,7 +124,7 @@ public:
                            s32 f40);
     virtual void onApplyDamage() {}
 
-    virtual s32 getDamageReactionColumn(s32 damageTypeMaybe);
+    virtual s32 getDamageReactionColumn(s32 damageKind);
 
     void clearCallbacksAndResetDamage();
     void resetDamageInfo();
@@ -135,16 +135,16 @@ public:
     inline void tryApplyDamageRecovery(s32& damage);
 
 private:
-    s32 mField_40 = 0;
+    s32 mImpactSize = 0;
     s32 mDamage = 0;
     s32 mField_48 = 0;
     s32 mMinShieldDmg = 0;
-    s32 mField_50 = -1;
-    s32 mField_54 = -1;
+    s32 mDamageKind = -1;
+    s32 mDamageReaction = -1;
     s32 mDamageCause = 0;
     s32 mDamageType = 0;
-    s32 mDamageReactionTableStuff = -1;
-    u8 mField_64 = 0;
+    s32 mDamageReactionTableIndex = -1;
+    u8 mReactionOverrideFlags = 0;
     bool mIsOwnedByPlayer;
 };
 KSYS_CHECK_SIZE_NX150(DamageManagerBase, 0x68);
