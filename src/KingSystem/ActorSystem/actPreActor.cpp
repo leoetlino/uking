@@ -456,16 +456,15 @@ bool PreActor::isDeadOrRemoved() const {
     return mFlags0.isOn(Flag0::_500400);
 }
 
-// NON_MATCHING
 bool PreActor::x_20() const {
     if (getPreActorInfo().mFlags.isOffBit(PreActorInfo::Flag::RevivalEnable))
         return false;
 
-    if (mFlags0.isOff(Flag0::_400400))
+    if (mFlags0.isOn(Flag0::_400400))
         return false;
 
     if (!shouldSkipSpawn_(false)) {
-        return isCreateLinkSrcOffOrDeleteLinkSrcOn();
+        return !isCreateLinkSrcOffOrDeleteLinkSrcOn();
     }
     return false;
 }
