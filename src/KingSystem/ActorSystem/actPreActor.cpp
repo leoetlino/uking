@@ -403,7 +403,7 @@ void PreActor::setRevivalFlagValue(bool value) {
     gdt::Manager::instance()->setBoolNoCheck(value, mRevivalGameDataFlagHash);
 }
 
-bool PreActor::x_18() const {
+bool PreActor::areLifeConditionsSatisfied() const {
     act::InfoData::InvalidLifeConditions info;
     const char* s;
     auto* id = act::InfoData::instance();
@@ -455,7 +455,7 @@ bool PreActor::isDeadOrRemoved() const {
     return mFlags0.isOn(Flag0::_500400);
 }
 
-bool PreActor::x_20() const {
+bool PreActor::shouldReenableOnTraverse() const {
     if (getPreActorInfo().mFlags.isOffBit(PreActorInfo::Flag::RevivalEnable))
         return false;
 
