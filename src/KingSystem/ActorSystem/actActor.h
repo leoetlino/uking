@@ -66,7 +66,7 @@ class ResourceBinder;
 }  // namespace res
 
 namespace xlink {
-class XLink;
+class ActorXLink;
 }  // namespace xlink
 
 namespace frm {
@@ -404,7 +404,7 @@ protected:
     /* 0x550 */ awn::Awareness* mAwareness = nullptr;
     /* 0x558 */ ai::RootAi* mRootAi = nullptr;
     /* 0x560 */ as::ASList* mASList = nullptr;
-    /* 0x568 */ xlink::XLink* mXLink = nullptr;
+    /* 0x568 */ xlink::ActorXLink* mXLink = nullptr;
     /* 0x570 */ ActorParam* mActorParam = nullptr;
     /* 0x578 */ phys::InstanceSet* mPhysics = nullptr;
     /* 0x580 */ PhysicsConstraints mConstraints;
