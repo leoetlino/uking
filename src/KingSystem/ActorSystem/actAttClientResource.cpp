@@ -45,7 +45,7 @@ bool AttClientListResource::finishParsing_() {
     return true;
 }
 
-bool AttClientListResource::m7_() {
+bool AttClientListResource::prepareUnload_() {
     for (auto& client : mClients)
         client.client = nullptr;
     return true;

@@ -143,7 +143,7 @@ bool ASListResource::finishParsing_() {
     return true;
 }
 
-bool ASListResource::m7_() {
+bool ASListResource::prepareUnload_() {
     for (auto& as : mASDefines)
         as.as = nullptr;
 
