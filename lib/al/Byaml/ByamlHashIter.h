@@ -1,8 +1,8 @@
 #pragma once
 
+#include <Byaml/Byaml.h>
 #include <basis/seadTypes.h>
-#include "KingSystem/Utils/Byaml/Byaml.h"
-#include "prim/seadEndian.h"
+#include <prim/seadEndian.h>
 
 namespace al {
 

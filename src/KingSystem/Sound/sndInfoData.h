@@ -1,8 +1,8 @@
 #pragma once
 
+#include <Byaml/Byaml.h>
 #include <heap/seadDisposer.h>
 #include "KingSystem/Resource/resResourceBinder.h"
-#include "KingSystem/Utils/Byaml/Byaml.h"
 
 namespace ksys::snd {
 

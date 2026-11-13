@@ -2,11 +2,11 @@
 
 /// BYML / BYAML utilities which seem to have been imported from Super Mario Odyssey.
 
+#include <KingSystem/Utils/Types.h>
 #include <basis/seadTypes.h>
 #include <math/seadVector.h>
 #include <prim/seadEndian.h>
 #include <prim/seadSizedEnum.h>
-#include "KingSystem/Utils/Types.h"
 
 namespace al {
 

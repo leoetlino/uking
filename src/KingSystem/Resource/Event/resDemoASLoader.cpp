@@ -1,8 +1,8 @@
 #include "KingSystem/Resource/Event/resDemoASLoader.h"
+#include <Byaml/Byaml.h>
 #include "KingSystem/ActorSystem/actAS.h"
 #include "KingSystem/Resource/resLoadRequest.h"
 #include "KingSystem/Resource/resResourceBinder.h"
-#include "KingSystem/Utils/Byaml/Byaml.h"
 
 namespace ksys::res {
 

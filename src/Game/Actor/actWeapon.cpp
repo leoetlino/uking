@@ -1,4 +1,5 @@
 #include "Game/Actor/actWeapon.h"
+#include <Byaml/Byaml.h>
 #include <random/seadGlobalRandom.h>
 #include "Game/UI/uiPauseMenuDataMgr.h"
 #include "Game/gdtCommonFlags.h"
@@ -10,7 +11,6 @@
 #include "KingSystem/ActorSystem/actInfoData.h"
 #include "KingSystem/Framework/frmActorInstParamPack.h"
 #include "KingSystem/Game/GlobalParameter.h"
-#include "KingSystem/Utils/Byaml/Byaml.h"
 
 namespace uking::act {
 

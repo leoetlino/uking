@@ -1,5 +1,6 @@
 #pragma once
 
+#include <Byaml/Byaml.h>
 #include <container/seadSafeArray.h>
 #include <filedevice/seadArchiveFileDevice.h>
 #include <framework/seadMethodTree.h>
@@ -13,7 +14,6 @@
 #include "KingSystem/GameData/gdtTriggerParam.h"
 #include "KingSystem/Resource/resResourceBinder.h"
 #include "KingSystem/System/KingEditor.h"
-#include "KingSystem/Utils/Byaml/Byaml.h"
 #include "KingSystem/Utils/Types.h"
 
 namespace sead {

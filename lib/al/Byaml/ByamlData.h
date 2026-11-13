@@ -1,8 +1,8 @@
 #pragma once
 
+#include <Byaml/Byaml.h>
+#include <Byaml/ByamlHashIter.h>
 #include <basis/seadTypes.h>
-#include "KingSystem/Utils/Byaml/Byaml.h"
-#include "KingSystem/Utils/Byaml/ByamlHashIter.h"
 
 namespace al {
 
