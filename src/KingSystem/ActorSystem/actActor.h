@@ -39,7 +39,7 @@ class Awareness;
 }  // namespace awn
 
 namespace bonectrl {
-class BoneController;
+class ActorBoneControl;
 }  // namespace bonectrl
 
 namespace chm {
@@ -407,7 +407,7 @@ protected:
     /* 0x578 */ phys::InstanceSet* mPhysics = nullptr;
     /* 0x580 */ PhysicsConstraints mConstraints;
     /* 0x598 */ void* _598 = nullptr;
-    /* 0x5a0 */ bonectrl::BoneController* mBoneControl = nullptr;
+    /* 0x5a0 */ bonectrl::ActorBoneControl* mBoneControl = nullptr;
     /* 0x5a8 */ phys::StaticCompoundRigidBodyGroup* mFieldBodyGroup = nullptr;
     /* 0x5b0 */ void* _5b0 = nullptr;
     /* 0x5b8 */ sead::Heap* mDualHeap = nullptr;   // TODO: rename
