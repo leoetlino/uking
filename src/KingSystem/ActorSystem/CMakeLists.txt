@@ -169,6 +169,8 @@ target_sources(uking PRIVATE
     actInfoCommon.h
     actInfoData.cpp
     actInfoData.h
+    actLazyTraverseList.cpp
+    actLazyTraverseList.h
     actLifeCondition.cpp
     actLifeCondition.h
     actLifeRecoveryInfo.h
@@ -186,12 +188,28 @@ target_sources(uking PRIVATE
     actPhysicsConstraints.h
     actPhysicsUserTag.cpp
     actPhysicsUserTag.h
+    actPlacementAreaMgr.cpp
+    actPlacementAreaMgr.h
+    actPlacementMap.cpp
+    actPlacementMap.h
+    actPlacementMapMgr.cpp
+    actPlacementMapMgr.h
+    actPreActor.cpp
+    actPreActor.h
+    actPreActorLink.cpp
+    actPreActorLink.h
+    actPreActorLinkGroup.cpp
+    actPreActorLinkGroup.h
+    actPreActorMgr.cpp
+    actPreActorMgr.h
     actRagdollBlendWeight.cpp
     actRagdollBlendWeight.h
     actRagdollConfigList.cpp
     actRagdollConfigList.h
     actRagdollConfigResource.cpp
     actRagdollConfigResource.h
+    actRail.cpp
+    actRail.h
     actRecipe.cpp
     actRecipe.h
     actShop.cpp
