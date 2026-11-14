@@ -46,10 +46,6 @@ namespace chm {
 class Object;
 }  // namespace chm
 
-namespace map {
-class PreActor;
-}  // namespace map
-
 namespace mii {
 class HylianInfo;
 class UMii;
@@ -89,6 +85,7 @@ class Chemical;
 class ImpulseBaseProcLink;
 class IDamageManager;
 class ModelBindInfo;
+class PreActor;
 class Schedule;
 
 struct ActorUniqueName {
@@ -138,7 +135,7 @@ public:
 
     ai::RootAi* getRootAi() const { return mRootAi; }
     const ActorParam* getParam() const { return mActorParam; }
-    map::PreActor* getMapObject() const { return mMapObject; }
+    PreActor* getMapObject() const { return mMapObject; }
     const map::MubinIter& getMapObjIter() const { return mMapObjIter; }
     as::ASList* getASList() const { return mASList; }
 
@@ -483,7 +480,7 @@ protected:
 
     /* 0x7b0 */ ActorCreator* mCreator{};
     /* 0x7b8 */ sead::ListNode mCreatorActorListNode;
-    /* 0x7c8 */ map::PreActor* mMapObject{};
+    /* 0x7c8 */ PreActor* mMapObject{};
 
     /* 0x7d0 */ void* _7d0 = nullptr;
     /* 0x7d8 */ bool _7d8 = false;
