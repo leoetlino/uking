@@ -42,6 +42,10 @@ namespace bonectrl {
 class BoneController;
 }  // namespace bonectrl
 
+namespace chm {
+class Object;
+}  // namespace chm
+
 namespace map {
 class PreActor;
 }  // namespace map
@@ -235,7 +239,7 @@ public:
     virtual void getNoticeUIState();
     virtual void m95();
     virtual void getReceivedDamage();
-    virtual Chemical* getMainChemical();
+    virtual chm::Object* getMainChemical();
     virtual void getWeapons();
     virtual void getArmors();
     virtual void getCarriedInfo();
