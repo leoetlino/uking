@@ -114,7 +114,7 @@ Handle::Status Handle::getStatus() const {
     return mStatus;
 }
 
-void Handle::setStatusForResourceMgr_(const Status& status) {
+void Handle::setStatusForResourceMgrTask_(const Status& status) {
     mStatus = status;
 }
 
