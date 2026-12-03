@@ -13,12 +13,11 @@
 #include <thread/seadAtomic.h>
 #include "KingSystem/Game/Physics/physDefines.h"
 #include "KingSystem/Physics/RigidBody/physRigidBody.h"
+#include "KingSystem/Physics/System/physContactMgr.h"
 #include "KingSystem/Physics/physLayerMaskBuilder.h"
 #include "KingSystem/Utils/Types.h"
 
 namespace ksys::phys {
-
-struct ContactPoint;
 
 class ContactPointInfoBase : public sead::INamable {
 public:
@@ -113,6 +112,8 @@ public:
 
         Iterator& operator++() {
             ++mIdx;
+            while (mIdx != mPointsNum && mPoints[mIdx]->flags.isOn(ContactPoint::Flag::Invalid))
+                ++mIdx;
             return *this;
         }
 
