@@ -11,7 +11,6 @@
 
 namespace ksys::phys {
 
-struct ContactPoint;
 class RigidBody;
 
 class LayerContactPointInfo : public ContactPointInfoBase {
@@ -37,6 +36,8 @@ public:
 
         Iterator& operator++() {
             ++mIdx;
+            while (mIdx != mPointsNum && mPoints[mIdx]->flags.isOn(ContactPoint::Flag::Invalid))
+                ++mIdx;
             return *this;
         }
 
