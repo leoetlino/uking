@@ -422,6 +422,29 @@ inline void hkVector4f::_setRotatedDir(hkQuaternionfParameter quat, hkVector4fPa
     setAdd(result, result);
 }
 
+inline void hkVector4f::_setRotatedInverseDir(const hkMatrix3f& a, hkVector4fParameter b) {
+#ifdef HK_VECTOR4F_AARCH64_NEON
+    const auto c0 = a.m_col0.v;
+    const auto c1 = a.m_col1.v;
+    const auto c2 = a.m_col2.v;
+    // Transpose the matrix. Only XYZ are meaningful: W is filled with leftovers from c2.
+    const auto xy = vzip_f32(vget_low_f32(c0), vget_low_f32(c1));
+    const auto zw = vzip_f32(vget_high_f32(c0), vget_high_f32(c1));
+    const auto c2_xy = vget_low_f32(c2);
+    const auto c2_zw = vget_high_f32(c2);
+    const auto c2_yw = vset_lane_f32(vget_lane_f32(c2_xy, 1), c2_zw, 0);
+    const auto r0 = vcombine_f32(xy.val[0], c2_xy);
+    const auto r1 = vcombine_f32(xy.val[1], c2_yw);
+    const auto r2 = vcombine_f32(zw.val[0], c2_zw);
+    auto row0 = vmulq_laneq_f32(r0, b.v, 0);
+    auto row1 = vmulq_laneq_f32(r1, b.v, 1);
+    auto row2 = vmulq_laneq_f32(r2, b.v, 2);
+    v = row0 + row1 + row2;
+#else
+    set(a.m_col0.dot<3>(b), a.m_col1.dot<3>(b), a.m_col2.dot<3>(b));
+#endif
+}
+
 inline void hkVector4f::_setRotatedInverseDir(hkQuaternionfParameter quat,
                                               hkVector4fParameter vec) {
     const auto& u = quat.getImag();
@@ -442,6 +465,12 @@ inline void hkVector4f::_setTransformedPos(const hkTransformf& a, hkVector4fPara
     hkVector4f t;
     t._setRotatedDir(a.getRotation(), b);
     setAdd(t, a.getTranslation());
+}
+
+inline void hkVector4f::_setTransformedInversePos(const hkTransformf& a, hkVector4fParameter b) {
+    hkVector4f t;
+    t.setSub(b, a.getTranslation());
+    _setRotatedInverseDir(a.getRotation(), t);
 }
 
 #ifdef HK_VECTOR4F_AARCH64_NEON
