@@ -5,11 +5,7 @@
 #include <array>
 
 #define DEFINE_TYPE_INFO(TYPE)                                                                     \
-    static void cleanupLoadedObject##TYPE(void* p) {                                               \
-        static_cast<TYPE*>(p)->~TYPE();                                                            \
-    }                                                                                              \
-    const hkTypeInfo TYPE##_TypeInfo(#TYPE, "!" #TYPE, nullptr, cleanupLoadedObject##TYPE,         \
-                                     nullptr, sizeof(TYPE))
+    const hkTypeInfo TYPE##_TypeInfo = hkTypeInfo::make<TYPE>(#TYPE, "!" #TYPE)
 
 namespace ksys::phys {
 
