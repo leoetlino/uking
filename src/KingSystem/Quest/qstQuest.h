@@ -7,6 +7,7 @@
 
 namespace ksys::qst {
 
+struct CameraTarget;
 struct Step;
 
 struct Quest {
@@ -22,7 +23,7 @@ public:
     void initFlags(gdt::Manager* gdm);
     bool isUnlocked() const;
     void setStepRequestPending();
-    CameraTargetInfo* sub_7100FDA5F8(int idx);
+    const CameraTarget* getTarget(int idx);
 
     bool isCancelled() const;
     void markReady();

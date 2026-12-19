@@ -40,7 +40,7 @@ struct Step {
     bool acquireIndicatorActorLink(act::Actor* actor) const;
     bool initCameraTargetInfo(u32 unused, sead::BufferedSafeString* out_message);
     bool initIndicator(u32 unused, sead::BufferedSafeString* out_message);
-    bool sub_7100FDC2A4(al::ByamlIter* iter);
+    bool hasStepStartTrigger(al::ByamlIter* iter);
 
     sead::ObjArray<ActLink> links;
     u32 _28 = 0;
