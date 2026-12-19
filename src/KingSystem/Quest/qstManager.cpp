@@ -66,7 +66,7 @@ bool Manager::acquireCurrentStepActorLinks(act::Actor* actor) const {
 }
 
 // NON_MATCHING: loops are nonmatching
-bool Manager::sub_7100FD78F8() {
+bool Manager::collectCameraTargets() {
     s32 size = mQuests.size();
     u32 data_count = 0;
 
@@ -82,9 +82,9 @@ bool Manager::sub_7100FD78F8() {
     for (int i = 0; i < size; ++i) {
         s32 num2 = mQuests[i]->_148;
         for (int j = 0; j < num2; ++j) {
-            CameraTargetInfo* data = mQuests[i]->sub_7100FDA5F8(j);
-            if (data != nullptr) {
-                _48.pushBack(data);
+            const CameraTarget* target = mQuests[i]->getTarget(j);
+            if (target != nullptr) {
+                _48.pushBack(target);
             }
         }
     }

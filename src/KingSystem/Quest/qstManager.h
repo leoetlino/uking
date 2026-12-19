@@ -23,7 +23,7 @@ public:
     void acquireCurrentStepIndicatorActorLinks(act::Actor* actor);
     bool acquireCurrentStepActorLinks(act::Actor* actor) const;
 
-    bool sub_7100FD78F8();
+    bool collectCameraTargets();
 
     bool rollbackQuest(const sead::SafeString& quest_name, const sead::SafeString& step_name,
                        bool setAocVersionFlag1);
@@ -44,7 +44,7 @@ private:
     void* temp;
     u32 temp2;
     u32 _44;
-    sead::PtrArray<CameraTargetInfo> _48;
+    sead::PtrArray<const CameraTarget> _48;
     u32 _58;
     u32 temp3;
     u32 temp4;

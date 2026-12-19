@@ -78,7 +78,7 @@ bool Step::initIndicator([[maybe_unused]] u32 unused, sead::BufferedSafeString* 
     return indicator_info->init(iter, out_message);
 }
 
-bool Step::sub_7100FDC2A4(al::ByamlIter* iter) {
+bool Step::hasStepStartTrigger(al::ByamlIter* iter) {
     al::ByamlIter evt_iter;
     al::ByamlIter trg_iter;
     const char* value;
@@ -89,7 +89,7 @@ bool Step::sub_7100FDC2A4(al::ByamlIter* iter) {
     for (int i = 0; i < evt_iter.getSize(); ++i) {
         if (evt_iter.tryGetIterByIndex(&trg_iter, i) && trg_iter.isValid() &&
             trg_iter.tryGetStringByKey(&value, "Trigger")) {
-            if (sead::SafeString("StepStart") == value)
+            if (sead::SafeString(value) == "StepStart")
                 return true;
         }
     }

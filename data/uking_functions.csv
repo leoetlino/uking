@@ -84989,7 +84989,7 @@ Address,Quality,Size,Name
 0x0000007100fd7820,U,000120,
 0x0000007100fd7898,U,000024,ksys::qst::Manager::enterLoadResourceState
 0x0000007100fd78b0,U,000072,
-0x0000007100fd78f8,M,000280,_ZN4ksys3qst7Manager14sub_7100FD78F8Ev
+0x0000007100fd78f8,M,000280,_ZN4ksys3qst7Manager20collectCameraTargetsEv
 0x0000007100fd7a10,O,000116,_ZNK4ksys3qst7Manager28acquireCurrentStepActorLinksEPNS_3act5ActorE
 0x0000007100fd7a84,m,000172,_ZN4ksys3qst7Manager37acquireCurrentStepIndicatorActorLinksEPNS_3act5ActorE
 0x0000007100fd7b30,O,000016,_ZN4ksys3qst7Manager13rollbackQuestERKN4sead14SafeStringBaseIcEES6_b
@@ -85037,7 +85037,7 @@ Address,Quality,Size,Name
 0x0000007100fdb944,O,000148,_ZN4ksys3qst4Step20initCameraTargetInfoEjPN4sead22BufferedSafeStringBaseIcEE
 0x0000007100fdb9d8,m,000168,_ZN4ksys3qst4Step13initIndicatorEjPN4sead22BufferedSafeStringBaseIcEE
 0x0000007100fdba80,U,002084,ksys::qst::Step::init
-0x0000007100fdc2a4,m,000324,_ZN4ksys3qst4Step14sub_7100FDC2A4EPN2al9ByamlIterE
+0x0000007100fdc2a4,O,000324,_ZN4ksys3qst4Step19hasStepStartTriggerEPN2al9ByamlIterE
 0x0000007100fdc3e8,U,000244,ksys::qst::Step::setNextFlagIfDepFlagSatisfied
 0x0000007100fdc4dc,U,000280,ksys::qst::Step::isDepFlagSatisfied
 0x0000007100fdc5f4,U,000020,
