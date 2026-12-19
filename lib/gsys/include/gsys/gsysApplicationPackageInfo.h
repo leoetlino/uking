@@ -18,13 +18,18 @@ public:
 
     void initializeFromArchive_(sead::ArchiveRes* res, sead::Heap* heap);
 
-    static void getGmsConfFilename(sead::BufferedSafeString* filename);
-    static void getPtlConfFilename(sead::BufferedSafeString* filename);
-    static void getGapkgInfoFilename(sead::BufferedSafeString* filename);
-    static void getGapkgListFilename(sead::BufferedSafeString* filename);
+    static void getConfFileName_(sead::FixedSafeString<64>* filename);
+    static void getPtclConfFileName_(sead::FixedSafeString<64>* filename);
+    static void getInfoFileName_(sead::FixedSafeString<64>* filename);
+    static void getListFileName_(sead::FixedSafeString<64>* filename);
+
+    static void getBinaryConfFileName_(sead::FixedSafeString<64>* filename);
+    static void getBinaryPtclConfFileName_(sead::FixedSafeString<64>* filename);
+    static void getBinaryInfoFileName_(sead::FixedSafeString<64>* filename);
+    static void getBinaryListFileName_(sead::FixedSafeString<64>* filename);
 
     static const void* getGmsConfFile(sead::ArchiveRes* res);
-    static const void* getPtlConfFile(sead::ArchiveRes* res);
+    static const void* getPtclConfFile(sead::ArchiveRes* res);
     static const void* getGapkgInfoFile(sead::ArchiveRes* res);
     static const void* getGapkgListFile(sead::ArchiveRes* res);
 
@@ -32,7 +37,6 @@ private:
     class ShaderFileNameInfo : public agl::utl::IParameterObj {
     public:
         ShaderFileNameInfo();
-        ~ShaderFileNameInfo() override;
 
     private:
         agl::utl::Parameter<sead::FixedSafeString<64>> mShaderBinary;
@@ -42,7 +46,6 @@ private:
     class BfresInfo : public agl::utl::IParameterObj {
     public:
         BfresInfo();
-        ~BfresInfo() override;
 
     private:
         agl::utl::Parameter<sead::FixedSafeString<64>> mFile;
@@ -51,7 +54,6 @@ private:
     class AglShaderInfo : public agl::utl::IParameterObj {
     public:
         AglShaderInfo();
-        ~AglShaderInfo() override;
 
     private:
         agl::utl::Parameter<sead::FixedSafeString<64>> mSharc;
@@ -69,7 +71,8 @@ private:
     sead::Buffer<BfresInfo> mBfresInfos;
     sead::Buffer<AglShaderInfo> mAglShadersInfo;
 
-    static void getBinaryFilename(sead::BufferedSafeString* filename, sead::SafeString& path);
+    static void convToBinaryFileName_(sead::FixedSafeString<64>* filename,
+                                      const sead::SafeString& path);
 };
 
 }  // namespace gsys

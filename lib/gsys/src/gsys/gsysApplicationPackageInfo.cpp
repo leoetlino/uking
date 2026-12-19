@@ -7,7 +7,7 @@ namespace gsys {
 namespace {  // TODO: better names?
 const sead::SafeString cNamespaceKey = "gsys";
 const sead::SafeString cGmsconfKey = "gmsconf";
-const sead::SafeString cPtlconfKey = "ptlconf";
+const sead::SafeString cPtclconfKey = "ptclconf";
 const sead::SafeString cGapkgInfoKey = "gapkginfo";
 const sead::SafeString cGapkgListKey = "gapkglist";
 const sead::SafeString cPackageNameKey = "package_name";
@@ -68,8 +68,30 @@ void ApplicationPackageInfo::initializeFromArchive_(sead::ArchiveRes* res, sead:
     mGapkgList.applyResParameterArchive(agl::utl::ResParameterArchive(gapkglist_file));
 }
 
-void ApplicationPackageInfo::getBinaryFilename(sead::BufferedSafeString* filename,
-                                               sead::SafeString& path) {
+void ApplicationPackageInfo::getConfFileName_(sead::FixedSafeString<64>* filename) {
+    filename->format("%s.%s", cNamespaceKey.cstr(), cGmsconfKey.cstr());
+}
+
+void ApplicationPackageInfo::getPtclConfFileName_(sead::FixedSafeString<64>* filename) {
+    filename->format("%s.%s", cNamespaceKey.cstr(), cPtclconfKey.cstr());
+}
+
+void ApplicationPackageInfo::getInfoFileName_(sead::FixedSafeString<64>* filename) {
+    filename->format("%s.%s", cNamespaceKey.cstr(), cGapkgInfoKey.cstr());
+}
+
+void ApplicationPackageInfo::getListFileName_(sead::FixedSafeString<64>* filename) {
+    filename->format("%s.%s", cNamespaceKey.cstr(), cGapkgListKey.cstr());
+}
+
+void ApplicationPackageInfo::getBinaryConfFileName_(sead::FixedSafeString<64>* filename) {
+    sead::FixedSafeString<64> base_filename;
+    getConfFileName_(&base_filename);
+    convToBinaryFileName_(filename, base_filename);
+}
+
+void ApplicationPackageInfo::convToBinaryFileName_(sead::FixedSafeString<64>* filename,
+                                                   const sead::SafeString& path) {
     sead::FixedSafeString<16> ext;
     sead::Path::getExt(&ext, path);
     sead::Path::getFileName(filename, path);
@@ -77,66 +99,57 @@ void ApplicationPackageInfo::getBinaryFilename(sead::BufferedSafeString* filenam
     filename->appendWithFormat("b%s", ext.cstr());
 }
 
-void ApplicationPackageInfo::getGmsConfFilename(sead::BufferedSafeString* filename) {
+void ApplicationPackageInfo::getBinaryPtclConfFileName_(sead::FixedSafeString<64>* filename) {
     sead::FixedSafeString<64> base_filename;
-    base_filename.format("%s.%s", cNamespaceKey.cstr(), cGmsconfKey.cstr());
-    getBinaryFilename(filename, base_filename);
+    getPtclConfFileName_(&base_filename);
+    convToBinaryFileName_(filename, base_filename);
 }
 
-void ApplicationPackageInfo::getPtlConfFilename(sead::BufferedSafeString* filename) {
+void ApplicationPackageInfo::getBinaryInfoFileName_(sead::FixedSafeString<64>* filename) {
     sead::FixedSafeString<64> base_filename;
-    base_filename.format("%s.%s", cNamespaceKey.cstr(), cPtlconfKey.cstr());
-    getBinaryFilename(filename, base_filename);
+    getInfoFileName_(&base_filename);
+    convToBinaryFileName_(filename, base_filename);
 }
 
-void ApplicationPackageInfo::getGapkgInfoFilename(sead::BufferedSafeString* filename) {
+void ApplicationPackageInfo::getBinaryListFileName_(sead::FixedSafeString<64>* filename) {
     sead::FixedSafeString<64> base_filename;
-    base_filename.format("%s.%s", cNamespaceKey.cstr(), cGapkgInfoKey.cstr());
-    getBinaryFilename(filename, base_filename);
+    getListFileName_(&base_filename);
+    convToBinaryFileName_(filename, base_filename);
 }
 
-void ApplicationPackageInfo::getGapkgListFilename(sead::BufferedSafeString* filename) {
-    sead::FixedSafeString<64> base_filename;
-    base_filename.format("%s.%s", cNamespaceKey.cstr(), cGapkgListKey.cstr());
-    getBinaryFilename(filename, base_filename);
-}
-
-const void* ApplicationPackageInfo::getPtlConfFile(sead::ArchiveRes* res) {
+const void* ApplicationPackageInfo::getPtclConfFile(sead::ArchiveRes* res) {
     sead::FixedSafeString<64> filename;
-    getPtlConfFilename(&filename);
+    getBinaryPtclConfFileName_(&filename);
     return res->getFile(filename);
 }
 
 const void* ApplicationPackageInfo::getGmsConfFile(sead::ArchiveRes* res) {
     sead::FixedSafeString<64> filename;
-    getGmsConfFilename(&filename);
+    getBinaryConfFileName_(&filename);
     return res->getFile(filename);
 }
 
 const void* ApplicationPackageInfo::getGapkgInfoFile(sead::ArchiveRes* res) {
     sead::FixedSafeString<64> filename;
-    getGapkgInfoFilename(&filename);
+    getBinaryInfoFileName_(&filename);
     return res->getFile(filename);
 }
 
 const void* ApplicationPackageInfo::getGapkgListFile(sead::ArchiveRes* res) {
     sead::FixedSafeString<64> filename;
-    getGapkgListFilename(&filename);
+    getBinaryListFileName_(&filename);
     return res->getFile(filename);
 }
 
 ApplicationPackageInfo::ShaderFileNameInfo::ShaderFileNameInfo()
     : mShaderBinary(sead::SafeString::cEmptyString, cShaderBinaryKey, cShaderBinaryKey, this),
       mShaderText(sead::SafeString::cEmptyString, cShaderTextKey, cShaderTextKey, this) {}
-ApplicationPackageInfo::ShaderFileNameInfo::~ShaderFileNameInfo() = default;
 
 ApplicationPackageInfo::BfresInfo::BfresInfo()
     : mFile(sead::SafeString::cEmptyString, cFileKey, cFileKey, this) {}
-ApplicationPackageInfo::BfresInfo::~BfresInfo() = default;
 
 ApplicationPackageInfo::AglShaderInfo::AglShaderInfo()
     : mSharc(sead::SafeString::cEmptyString, cSharcKey, cSharcKey, this),
       mSharcb(sead::SafeString::cEmptyString, cSharcbKey, cSharcbKey, this) {}
-ApplicationPackageInfo::AglShaderInfo::~AglShaderInfo() = default;
 
 }  // namespace gsys
