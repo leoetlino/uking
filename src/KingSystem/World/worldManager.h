@@ -184,7 +184,7 @@ public:
 
     void onEventFlowEnd();
 
-    bool isTemperatureSet() const;
+    bool hasTempDirectTimer() const;
     sead::Vector3f getPlayerPos() const { return mPlayerPos; }
     int getTempTimer() const { return mTimer; }
 

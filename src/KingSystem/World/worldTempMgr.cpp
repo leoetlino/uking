@@ -100,7 +100,7 @@ float TempMgr::calcTemperature() {
 
     // If the temperature is set, we should just return it blindly
     // but if not, we calculate how weather affects the temperature
-    if (!Manager::instance()->isTemperatureSet()) {
+    if (!Manager::instance()->hasTempDirectTimer()) {
         WeatherType weather = Manager::instance()->getWeatherMgr()->getWeather();
         WeatherType weather2 = Manager::instance()->getWeatherMgr()->getWeather2();
 
@@ -133,11 +133,11 @@ float TempMgr::calcRandomMoisture() {
     return sead::lerp(min, max, t);
 }
 
-void TempMgr::calcType1_() {
+void TempMgr::updateTemperature() {
     float temp = calcTemperature();
 
     auto& vfr = mVFRTemperature;
-    const float step = getStepValue();
+    const float step = getTempChangeSpeed();
 
     mVFRTemperature.chase(temp, step);
     mVFRTemperature.updateStats();
@@ -165,7 +165,7 @@ void TempMgr::calcType1_() {
     mTemperature = offset + vfr.value;
 }
 
-float TempMgr::getStepValue() const {
+float TempMgr::getTempChangeSpeed() const {
     float step = mStepValue;
 
     // If the player teleported, the temperature was set etc., we want to take BIG steps towards the
@@ -179,8 +179,8 @@ float TempMgr::getStepValue() const {
 
 void TempMgr::calc_() {
     if (Manager::instance()->worldInfoIsLoaded()) {
-        TempMgr::calcType1_();  // Must be called as TempMgr:: to skip vtable lookup
-        TempMgr::calcType2_();
+        updateTemperature();
+        updateHumidityAndBloom();
     }
 
     // If the player teleported, we want the temperature to change rapidly
@@ -195,12 +195,10 @@ void TempMgr::setInstantTemperature() {
     mSpeedupTimer = 8;
 }
 
-void TempMgr::x() {
+void TempMgr::setAddFogOff() {
     _7c = 2;
     _80 = 0.2f;
 }
 
-void TempMgr::m8_null() {
-    // Probably a debug function. Totally empty in exefs binary.
-}
+void TempMgr::calcType2_() {}
 }  // namespace ksys::world

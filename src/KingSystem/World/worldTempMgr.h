@@ -14,18 +14,17 @@ public:
 
     void reset();
     void setInstantTemperature();
+    void setAddFogOff();
 
 protected:
     JobType getType() const override { return JobType::Temp; }
-    void calcType1_() override;
     void calcType2_() override;
     void calc_() override;
     void init_(sead::Heap* heap) override;
 
-    void m8_null();
-    void x();
-
-    float getStepValue() const;
+    void updateHumidityAndBloom();
+    void updateTemperature();
+    float getTempChangeSpeed() const;
     float calcTemperature();
     static float calcRandomMoisture();
 
