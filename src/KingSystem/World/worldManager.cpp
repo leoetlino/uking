@@ -904,7 +904,7 @@ void Manager::setIgnitedLevel(int level, float radius, sead::Vector3f center) {
     }
 }
 
-bool Manager::isTemperatureSet() const {
+bool Manager::hasTempDirectTimer() const {
     return mTempDirectTimer != 0 || mTempDirectDayTimer != 0 || mTempDirectNightTimer != 0;
 }
 }  // namespace ksys::world
