@@ -80,13 +80,13 @@ void getWeaponStats(const PouchItem& item, WeaponStats* stats) {
 
     if (item.getType() == PouchItemType::Bow) {
         if (modifier.flags.isOn(act::WeaponModifier::AddSpreadFire))
-            stats->bow_add_value = modifier.value;
+            stats->bow_arrow_num_per_shot = modifier.value;
         else
-            stats->bow_add_value = getBowActorInfoAddValue(item.getName());
+            stats->bow_arrow_num_per_shot = getBowArrowNumPerShot(item.getName());
     }
 }
 
-int getBowActorInfoAddValue(const sead::SafeString& name) {
+int getBowArrowNumPerShot(const sead::SafeString& name) {
     auto* info = ksys::act::InfoData::instance();
     al::ByamlIter iter;
     if (!info)

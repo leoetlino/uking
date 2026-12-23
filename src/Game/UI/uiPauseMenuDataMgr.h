@@ -325,7 +325,7 @@ public:
 
     bool checkAddOrRemoveItem(const sead::SafeString& name, int count,
                               bool include_equipped_items) const;
-    int getFreeSlotCount() const;
+    int getFreeSlotCountExceptWeaponsAndFood() const;
 
     int calculateEnemyMaterialMamo() const;
     void removeAllEnemyMaterials();
@@ -355,10 +355,10 @@ public:
     bool getFromShop(const sead::SafeString& name, int value,
                      const act::WeaponModifierInfo* modifier = nullptr);
 
-    int countArmorDye() const;
+    int countDyeableArmor() const;
     int countAlreadyDyedArmor() const;
 
-    int getNextHeldItemIndex() const;
+    int getHeldItemCount() const;
     bool canHoldAnotherItem() const;
     bool isNothingBeingHeld() const;
 
@@ -379,7 +379,7 @@ public:
     void updateEquippedItemArray();
     void resetEquippedItemArray();
 
-    bool isOverCategoryLimit(PouchItemType type) const;
+    bool isCategoryLimitReached(PouchItemType type) const;
 
     int countArmors(const sead::SafeString& lowest_rank_armor_name) const;
 

@@ -13,7 +13,7 @@ int HasArmorDye::doQuery() {
     if (pm == nullptr)
         return 0;
 
-    return pm->countArmorDye() > 0;
+    return pm->countDyeableArmor() > 0;
 }
 
 void HasArmorDye::loadParams(const evfl::QueryArg& arg) {}
