@@ -39818,7 +39818,7 @@ Address,Quality,Size,Name
 0x000000710064999c,U,001528,uking::AmiiboMgr::updatePreview
 0x0000007100649f94,U,000268,uking::AmiiboMgr::cancelPreview
 0x000000710064a0a0,U,000176,uking::AmiiboMgr::updateNfpScanState
-0x000000710064a150,U,000108,uking::AmiiboMgr::queryHistoryTodayWithWorldMgrCheck
+0x000000710064a150,U,000108,uking::AmiiboMgr::isInHistoryToday
 0x000000710064a1bc,U,000068,uking::AmiiboMgr::queryHistoryToday
 0x000000710064a200,U,000008,uking::AmiiboMgr::isSecondUseTodayAllowed
 0x000000710064a208,U,001088,uking::AmiiboMgr::queryHistory
@@ -39828,7 +39828,7 @@ Address,Quality,Size,Name
 0x000000710064ac8c,U,001256,uking::AmiiboMgr::resetUseCount
 0x000000710064b174,U,000596,uking::generateAmiiboHistoryEntryString
 0x000000710064b3c8,U,000412,uking::AmiiboMgr::hasDateChangedSinceLastTouch
-0x000000710064b564,U,000284,uking::AmiiboMgr::registerAmiibo
+0x000000710064b564,U,000284,uking::AmiiboMgr::recordTouch
 0x000000710064b680,U,001288,uking::AmiiboMgr::addAmiiboToHistory
 0x000000710064bb88,U,000928,uking::AmiiboMgr::calcMarkerMtx
 0x000000710064bf28,U,000352,uking::AmiiboMgr::raycastDropSurface
@@ -39853,14 +39853,14 @@ Address,Quality,Size,Name
 0x000000710064da80,U,000948,uking::AutoPlacement::collectNearbyPlacementLocators
 0x000000710064de34,U,000836,uking::AutoPlacement::findLocatorSpawnTransform
 0x000000710064e178,m,000460,_ZN5uking13AutoPlacement14sub_710064E178ERKN4sead14SafeStringBaseIcEEjRKNS1_7Vector3IfEE
-0x000000710064e344,U,001564,uking::AutoPlacement::addSpawnRequest
+0x000000710064e344,U,001564,uking::AutoPlacement::addGroup
 0x000000710064e960,O,000340,_ZN5uking20AutoPlacementRayCast9configureEv
 0x000000710064eab4,U,000684,uking::AutoPlacementRayCast::processRayResult
 0x000000710064ed60,U,000452,uking::AutoPlacement::hasNearbyGroupWithActorName
 0x000000710064ef24,m,000264,_ZN5uking13AutoPlacement14sub_710064EF24EPNS_14ActorSpawnInfoERKN4sead7Vector3IfEE
 0x000000710064f02c,U,000536,uking::AutoPlacement::startFlowsUntilGroupAdded
 0x000000710064f244,U,000776,uking::AutoPlacement::stepRandomPosRaycast
-0x000000710064f54c,U,000504,uking::AutoPlacement::doesCurrentEntryMatchRequest
+0x000000710064f54c,U,000504,uking::AutoPlacement::doesCurrentGroupMatch
 0x000000710064f744,O,000072,_ZN5uking13AutoPlacement14sub_710064F744Ehh
 0x000000710064f78c,O,000020,_ZN5uking13AutoPlacement14incrementGroupEv
 0x000000710064f7a0,U,001804,uking::AutoPlacement::findNearestSpawnableEntry
@@ -39923,7 +39923,7 @@ Address,Quality,Size,Name
 0x0000007100653afc,U,000160,uking::apQueryCheckGameData
 0x0000007100653b9c,U,000292,uking::apQueryCheckPouchItemCount
 0x0000007100653cc0,U,000192,uking::apQueryCheckPouchItemCountFromActor
-0x0000007100653d80,U,000264,uking::apQueryCheckTimeType
+0x0000007100653d80,U,000264,uking::apQueryTimeType
 0x0000007100653e88,U,000816,uking::apQueryRailDistance
 0x00000071006541b8,U,000140,uking::apQueryWaterDistance
 0x0000007100654244,U,000076,uking::apQueryNavMeshFace
@@ -40336,7 +40336,7 @@ Address,Quality,Size,Name
 0x000000710066eb8c,U,000040,uking::IceMakerMgr::dtorDelete_thunk8
 0x000000710066ebb4,U,000040,uking::IceMakerMgr::dtorDelete_thunk10
 0x000000710066ebdc,U,001064,uking::IceMakerMgr::init
-0x000000710066f004,U,000052,uking::IceMakerMgr::getCooldownRate
+0x000000710066f004,U,000052,uking::IceMakerMgr::getCooldownRatio
 0x000000710066f038,U,000016,uking::IceMakerMgr::isCooldownActive
 0x000000710066f048,U,000416,uking::IceMakerMgr::calcPlayerIceMaker
 0x000000710066f1e8,U,000480,uking::IceMakerMgr::removeAllIceBlocks
@@ -40510,7 +40510,7 @@ Address,Quality,Size,Name
 0x0000007100679500,O,000196,_ZN4ksys3gdt7Manager6setF32EfNS0_10FlagHandleE
 0x00000071006795c4,U,000308,uking::MotorcycleMgr::updateSpawnPosAndMarker
 0x00000071006796f8,U,000016,uking::MotorcycleMgr::isSpawnInProgress
-0x0000007100679708,U,000904,uking::MotorcycleMgr::calcSpawnMtx
+0x0000007100679708,U,000904,uking::MotorcycleMgr::calcSpawnMarkerMtx
 0x0000007100679a90,U,000056,uking::MotorcycleMgr::effectFadeXLink
 0x0000007100679ac8,U,000008,uking::MotorcycleMgr::hasMotorcycle
 0x0000007100679ad0,U,000096,uking::MotorcycleMgr::checkIsActorRidingMotorcycle
@@ -40532,7 +40532,7 @@ Address,Quality,Size,Name
 0x000000710067afb0,U,000164,uking::MotorcycleMgr::setMotorcycleActorFlag1C
 0x000000710067b054,U,000960,uking::MotorcycleMgr::findSpawnPosInFrontOfPlayer
 0x000000710067b414,U,000372,uking::MotorcycleMgr::playAppearPointSounds
-0x000000710067b588,U,000180,uking::MotorcycleMgr::prepareNewSpawn
+0x000000710067b588,U,000180,uking::MotorcycleMgr::canUseRune
 0x000000710067b63c,U,000128,uking::MotorcycleMgr::getMotorcyclePos
 0x000000710067b6bc,U,000108,uking::MotorcycleMgr::getMotorcycleMainBodyMtx
 0x000000710067b728,U,000020,uking::MotorcycleMgr::isManagedMotorcycle
@@ -48942,7 +48942,7 @@ Address,Quality,Size,Name
 0x00000071007a8014,U,002052,uking::GameScene::initialize
 0x00000071007a8818,U,000020,uking::GameScene::setIsStageStartedFromStageSelect
 0x00000071007a882c,U,001444,uking::GameScene::initializeGraphicsLayer_
-0x00000071007a8dd0,U,000196,uking::GameScene::initGlobalParamE3TipsActorAndPlacement
+0x00000071007a8dd0,U,000196,uking::GameScene::loadBootupResources
 0x00000071007a8e94,U,000212,uking::GameScene::areGameBootupResourcesReady
 0x00000071007a8f68,U,000352,uking::GameScene::finalizeGameBootup
 0x00000071007a90c8,U,001340,uking::GameScene::preCalc
@@ -49133,7 +49133,7 @@ Address,Quality,Size,Name
 0x00000071007b751c,U,000028,uking::SceneBackgroundTaskMgr::Invoker2_NavMeshLoadMgr::invoke
 0x00000071007b7538,U,000036,uking::SceneBackgroundTaskMgr::Invoker2_NavMeshLoadMgr::copyTo
 0x00000071007b755c,U,001084,sinitGameScene
-0x00000071007b7998,U,000016,uking::gameSceneHasStageBinder
+0x00000071007b7998,U,000016,uking::gameSceneHasStageBinderForGen
 0x00000071007b79a8,U,000976,uking::StageBinder::requestStageChangeAndReportDungeonLeaveEnter
 0x00000071007b7d78,U,000016,uking::gameSceneRequestReturnToStageSelect
 0x00000071007b7d88,U,000028,uking::GameScene::setInstance2
@@ -49725,7 +49725,7 @@ Address,Quality,Size,Name
 0x00000071007d11cc,U,000180,uking::generateStageResidentActors
 0x00000071007d1280,U,000144,uking::loadSceneAtCameraPosAndWaitForReady
 0x00000071007d1310,U,000356,uking::teleportPlayerToPosRot
-0x00000071007d1474,U,000516,uking::createGameRomCameraAndInitActor
+0x00000071007d1474,U,000516,uking::createGameRomCamera
 0x00000071007d1678,U,000316,sinit_gameStageUtils
 0x00000071007d17b4,U,000036,uking::StartupSaveCheckStageArg::ctor
 0x00000071007d17d8,U,000004,nullsub_2453
@@ -49765,7 +49765,7 @@ Address,Quality,Size,Name
 0x00000071007d1e3c,U,000020,uking::frm::System::isReady
 0x00000071007d1e50,U,000016,uking::frm::System::finalizeBootup
 0x00000071007d1e60,U,000044,uking::frm::System::preCalc
-0x00000071007d1e8c,U,000084,uking::frm::System::calcAndRunStateMachine
+0x00000071007d1e8c,U,000084,uking::frm::System::calc
 0x00000071007d1ee0,U,000044,uking::frm::System::postCalc
 0x00000071007d1f0c,O,000008,_ZNK4sead6hostio4Node16getNodeClassTypeEv
 0x00000071007d1f14,U,000112,
@@ -49788,7 +49788,7 @@ Address,Quality,Size,Name
 0x00000071007d33fc,U,000100,uking::TerrainScene::init
 0x00000071007d3460,U,000192,uking::TerrainScene::createTeraSystem
 0x00000071007d3520,U,002072,uking::TerrainScene::loadTscb
-0x00000071007d3d38,U,000008,uking::TerrainScene::getTeraSystem
+0x00000071007d3d38,U,000008,uking::TerrainScene::getTeraScene
 0x00000071007d3d40,U,000012,
 0x00000071007d3d4c,U,000044,uking::TitleStage::ctor
 0x00000071007d3d78,U,000104,uking::TitleStage::dtor
@@ -53374,7 +53374,7 @@ Address,Quality,Size,Name
 0x00000071008ac9e4,U,000420,uking::event::GameEventSystem::calcEventSystemAndDebugTextColorMaybe
 0x00000071008acb88,U,000036,uking::event::GameEventSystem::startOrStopRumble
 0x00000071008acbac,U,002308,uking::event::gameEventSystemQueryHandler
-0x00000071008ad4b0,U,000512,uking::event::getItemGetDemoGrade
+0x00000071008ad4b0,U,000512,uking::event::getItemGetDemoType
 0x00000071008ad6b0,U,000408,uking::event::isTargetActorNameMatch
 0x00000071008ad848,U,000140,uking::event::isProfileWeaponBow
 0x00000071008ad8d4,U,000140,uking::event::isProfileArmor
@@ -53495,7 +53495,7 @@ Address,Quality,Size,Name
 0x00000071008ba8ac,U,000044,uking::event::sendEventMgrMessage
 0x00000071008ba8d8,U,000212,uking::event::callEvent_0
 0x00000071008ba9ac,U,000308,uking::event::callEvent
-0x00000071008baae0,U,000044,uking::event::callSceneStartDemo
+0x00000071008baae0,U,000044,uking::event::callEventWithoutActor
 0x00000071008bab0c,U,000428,uking::event::callSceneStartDemoAuto
 0x00000071008bacb8,U,000188,uking::event::callTimelineEvent
 0x00000071008bad74,U,000088,uking::event::callPlayerGameOverDemo
@@ -54511,7 +54511,7 @@ Address,Quality,Size,Name
 0x0000007100905d68,U,000028,
 0x0000007100905d84,U,000008,
 0x0000007100905d8c,U,000084,
-0x0000007100905de0,U,000012,uking::MagneMgr::setGrabbedBodyKeyframed
+0x0000007100905de0,U,000012,uking::MagneMgr::setIsGrabbedBodyKeyframed
 0x0000007100905dec,U,000012,uking::MagneMgr::setMagneForceActor
 0x0000007100905df8,U,000008,uking::MagneMgr::resetMagneForceActor
 0x0000007100905e00,U,000016,uking::MagneMgr::acquireMagneForceActor
@@ -54539,7 +54539,7 @@ Address,Quality,Size,Name
 0x00000071009065b0,U,000136,uking::OnUiActorMgr::createInstance
 0x0000007100906638,U,000460,uking::OnUiActorMgr::ctor
 0x0000007100906804,U,000628,uking::OnUiActorMgr::init
-0x0000007100906a78,U,000292,uking::OnUiActorMgr::setupModelSceneCamera
+0x0000007100906a78,U,000292,uking::OnUiActorMgr::setupLayer
 0x0000007100906b9c,U,000724,uking::OnUiActorMgr::createPauseMenuPlayerAndFairy
 0x0000007100906e70,U,000152,uking::OnUiActorMgr::destroyActorsOnStageUnload
 0x0000007100906f08,U,000016,uking::OnUiActorMgr::setPlayerIfUnset
@@ -54725,7 +54725,7 @@ Address,Quality,Size,Name
 0x00000071009105bc,U,000092,
 0x0000007100910618,U,000036,uking::SaveSystem::dtorDelete
 0x000000710091063c,U,000944,uking::SaveSystem::init
-0x00000071009109ec,U,000680,uking::SaveSystem::invokedAutoSave
+0x00000071009109ec,U,000680,uking::SaveSystem::requestAutoSave
 0x0000007100910c94,U,000060,uking::SaveSystem::blockAutoSaveForTime
 0x0000007100910cd0,U,000052,uking::SaveSystem::isLoading
 0x0000007100910d04,U,000084,uking::SaveSystem::getScenePauseStateMaybe
@@ -61464,19 +61464,19 @@ Address,Quality,Size,Name
 0x0000007100a8c5a8,U,000272,uking::PosTrackerUploader::queueCleanUp
 0x0000007100a8c6b8,U,000184,uking::PosTrackerUploader::doCleanUp
 0x0000007100a8c770,U,000736,uking::PosTrackerUploader::postTrackBlock
-0x0000007100a8ca50,U,000104,uking::PosTrackerUploader::onPostObjectDone
+0x0000007100a8ca50,U,000104,uking::PosTrackerUploader::pollPostObject
 0x0000007100a8cab8,U,000020,
 0x0000007100a8cacc,L,000380,_ZN2nn3nex30_DDL_DataStorePreparePostParamD2Ev
 0x0000007100a8cc48,U,000688,uking::PosTrackerUploader::postSaveData
 0x0000007100a8cef8,U,000248,uking::PosTrackerUploader::acquireNexUniqueId
-0x0000007100a8cff0,U,000104,uking::PosTrackerUploader::onAcquireNexUniqueIdDone
+0x0000007100a8cff0,U,000104,uking::PosTrackerUploader::pollAcquireNexUniqueId
 0x0000007100a8d058,U,000488,uking::PosTrackerUploader::initializeNex
 0x0000007100a8d240,U,000188,uking::PosTrackerUploader::waitForNetwork
 0x0000007100a8d2fc,U,000248,uking::PosTrackerUploader::loadNetworkServiceAccountIdToken
 0x0000007100a8d3f4,U,000260,uking::PosTrackerUploader::loginToNgs
 0x0000007100a8d4f8,U,001656,uking::PosTrackerUploader::fetchServerSettings
 0x0000007100a8db70,U,000904,uking::PosTrackerUploader::createDataStoreClient
-0x0000007100a8def8,U,000292,uking::PosTrackerUploader::cleanUpNex
+0x0000007100a8def8,U,000292,uking::PosTrackerUploader::logoutFromNgs
 0x0000007100a8e01c,U,000160,uking::PosTrackerUploader::finalizeNex
 0x0000007100a8e0bc,L,000584,_ZN2nn3nex14ThreadVariableIjE6GetRefEv
 0x0000007100a8e304,U,000428,_ZNSt3__127__tree_balance_after_insertIPNS_16__tree_node_baseIPvEEEEvT_S5_
@@ -62103,7 +62103,7 @@ Address,Quality,Size,Name
 0x0000007100aab134,U,000244,_ZN4sead16WFixedSafeStringILi8EEaSERKNS_14SafeStringBaseIDsEE
 0x0000007100aab228,U,000004,nullsub_3124
 0x0000007100aab22c,U,000080,
-0x0000007100aab27c,U,001404,uking::getSoundNumberForStage
+0x0000007100aab27c,U,001404,uking::getStageBgmType
 0x0000007100aab7f8,U,000264,uking::isCurrentMapTypeMainFieldOrGameTestField
 0x0000007100aab900,U,000084,uking::setSoundPausedByType
 0x0000007100aab954,U,000032,
