@@ -440,7 +440,7 @@ void PauseMenuDataMgr::doLoadFromGameData() {
                    isMasterSwordActorName(mLastAddedItem->getName()) &&
                    getFlag_MasterSwordRecoverTime() <= sead::Mathf::epsilon() &&
                    mLastAddedItem->getValue() <= 0) {
-            const s32 new_value = getWeaponInventoryLife(mLastAddedItem->getName());
+            const s32 new_value = getWeaponInitialLife(mLastAddedItem->getName());
             mLastAddedItem->mValue = new_value;
             setFlag_PorchItem_Value1(new_value, s32(idx));
         }
@@ -1239,14 +1239,14 @@ void PauseMenuDataMgr::setCookDataOnLastAddedItem(const uking::CookItem& cook_it
     mLastAddedItem->sortIngredients();
 }
 
-void PauseMenuDataMgr::autoEquipLastAddedItem() {
+void PauseMenuDataMgr::equipLastAddedItem() {
     if (mLastAddedItem && mLastAddedItem->getType() <= PouchItemType::ArmorLower) {
         const auto lock = sead::makeScopedLock(mCritSection);
-        autoEquip(mLastAddedItem, getItems());
+        equipItem(mLastAddedItem, getItems());
     }
 }
 
-const sead::SafeString& PauseMenuDataMgr::autoEquip(PouchItem* item,
+const sead::SafeString& PauseMenuDataMgr::equipItem(PouchItem* item,
                                                     const sead::OffsetList<PouchItem>& list) {
     const auto type = item->getType();
     if (type == PouchItemType::KeyItem)
@@ -1287,7 +1287,7 @@ const sead::SafeString& PauseMenuDataMgr::autoEquip(PouchItem* item,
     return sead::SafeString::cEmptyString;
 }
 
-void PauseMenuDataMgr::unequipAll(PouchItemType type) {
+void PauseMenuDataMgr::unequipByType(PouchItemType type) {
     const auto lock = sead::makeScopedLock(mCritSection);
 
     if (type == PouchItemType::Arrow)
@@ -1710,7 +1710,7 @@ void PauseMenuDataMgr::restoreMasterSword(bool only_if_broken) {
             if (only_if_broken && item.getValue() > 0)
                 break;
 
-            item.mValue = getWeaponInventoryLife(item.getName());
+            item.mValue = getWeaponInitialLife(item.getName());
             if (!mIsPouchForQuest && idx >= 0)
                 setFlag_PorchItem_Value1(item.mValue, idx);
 
@@ -2009,13 +2009,13 @@ bool PauseMenuDataMgr::switchEquipment(const sead::SafeString& name, int* value,
 
     if (type == PouchItemType::Arrow) {
         if (target->getValue() > 0) {
-            autoEquip(target, items);
+            equipItem(target, items);
             return true;
         }
         return false;
     }
 
-    autoEquip(target, items);
+    equipItem(target, items);
 
     const bool is_weapon = type <= PouchItemType::Shield;
     if (modifier && is_weapon)
@@ -2897,28 +2897,28 @@ void PauseMenuDataMgr::initInventoryForOpenWorldDemo() {
 
     addNonDefaultItem("Weapon_Sword_001",
                       info ? ksys::act::getGeneralLife(info, "Weapon_Sword_001") : 30);
-    autoEquipLastAddedItem();
+    equipLastAddedItem();
 
     addNonDefaultItem("Weapon_Shield_001",
                       info ? ksys::act::getGeneralLife(info, "Weapon_Shield_001") : 30);
-    autoEquipLastAddedItem();
+    equipLastAddedItem();
 
     addNonDefaultItem("Weapon_Bow_001",
                       info ? ksys::act::getGeneralLife(info, "Weapon_Bow_001") : 30);
-    autoEquipLastAddedItem();
+    equipLastAddedItem();
 
     addNonDefaultItem("Armor_001_Head", 0);
-    autoEquipLastAddedItem();
+    equipLastAddedItem();
 
     addNonDefaultItem("Armor_116_Upper", 0);
-    autoEquipLastAddedItem();
+    equipLastAddedItem();
 
     addNonDefaultItem("Armor_001_Lower", 0);
-    autoEquipLastAddedItem();
+    equipLastAddedItem();
 
     for (int i = 0; i < 10; ++i) {
         addNonDefaultItem("Obj_ArrowBundle_A_01", 1);
-        autoEquipLastAddedItem();
+        equipLastAddedItem();
     }
 
     if (!ksys::util::getDebugHeap()) {
@@ -3032,9 +3032,9 @@ void PauseMenuDataMgr::unequip(PouchItem* item) {
 }
 
 // FIXME: types
-bool PauseMenuDataMgr::useItemFromRecipeAndSave(void* unk, int multiplier, PouchItem* item) {
+bool PauseMenuDataMgr::useRecipeMaterials(void* unk, int multiplier, PouchItem* item) {
     auto lock = sead::makeScopedLock(mCritSection);
-    useItemFromRecipe(&mItemLists, unk, multiplier, item);
+    useRecipeMaterials(&mItemLists, unk, multiplier, item);
     saveToGameData(getItems());
     return true;
 }

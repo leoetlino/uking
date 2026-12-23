@@ -104,7 +104,7 @@ int getBowArrowNumPerShot(const sead::SafeString& name) {
     return 1;
 }
 
-int getWeaponInventoryLife(const sead::SafeString& name) {
+int getWeaponInitialLife(const sead::SafeString& name) {
     auto* info = ksys::act::InfoData::instance();
     if (!info)
         return 0;

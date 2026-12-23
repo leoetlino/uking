@@ -291,11 +291,11 @@ public:
 
     void setCookDataOnLastAddedItem(const uking::CookItem& cook_item);
 
-    void autoEquipLastAddedItem();
-    const sead::SafeString& autoEquip(PouchItem* item, const sead::OffsetList<PouchItem>& list);
+    void equipLastAddedItem();
+    const sead::SafeString& equipItem(PouchItem* item, const sead::OffsetList<PouchItem>& list);
     /// Unequip all inventory items with the specified type.
     /// If type is PouchItemType::Invalid, all inventory items will be unequipped.
-    void unequipAll(PouchItemType type = PouchItemType::Invalid);
+    void unequipByType(PouchItemType type = PouchItemType::Invalid);
 
     void removeItem(const sead::SafeString& name);
     void removeWeaponIfEquipped(const sead::SafeString& name);
@@ -393,7 +393,7 @@ public:
     void unequip(PouchItem* item);
 
     // FIXME: types
-    bool useItemFromRecipeAndSave(void* unk, int multiplier, PouchItem* item);
+    bool useRecipeMaterials(void* unk, int multiplier, PouchItem* item);
 
     void holdItem(PouchItem* item);
 
@@ -441,7 +441,7 @@ private:
     const sead::OffsetList<PouchItem>& getItems() const { return mItemLists.list1; }
 
     // FIXME: types
-    bool useItemFromRecipe(Lists* lists, void* unk, int multiplier, PouchItem* item);
+    bool useRecipeMaterials(Lists* lists, void* unk, int multiplier, PouchItem* item);
 
     PouchItem* getItemHead(PouchCategory category) const {
         auto* p_head = mListHeads[s32(category)];
