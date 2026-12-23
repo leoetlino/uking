@@ -137,12 +137,13 @@ public:
     bool parse(map::MubinIter* iter, sead::Heap* heap) override;
 
     Rail* getRail() const;
-    RailPoint* getJunctionPoint() const;
+    /// Returns a null-terminated array.
+    RailPoint** getJunctionPoints() const;
     void parseJunctions(PlacementRailMgr* placement_rail_mgr, s32 idx, u32 hash, sead::Heap* heap);
 
 protected:
     Rail* mRail;
-    RailPoint* mJunctionPoint;
+    RailPoint** mJunctionPoints;
 };
 
 class RailConnectable : public Rail {

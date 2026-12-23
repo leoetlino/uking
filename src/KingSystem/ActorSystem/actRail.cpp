@@ -188,16 +188,16 @@ RailConnectablePoint::RailConnectablePoint() = default;
 RailConnectablePoint::~RailConnectablePoint() {
     sead::HeapMgr::instance()->getCurrentHeap();
 
-    if (mJunctionPoint)
-        util::safeDeleteArray(mJunctionPoint);
+    if (mJunctionPoints)
+        util::safeDeleteArray(mJunctionPoints);
 }
 
 Rail* RailConnectablePoint::getRail() const {
     return mRail;
 }
 
-RailPoint* RailConnectablePoint::getJunctionPoint() const {
-    return mJunctionPoint;
+RailPoint** RailConnectablePoint::getJunctionPoints() const {
+    return mJunctionPoints;
 }
 
 bool RailConnectablePoint::parse(map::MubinIter* iter, sead::Heap* heap) {
