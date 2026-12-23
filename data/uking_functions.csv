@@ -45252,7 +45252,7 @@ Address,Quality,Size,Name
 0x00000071006dbc24,U,000092,uking::act::DropData::getRuntimeTypeInfo
 0x00000071006dbc80,U,000008,uking::act::DropData::clearFlags
 0x00000071006dbc88,U,000012,uking::act::DropData::isHappy
-0x00000071006dbc94,U,000012,uking::act::DropData::isFlag1Set
+0x00000071006dbc94,U,000012,uking::act::DropData::isNoDrop
 0x00000071006dbca0,U,000012,uking::act::DropData::m5
 0x00000071006dbcac,U,000004,uking::act::DropData::dtor
 0x00000071006dbcb0,U,000004,uking::act::DropData::dtorDelete
