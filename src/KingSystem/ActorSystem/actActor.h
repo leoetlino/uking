@@ -271,7 +271,7 @@ public:
     virtual IDamageManager* getDamageMgr();
     virtual void getMagneComponent();
     virtual void getIPlayer();
-    virtual void getRideInfo();
+    virtual void getHorseRider();
     virtual void getRidableUnit();
     virtual void getAnimalUnit();
     virtual void getRidable();
