@@ -69,12 +69,12 @@ public:
     s32 getField50() override { return mField_50; }
     s32 getField54() override { return mField_54; }
     bool checkDamageFlags() override { return false; }
-    s32 getFlags2() override { return mFlags2; }
+    s32 getDamageCause() override { return mDamageCause; }
     virtual f32 getStasisBlowPowerRatio() { return 0.0f; }
-    virtual bool getStasisBlowVelocity(sead::Vector3f* velocity) { return false; }
+    virtual bool getStasisImpulse(sead::Vector3f* impulse) { return false; }
     virtual bool applyDamage(s32& life);
     virtual bool handleMessage(const ksys::Message&) { return false; }
-    virtual void accumulateStasisBlowVelocity() {}
+    virtual void accumulateStasisImpulse() {}
     virtual s32 getNumCallbacks();
     virtual bool initCallbacks(sead::Heap* heap);
 
@@ -100,7 +100,7 @@ public:
     virtual s32 getDamageImpulse() { return 0; }
     virtual s64 getAttackOtherMaterialMask() { return 0; }
     virtual s64 tgSensorMaterialOnHitMaybe() { return 0; }
-    virtual bool getAttackSourceMtx(sead::Matrix34f* mtx) { return false; }
+    virtual bool getAttackerMtx(sead::Matrix34f* mtx) { return false; }
 
     // FIXME: incomplete. Return dummy Base Proc Link
     virtual ksys::frm::BaseProcLink* getAttacker();
@@ -108,7 +108,7 @@ public:
     // FIXME: incomplete. Same as getAttacker, but return different Actor ProcLink I assume.
     virtual s64 m37();
 
-    virtual s32 isDamageSourceObjectMaybe() { return 0; }
+    virtual s32 isDamageRigidBody() { return 0; }
 
     // FIXME: Incomplete. Call isSlowTimeOrPlayerSlowStartInterval
     virtual bool isSlowTime();
@@ -119,7 +119,7 @@ public:
     virtual void applyAttackInfoStateChangeDamage() {}
     virtual bool canTakeDamage();
     virtual void applyRequestedDamage() {}
-    virtual void handleDamageForPlayer(u32* a2, u32* a3, u32* a4, u32* a5, u32* a6);
+    virtual void getForcedDamage(u32* a2, u32* a3, u32* a4, u32* a5, u32* a6);
     virtual bool addDamage(s64 a2, s32 damage, s32 df48, s32 minDmg, s32 f50, s32 f54, s32 f40);
     virtual void onApplyDamage() {}
 
@@ -140,7 +140,7 @@ private:
     s32 mMinDmg = 0;
     s32 mField_50 = -1;
     s32 mField_54 = -1;
-    s32 mFlags2 = 0;
+    s32 mDamageCause = 0;
     s32 mDamageType = 0;
     s32 mDamageReactionTableStuff = -1;
     u8 mField_64 = 0;

@@ -29,11 +29,11 @@ public:
     bool init();
     void setAndAcquirePlayer(PlayerBase* player);  // requires CombatActor and PlayerBase
     void resetPlayer(PlayerBase* player);
-    bool acquireHorse(ksys::frm::BaseProc* horse);
+    bool setHorse(ksys::frm::BaseProc* horse);
     void setHorseLink(const ksys::frm::BaseProcLink& horse_link);
     PlayerBase* getPlayer() const;
     PlayerBase* getPlayer_() const;                // possibly duped by compiler?
-    ksys::act::Actor* getRiddenHorse() const;      // requires PlayerBase vtable
+    ksys::act::Actor* getRiddenMount() const;      // requires PlayerBase vtable
     void setMaxLifeForPlayerActor(s32 max_heart);  // requires PlayerBase
     s32 getMaxLifeFromPlayerActor() const;
     void setMaxHeartValue(s32 quarter_hearts);
@@ -42,7 +42,7 @@ public:
     void setLifeForPlayerActor(s32 life);
     s32 getLifeFromPlayerActor() const;
     void updateCurrentHartFlagFromPlayerActor();  // TODO
-    void updateLifeAfterGameOver();               // requires a global flag
+    void updateLifeFromGameData();                // requires a global flag
     void
     resetLifeToBeforeSwordPull();     // requires HeartDisplayMgr (0x25D6578) and PlayerBase vtable
     void saveLifeInfoForSwordPull();  // requires PlayerBase vtable

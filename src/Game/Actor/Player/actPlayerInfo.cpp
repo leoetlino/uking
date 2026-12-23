@@ -24,7 +24,7 @@ void PlayerInfo::resetPlayer(PlayerBase* player) {
     }
 }
 
-bool PlayerInfo::acquireHorse(ksys::frm::BaseProc* horse) {
+bool PlayerInfo::setHorse(ksys::frm::BaseProc* horse) {
     return mHorseLink.setProc(horse, false);
 }
 

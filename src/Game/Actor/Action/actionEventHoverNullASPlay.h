@@ -22,7 +22,7 @@ protected:
     void calc_() override;
 
     void resetAllMotion(ksys::act::Actor* actor) {
-        mCharacterStateChanger.resetRigidBodyMotion(actor);
+        mCharacterStateChanger.resetMotionTypes(actor);
         mCharacterStateChanger.resetCharacterState(actor->getCharacterController());
     }
 

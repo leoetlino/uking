@@ -16,7 +16,7 @@ public:
 
     void changeCharacterState(ksys::phys::CharacterController* cc,
                               ksys::phys::CharacterController::State state);
-    void resetRigidBodyMotion(ksys::act::Actor* actor);
+    void resetMotionTypes(ksys::act::Actor* actor);
     void resetCharacterState(ksys::phys::CharacterController* cc);
     void saveFlags(ksys::phys::CharacterController* cc);
     void restoreSavedFlags(ksys::phys::CharacterController* cc);
