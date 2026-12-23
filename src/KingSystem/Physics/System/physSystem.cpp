@@ -136,7 +136,7 @@ RagdollControllerKeyList* System::getRagdollCtrlKeyList() const {
     return mSystemData->getRagdollCtrlKeyList();
 }
 
-bool System::isHavokMainHeapOom() const {
+bool System::isHavokMainHeapLow() const {
     return static_cast<f32>(mHavokAllocator->getHeapFreeSize()) /
                static_cast<f32>(mHavokAllocator->getHeapSize()) <
            0.05f;

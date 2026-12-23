@@ -38,10 +38,10 @@ public:
     int setMapObject(u32 hash_id, u32 srt_hash, act::PreActor* object);
     act::PreActor* getMapObject(int shape_idx) const;
 
-    bool setInstanceEnabled(int actor_idx, bool enabled);
+    bool setActorInstancesEnabled(int actor_idx, bool enabled);
 
     void processUpdates();
-    void recomputeTransformMatrix();
+    void applyPendingTransforms();
     void setTransform(const sead::Matrix34f& mtx);
     void resetExtraTransformsAndApply();
 

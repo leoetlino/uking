@@ -134,7 +134,7 @@ public:
     // 0x000000710121684c
     void decrementWorldUnkCounter(ContactLayerType layer_type);
 
-    bool isHavokMainHeapOom() const;
+    bool isHavokMainHeapLow() const;
 
     sead::Heap* getPhysicsTempHeap(LowPriority low_priority) const;
 

@@ -105,7 +105,7 @@ void PlacementMap::updateObjectCollisionAndId(int index, PreActor* obj) {
         obj->setFlags0(PreActor::Flag0::StaticCompoundInstanceEnabled);
         enabled = true;
     }
-    sc->setInstanceEnabled(idx, enabled);
+    sc->setActorInstancesEnabled(idx, enabled);
 }
 
 bool PlacementMap::parseStaticMap_(sead::Heap* heap, u8* data) {
@@ -254,7 +254,7 @@ void PlacementMap::setStaticCompoundInstanceEnabled(PreActor* obj, bool enabled)
     auto* resource = mRes[idx].mRes.getResource();
     if (auto* sc = sead::DynamicCast<ksys::phys::StaticCompound>(resource)) {
         s16 sc_id = obj->getStaticCompoundActorId();
-        sc->setInstanceEnabled(sc_id, enabled);
+        sc->setActorInstancesEnabled(sc_id, enabled);
     }
 }
 

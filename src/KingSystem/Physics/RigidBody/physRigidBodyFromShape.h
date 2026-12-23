@@ -54,7 +54,7 @@ public:
     ~RigidBodyFromShape() override;
 
     ShapeType getShapeType() const;
-    const MaterialMask* tryGetMaterialMask() const;
+    const MaterialMask* getMaterialMask() const;
 
 protected:
     const hkpShape* getNewHavokShape_() override;

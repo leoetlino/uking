@@ -500,17 +500,16 @@ void RigidBody::freeze(ShouldFreeze should_freeze, PreserveVelocities preserve_v
     }
 }
 
-void RigidBody::setFixedAndPreserveImpulse(Fixed fixed,
-                                           MarkLinearVelAsDirty mark_linear_vel_as_dirty) {
-    if (hasFlag(Flag::FixedWithImpulsePreserved) != bool(fixed)) {
-        mFlags.change(Flag::FixedWithImpulsePreserved, bool(fixed));
+void RigidBody::setPaused(Fixed fixed, MarkLinearVelAsDirty mark_linear_vel_as_dirty) {
+    if (hasFlag(Flag::Paused) != bool(fixed)) {
+        mFlags.change(Flag::Paused, bool(fixed));
         if (!bool(fixed) && bool(mark_linear_vel_as_dirty)) {
             setMotionFlag(MotionFlag::DirtyLinearVelocity);
         }
     }
 
-    freeze(ShouldFreeze{hasFlag(Flag::FixedWithImpulsePreserved) || hasFlag(Flag::Fixed)},
-           PreserveVelocities{true}, PreserveMaxImpulse{true});
+    freeze(ShouldFreeze{hasFlag(Flag::Paused) || hasFlag(Flag::Fixed)}, PreserveVelocities{true},
+           PreserveMaxImpulse{true});
 }
 
 void RigidBody::setFixed(Fixed fixed, PreserveVelocities preserve_velocities) {
@@ -522,8 +521,8 @@ void RigidBody::setFixed(Fixed fixed, PreserveVelocities preserve_velocities) {
         }
     }
 
-    freeze(ShouldFreeze{hasFlag(Flag::FixedWithImpulsePreserved) || hasFlag(Flag::Fixed)},
-           preserve_velocities, PreserveMaxImpulse{false});
+    freeze(ShouldFreeze{hasFlag(Flag::Paused) || hasFlag(Flag::Fixed)}, preserve_velocities,
+           PreserveMaxImpulse{false});
 }
 
 void RigidBody::resetFrozenVelocities() {
@@ -658,7 +657,7 @@ void RigidBody::setContactLayer(ContactLayer layer) {
     if (isSensor())
         info = sensorCollisionMaskSetLayer(layer, info);
     else
-        info = makeEntityCollisionMask(layer, info);
+        info = setEntityCollisionMaskLayer(layer, info);
 
     if (current_info != info)
         setCollisionFilterInfo(info);

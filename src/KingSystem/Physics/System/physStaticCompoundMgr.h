@@ -34,7 +34,7 @@ public:
     StaticCompoundRigidBodyGroup* getBodyGroup(int group_index) const;
     bool hasBodyGroup(const StaticCompoundRigidBodyGroup* group) const;
     void processUpdates();
-    void recomputeTransformMatrix();
+    void applyPendingTransforms();
 
     sead::Matrix34f getTransformedMatrix(StaticCompoundRigidBodyGroup* const& p_group,
                                          const sead::Matrix34f& mtx) const;

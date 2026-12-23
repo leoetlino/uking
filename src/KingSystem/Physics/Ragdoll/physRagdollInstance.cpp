@@ -102,7 +102,7 @@ bool RagdollInstance::doInit(const RagdollParam* param, sead::DirectResource* re
         EntityCollisionMask mask;
         if (mGroupHandler)
             mask.regular.group_handler_index.SetUnsafe(mGroupHandler->getIndex());
-        mask.raw = makeEntityCollisionMask(mContactLayer, mask.raw);
+        mask.raw = setEntityCollisionMaskLayer(mContactLayer, mask.raw);
         mask.raw = setEntityCollisionMaskGroundHit(GroundHit::HitAll, mask.raw);
         setBitFields(&mask.raw,  //
                      std::make_pair(mask.regular.ragdoll_bone_index, i),
@@ -332,10 +332,9 @@ void RagdollInstance::scaleBy(float scale) {
         mSkeletonMapper->getSkeletonPose().scaleReferencePose(scale);
 }
 
-void RagdollInstance::setFixedAndPreserveImpulse(Fixed fixed,
-                                                 MarkLinearVelAsDirty mark_linear_vel_as_dirty) {
+void RagdollInstance::setPaused(Fixed fixed, MarkLinearVelAsDirty mark_linear_vel_as_dirty) {
     for (auto* body : mBoneRigidBodies)
-        body->setFixedAndPreserveImpulse(fixed, mark_linear_vel_as_dirty);
+        body->setPaused(fixed, mark_linear_vel_as_dirty);
 }
 
 void RagdollInstance::resetFrozenVelocities() {

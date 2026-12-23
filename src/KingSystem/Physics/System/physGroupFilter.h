@@ -75,11 +75,9 @@ public:
         m_collisionLookupTable[layer - getLayerFirst()] = mask;
     }
 
-    /// Indicates whether contact between layerA and layerB should never be ignored,
-    /// even if the corresponding rigid bodies are configured to ignore each other's layer.
-    virtual bool shouldContactNeverBeIgnored(ContactLayer layerA, ContactLayer layerB) {
-        return true;
-    }
+    /// Indicates whether contact between layerA and layerB should be ignored,
+    /// even if the corresponding rigid bodies have each other's layer enabled.
+    virtual bool shouldIgnoreContact(ContactLayer layerA, ContactLayer layerB) { return true; }
 
     /// Make a collision filter mask with the specified layer and ground hit type.
     virtual u32 makeCollisionFilterInfo(ContactLayer layer, GroundHit ground_hit) = 0;

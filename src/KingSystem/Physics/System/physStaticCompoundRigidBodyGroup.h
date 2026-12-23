@@ -59,8 +59,8 @@ public:
 
     void resetExtraTransforms();
     void resetExtraTransformsAndApply();
-    void applyExtraTransforms();
-    void recomputeTransformMatrix();
+    void applyTransform();
+    void applyPendingTransforms();
 
     void setExtraTransform(const sead::Matrix34f& matrix, int index);
     const sead::Matrix34f& getExtraTransform(int index) const;

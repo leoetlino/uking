@@ -220,7 +220,7 @@ void ContactMgr::clearContactPoints() {
     }
 }
 
-void ContactMgr::removeContactPointsWithBody(RigidBody* body) {
+void ContactMgr::invalidateContactPointsWithBody(RigidBody* body) {
     auto lock = sead::makeScopedLock(mContactPointInfoMutex);
     for (int i = 0; i < mNumContactPoints; ++i) {
         ContactPoint& point = mContactPointPool[i];
