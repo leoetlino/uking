@@ -54,7 +54,7 @@ public:
     const RailPoint* getPoint(s32 idx) const;
     RailPoint* getPoint(s32 idx);
 
-    const map::SRT& getPointSRT(s32 idx) const;
+    const sead::Vector3f& getPointScale(s32 idx) const;
     const sead::Vector3f& getPointRotate(s32 idx) const;
     const sead::Vector3f& getPointTranslate(s32 idx) const;
     const sead::Vector3f& getControlPoint(s32 rail_idx, s32 pt_idx) const;

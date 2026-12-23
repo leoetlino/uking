@@ -86,8 +86,8 @@ RailPoint* Rail::getPoint(s32 idx) {
     return mRailPoints[idx];
 }
 
-const map::SRT& Rail::getPointSRT(s32 idx) const {
-    return mRailPoints[idx]->mSRT;
+const sead::Vector3f& Rail::getPointScale(s32 idx) const {
+    return mRailPoints[idx]->mSRT.scale;
 }
 
 const sead::Vector3f& Rail::getPointRotate(s32 idx) const {
