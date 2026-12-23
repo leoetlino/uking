@@ -183,7 +183,7 @@ bool BaseProcMgr::canPushJobs() const {
     return mJobPushEnabled && mJobPushSuspended != 1;
 }
 
-void BaseProcMgr::pushJobQueues(sead::WorkerMgr* mgr, JobType type, bool skip_access_check) {
+void BaseProcMgr::runJobQueues(sead::WorkerMgr* mgr, JobType type, bool skip_access_check) {
     if (!canPushJobs())
         return;
 
@@ -244,7 +244,7 @@ bool BaseProcMgr::enqueueJobRequests(sead::FixedSizeJQ* jq, JobRequestArray* req
     return true;
 }
 
-void BaseProcMgr::setJobType(JobType type) {
+void BaseProcMgr::resetEnqueuedJobCountAndSetJobType(JobType type) {
     mProcJobQue->clear();
     mJobType = type;
 }
@@ -266,7 +266,7 @@ bool BaseProcMgr::enqueueMoreJobs(sead::FixedSizeJQ* jq, JobType type, u8 prio, 
     return true;
 }
 
-void BaseProcMgr::setActorJobTypeAndPrio(JobType type, s32 prio, bool skip_access_check) {
+void BaseProcMgr::beginJobPhase(JobType type, s32 prio, bool skip_access_check) {
     mStatus = Status::ProcessingActorJobs;
     mJobType = type;
     mCurrentlyProcessingPrio = prio;
@@ -282,15 +282,15 @@ void BaseProcMgr::goIdle() {
     mCurrentlyProcessingPrio = 8;
 }
 
-void BaseProcMgr::jobInvoked(BaseProcJobLink* link, s32 num_procs) {
+void BaseProcMgr::invokeJobs(BaseProcJobLink* link, s32 num_procs) {
     if (num_procs == 1) {
-        link->getProc()->jobInvoked(mJobType);
+        link->getProc()->invokeJobs(mJobType);
         return;
     }
 
     const auto& lists = getJobLists(mJobType);
     for (int i = 0; link && [&] { return i < num_procs; }(); ++i) {
-        link->getProc()->jobInvoked(mJobType);
+        link->getProc()->invokeJobs(mJobType);
         link = static_cast<BaseProcJobLink*>(lists.getNextJob(link));
     }
 }
@@ -367,7 +367,7 @@ bool BaseProcMgr::hasFinishedDeletingAllProcs() {
     return mNumPendingDeletions == 0;
 }
 
-bool BaseProcMgr::isHighPriorityThread() const {
+bool BaseProcMgr::isMainOrHavokWorkerThread() const {
     const auto current_thread = sead::ThreadMgr::instance()->getCurrentThread();
 
     if (!current_thread)
@@ -384,7 +384,7 @@ bool BaseProcMgr::isHighPriorityThread() const {
 bool BaseProcMgr::isAccessingProcSafe(BaseProc* proc, BaseProc* other) const {
     [[maybe_unused]] const auto current_thread = sead::ThreadMgr::instance()->getCurrentThread();
 
-    if (!isHighPriorityThread())
+    if (!isMainOrHavokWorkerThread())
         return true;
 
     if (mSkipAccessCheck)
@@ -587,9 +587,9 @@ void BaseProcMgr::blockInitializerTasks() {
     mProcInitializer->blockPendingTasks();
 }
 
-void BaseProcMgr::restartInitializerThreads() {
+void BaseProcMgr::blockInitializerTasksAndRestartThreads() {
     blockInitializerTasks();
-    mProcInitializer->restartThreads();
+    mProcInitializer->pauseAndResumeThreads();
 }
 
 void BaseProcMgr::pauseInitializerThreads() {
@@ -605,12 +605,12 @@ void BaseProcMgr::unblockInitDeleteTasks() {
     mProcInitializer->unblockPendingTasks();
 }
 
-void BaseProcMgr::pauseInitializerMainThread() {
-    mProcInitializer->pauseMainThread();
+void BaseProcMgr::pauseInitializerMainCoreThread() {
+    mProcInitializer->pauseMainCoreThread();
 }
 
-void BaseProcMgr::resumeInitializerMainThread() {
-    mProcInitializer->resumeMainThread();
+void BaseProcMgr::resumeInitializerMainCoreThread() {
+    mProcInitializer->resumeMainCoreThread();
 }
 
 bool BaseProcMgr::isAnyInitializerThreadActive() const {
@@ -633,14 +633,14 @@ void BaseProcMgr::setActorGenerationEnabled(bool enabled) {
     mProcInitializer->setActorGenerationEnabled(enabled);
 }
 
-void BaseProcMgr::incrementStageUnloadDepth() {
-    if (mStageUnloadDepth != 0xFF)
-        ++mStageUnloadDepth;
+void BaseProcMgr::disableDeleteLinkCheck() {
+    if (mDeleteLinkCheckDisableCount != 0xFF)
+        ++mDeleteLinkCheckDisableCount;
 }
 
-void BaseProcMgr::decrementStageUnloadDepth() {
-    if (mStageUnloadDepth != 0)
-        --mStageUnloadDepth;
+void BaseProcMgr::enableDeleteLinkCheck() {
+    if (mDeleteLinkCheckDisableCount != 0)
+        --mDeleteLinkCheckDisableCount;
 }
 
 // NON_MATCHING: reorderings

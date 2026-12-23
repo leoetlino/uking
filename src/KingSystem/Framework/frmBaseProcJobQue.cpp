@@ -127,7 +127,7 @@ bool BaseProcJobQue::enqueueJobRequests(sead::FixedSizeJQ* queue,
 }
 
 void BaseProcJob::invoke() {
-    BaseProcMgr::instance()->jobInvoked(mJobLink, mNumProcs);
+    BaseProcMgr::instance()->invokeJobs(mJobLink, mNumProcs);
 }
 
 }  // namespace ksys::frm

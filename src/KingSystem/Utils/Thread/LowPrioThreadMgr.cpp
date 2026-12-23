@@ -20,7 +20,7 @@ LowPrioThreadMgr::~LowPrioThreadMgr() {
     mCoreThreadTasks.freeBuffer();
 }
 
-bool LowPrioThreadMgr::startThread(const LowPrioThreadMgr::InitArg& initArg) {
+bool LowPrioThreadMgr::startThreads(const LowPrioThreadMgr::InitArg& initArg) {
     const u32 num_cores = sead::CoreInfo::getNumCores();
 
     mCoreThreadTasks.tryAllocBuffer(num_cores, initArg.heap);
@@ -63,11 +63,11 @@ bool LowPrioThreadMgr::submitRequest(const LowPrioThreadMgr::Request& request) {
 
     for (s32 i = 0; i < num_tasks; i++) {
         if (mask.isOnBit(i) && mCoreThreadTasks[i].task_thread) {
-            s32 active_tasks = mCoreThreadTasks[i].task_thread->getNumActiveTasks();
+            s32 queued_tasks = mCoreThreadTasks[i].task_thread->getNumQueuedTasks();
 
-            if (active_tasks < min) {
+            if (queued_tasks < min) {
                 thread_idx = i;
-                min = active_tasks;
+                min = queued_tasks;
             }
         }
     }

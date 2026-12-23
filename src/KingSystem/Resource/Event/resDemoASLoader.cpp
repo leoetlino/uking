@@ -72,11 +72,11 @@ bool DemoASLoader::finishLoad() {
         for (int i = 0; i < mNumAS; ++i) {
             auto& handle = mHandles[i];
 
-            if (handle.isReadyOrNeedsParse())
+            if (handle.isReadyToParse())
                 handle.parseResource(nullptr);
 
-            if (handle.isReady()) {
-                if (handle.checkLoadStatus()) {
+            if (handle.isReadyOrFailed()) {
+                if (handle.hasLoadFailed()) {
                     mStatus = Status::Failed;
                     ready = false;
                     break;

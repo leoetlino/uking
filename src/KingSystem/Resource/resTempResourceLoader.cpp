@@ -39,7 +39,7 @@ void TempResourceLoader::unload() {
     }
 
     if (mWork)
-        mWork->setEvent();
+        mWork->signalEvent();
 }
 
 bool TempResourceLoader::init(const InitArg& arg) {
@@ -55,8 +55,8 @@ bool TempResourceLoader::isSuccess() const {
     return !isLoading() && mHandle.isSuccess();
 }
 
-bool TempResourceLoader::checkLoadStatus() const {
-    return !isLoading() && mHandle.checkLoadStatus();
+bool TempResourceLoader::hasLoadFailed() const {
+    return !isLoading() && mHandle.hasLoadFailed();
 }
 
 void TempResourceLoader::requestLoad(LoadArg& arg) {
@@ -73,9 +73,9 @@ void TempResourceLoader::requestLoad(LoadArg& arg) {
         stubbedLogFunction();
 }
 
-sead::DirectResource* TempResourceLoader::getResourceForLoadRequest(Context* context) {
-    if (!mLoadArg.use_handle || !mHandle.requestedLoad() || mHandle.hasParsedResource() ||
-        !mHandle.isReadyOrNeedsParse()) {
+sead::DirectResource* TempResourceLoader::tryFinishLoad(Context* context) {
+    if (!mLoadArg.use_handle || !mHandle.requestedLoad() || mHandle.isParseFinished() ||
+        !mHandle.isReadyToParse()) {
         return nullptr;
     }
 

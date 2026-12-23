@@ -125,7 +125,7 @@ public:
 
     void cancelTasks();
     void waitForTaskQueuesToEmpty();
-    s32 getNumActiveTasksOnResLoadingThread() const;
+    s32 getNumQueuedTasksOnResLoadingThread() const;
 
     OffsetReadFileDevice* getOffsetReadFileDevice() const;
     sead::ArchiveFileDevice* getArchiveFileDev1();
@@ -134,8 +134,8 @@ public:
     void setFlag2000Or5000(s32 type);
     void resetFlag20000();
 
-    void copyLoadRequest(LoadRequest* request, const sead::SafeString& path,
-                         const ILoadRequest* source_request);
+    void setupLoadRequest(LoadRequest* request, const sead::SafeString& path,
+                          const ILoadRequest* source_request);
 
     EntryFactoryBase* getFactoryForPath(const sead::SafeString& path) const;
 
@@ -149,7 +149,7 @@ public:
     void requestUnload(ResourceBinder* handle);
     void requestUnloadForSync(ResourceBinder* handle);
 
-    void registerUnit(ResourceUnit* unit);
+    void registerUnitForClear(ResourceUnit* unit);
     void deregisterUnit(ResourceUnit* unit);
 
     void requestClearCache(ResourceUnit** p_unit, Task* task = nullptr);
@@ -198,7 +198,7 @@ public:
         const ResourceUnit::InitArg* unit_init_arg;
         MemoryMgr* arena;
     };
-    ResourceUnit* clearCachesAndGetUnit(const GetUnitArg& arg);
+    ResourceUnit* allocAndInitUnit(const GetUnitArg& arg);
 
     struct SetActorCreateInitializerThreadsArg {
         sead::PtrArray<TaskThread>* threads;
@@ -209,14 +209,14 @@ public:
     void pauseThreads();
     void resumeThreads();
 
-    sead::SZSDecompressor* getSzsDecompressor();
+    sead::SZSDecompressor* lockAndGetSzsDecompressor();
     void unlockSzsDecompressorCS();
     bool getUncompressedSize(u32* size, const sead::SafeString& path,
                              sead::FileDevice* device) const;
 
     void updateCompaction();
-    void setCompactionStopped(bool stopped);
-    bool isCompactionStopped() const;
+    void setCompactionEnabled(bool enabled);
+    bool isCompactionEnabled() const;
 
     void requestCalc();
     void waitForCalc();

@@ -75,7 +75,7 @@ void CreatePlayerEquipActorMgr::postCalc() {
         if (handle->isProcReady()) {
             if (isArmorCreateEquipmentSlot(i)) {
                 auto* actor = sead::DynamicCast<ksys::act::Actor>(handle->releaseAndWakeProc());
-                mEntries[i].mProcLink.acquire(actor, false);
+                mEntries[i].mProcLink.setProc(actor, false);
             }
             mEntries[i].mStatus = EntryStatus::Ready;
         }
@@ -135,7 +135,7 @@ ksys::act::Actor* CreatePlayerEquipActorMgr::tryGetEquipmentActor(s32 slot_idx) 
     if (handle.isAllocatedOrFailed()) {
         if (handle.isProcReady()) {
             auto* actor = sead::DynamicCast<ksys::act::Actor>(handle.releaseAndWakeProc());
-            mEntries[slot_idx].mProcLink.acquire(actor, false);
+            mEntries[slot_idx].mProcLink.setProc(actor, false);
         }
     }
 

@@ -12,7 +12,7 @@ namespace ksys {
 static const auto cSleepSpan = sead::TickSpan::makeFromMicroSeconds(10);
 
 TaskQueueBase::TaskQueueBase(sead::Heap* heap) : mQueueEmptyEvent(heap) {
-    mActiveTasks.initOffset(Task::getListNodeOffset());
+    mQueuedTasks.initOffset(Task::getListNodeOffset());
 }
 
 TaskQueueBase::~TaskQueueBase() {
@@ -31,11 +31,11 @@ void TaskQueueBase::clear() {
     lock();
 
     // Clear all tasks.
-    for (auto& task : mActiveTasks.robustRange()) {
-        mActiveTasks.erase(&task);
+    for (auto& task : mQueuedTasks.robustRange()) {
+        mQueuedTasks.erase(&task);
         task.onRemove();
     }
-    mActiveTasks.clear();
+    mQueuedTasks.clear();
 
     for (auto& lane : mLanes)
         lane.head_task = nullptr;
@@ -106,8 +106,8 @@ void TaskQueueBase::removeThread(TaskThread* thread) {
     mThreads.erase(mThreads.search(thread));
 }
 
-s32 TaskQueueBase::getNumActiveTasks() const {
-    return mActiveTasks.size();
+s32 TaskQueueBase::getNumQueuedTasks() const {
+    return mQueuedTasks.size();
 }
 
 s32 TaskQueueBase::countTasksInLane(u16 id) const {
@@ -119,7 +119,7 @@ s32 TaskQueueBase::countTasksInLane(u16 id) const {
     }
 
     s32 count = 0;
-    for (auto i = mActiveTasks.begin(mLanes[id].head_task), end = mActiveTasks.end(); i != end;
+    for (auto i = mQueuedTasks.begin(mLanes[id].head_task), end = mQueuedTasks.end(); i != end;
          ++i) {
         if (i->getLaneId() != id)
             break;
@@ -129,10 +129,10 @@ s32 TaskQueueBase::countTasksInLane(u16 id) const {
     return count;
 }
 
-bool TaskQueueBase::areNoThreadsBusy() const {
+bool TaskQueueBase::hasNoTasksAndNoBusyThreads() const {
     ScopedLock lock{this};
 
-    if (!mActiveTasks.isEmpty())
+    if (!mQueuedTasks.isEmpty())
         return false;
     return !isAnyThreadBusy();
 }
@@ -174,12 +174,12 @@ void TaskQueueBase::cancelTasks(u8 id) {
     lock();
 
     if (mLanes[id].head_task) {
-        for (auto it = mActiveTasks.robustBegin(mLanes[id].head_task),
-                  end = mActiveTasks.robustEnd();
+        for (auto it = mQueuedTasks.robustBegin(mLanes[id].head_task),
+                  end = mQueuedTasks.robustEnd();
              it != end; ++it) {
             if (it->getLaneId() != id)
                 break;
-            mActiveTasks.erase(std::addressof(*it));
+            mQueuedTasks.erase(std::addressof(*it));
             it->onRemove();
         }
     }
@@ -219,7 +219,7 @@ void TaskQueueBase::signalEmptyEventsIfNeeded() {
     ScopedLock lock{this};
 
     const bool is_any_thread_busy = isAnyThreadBusy();
-    const bool has_no_tasks = mActiveTasks.isEmpty();
+    const bool has_no_tasks = mQueuedTasks.isEmpty();
     if (!is_any_thread_busy && has_no_tasks)
         mQueueEmptyEvent.setSignal();
 
@@ -235,7 +235,7 @@ void TaskQueueBase::blockTasks(u8 id) {
 }
 
 // NON_MATCHING: the while (!areAllThreadsPaused()) loop generates weird code in the original
-void TaskQueueBase::blockTasksAndReloadThreads(u8 id) {
+void TaskQueueBase::blockTasksAndPauseThenResumeThreads(u8 id) {
     blockTasks(id);
 
     {
@@ -282,22 +282,22 @@ TaskThread* TaskQueueBase::getCurrentThread() const {
     return nullptr;
 }
 
-sead::OffsetList<Task>::iterator TaskQueueBase::activeTasksBegin(TaskQueueLock* lock) {
+sead::OffsetList<Task>::iterator TaskQueueBase::queuedTasksBegin(TaskQueueLock* lock) {
     lock->lock(this);
-    return mActiveTasks.begin();
+    return mQueuedTasks.begin();
 }
 
-sead::OffsetList<Task>::robustIterator TaskQueueBase::activeTasksRobustBegin(TaskQueueLock* lock) {
+sead::OffsetList<Task>::robustIterator TaskQueueBase::queuedTasksRobustBegin(TaskQueueLock* lock) {
     lock->lock(this);
-    return mActiveTasks.robustBegin();
+    return mQueuedTasks.robustBegin();
 }
 
-sead::OffsetList<Task>::iterator TaskQueueBase::activeTasksEnd() const {
-    return mActiveTasks.end();
+sead::OffsetList<Task>::iterator TaskQueueBase::queuedTasksEnd() const {
+    return mQueuedTasks.end();
 }
 
-sead::OffsetList<Task>::robustIterator TaskQueueBase::activeTasksRobustEnd() const {
-    return mActiveTasks.robustEnd();
+sead::OffsetList<Task>::robustIterator TaskQueueBase::queuedTasksRobustEnd() const {
+    return mQueuedTasks.robustEnd();
 }
 
 void TaskQueueBase::notifyThreadsForNewTasks() {
@@ -340,12 +340,12 @@ void TaskQueueBase::notifyThreadsForNewTasks() {
 bool TaskQueueBase::push(const PushArg& arg) {
     lock();
 
-    if (!arg.task || mActiveTasks.isNodeLinked(arg.task)) {
+    if (!arg.task || mQueuedTasks.isNodeLinked(arg.task)) {
         unlock();
         return false;
     }
 
-    const auto num_tasks = mActiveTasks.size();
+    const auto num_tasks = mQueuedTasks.size();
     const u8 id = arg.lane_id <= u8(mLanes.size() - 1) ? arg.lane_id : u8(mLanes.size() - 1);
     arg.task->setLaneId(id);
 
@@ -354,13 +354,13 @@ bool TaskQueueBase::push(const PushArg& arg) {
         if (!mLanes[i].head_task)
             continue;
 
-        mActiveTasks.insertBefore(mLanes[i].head_task, arg.task);
+        mQueuedTasks.insertBefore(mLanes[i].head_task, arg.task);
         added = true;
         break;
     }
 
     if (!added) {
-        mActiveTasks.pushBack(arg.task);
+        mQueuedTasks.pushBack(arg.task);
         mLanes[id].lane_empty_event->resetSignal();
     }
 
@@ -387,14 +387,14 @@ void TaskQueueBase::removeTask(Task* task, bool b) {
         if (task->getStatus() == Task::Status::Pushed) {
             const u8 id = task->getLaneId();
             if (mLanes[id].head_task == task) {
-                auto* new_task = mActiveTasks.next(task);
+                auto* new_task = mQueuedTasks.next(task);
                 if (new_task && task->getLaneId() == new_task->getLaneId())
                     mLanes[id].head_task = new_task;
                 else
                     mLanes[id].head_task = nullptr;
             }
 
-            mActiveTasks.erase(task);
+            mQueuedTasks.erase(task);
             task->onRemove();
             signalEmptyEventsIfNeeded();
         } else if (b) {
@@ -413,7 +413,7 @@ void TaskQueueBase::fetchTask(Task** out_task) {
     lock();
 
     const auto check_state = [&] {
-        if (!mActiveTasks.isEmpty() || isAnyThreadBusy())
+        if (!mQueuedTasks.isEmpty() || isAnyThreadBusy())
             return true;
         mQueueEmptyEvent.setSignal();
         *out_task = nullptr;
@@ -433,7 +433,7 @@ void TaskQueueBase::fetchTask(Task** out_task) {
             if (!mTaskSelectionDelegate)
                 return it->head_task;
 
-            const auto it_begin = mActiveTasks.begin(it->head_task);
+            const auto it_begin = mQueuedTasks.begin(it->head_task);
             Task* end_ptr = nullptr;
             for (auto it2 = it; it2 != mLanes.rbegin(0);) {
                 // XXX: This looks really weird.
@@ -445,7 +445,7 @@ void TaskQueueBase::fetchTask(Task** out_task) {
                     break;
                 }
             }
-            const auto it_end = end_ptr ? mActiveTasks.begin(end_ptr) : mActiveTasks.end();
+            const auto it_end = end_ptr ? mQueuedTasks.begin(end_ptr) : mQueuedTasks.end();
 
             TaskSelectionContext context;
             context.lane_id = it->head_task->getLaneId();
@@ -465,7 +465,7 @@ void TaskQueueBase::fetchTask(Task** out_task) {
     if (task) {
         for (u8 id = mLanes.size() - 1; id != 0xff; --id) {
             if (mLanes[id].head_task == task) {
-                auto* new_task = mActiveTasks.next(task);
+                auto* new_task = mQueuedTasks.next(task);
                 if (new_task && task->getLaneId() == new_task->getLaneId())
                     mLanes[id].head_task = new_task;
                 else
@@ -473,7 +473,7 @@ void TaskQueueBase::fetchTask(Task** out_task) {
                 break;
             }
         }
-        mActiveTasks.erase(task);
+        mQueuedTasks.erase(task);
         task->setStatusFetched();
         *out_task = task;
     } else {

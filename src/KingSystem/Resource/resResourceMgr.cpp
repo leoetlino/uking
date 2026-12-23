@@ -108,7 +108,7 @@ ResourceBinder::Status ResourceMgr::loadResource(const ControlTaskData& data) {
         arg.unit_init_arg = &init_arg;
         arg.arena = data.mResLoadReq.mArena;
 
-        result = ResourceMgrTask::instance()->clearCachesAndGetUnit(arg);
+        result = ResourceMgrTask::instance()->allocAndInitUnit(arg);
     }
 
     if (!result)
@@ -148,7 +148,7 @@ void ResourceMgr::eraseUnit(ResourceUnit* unit) {
     }
 }
 
-void ResourceMgr::removeUnitAndClearCache_(ResourceUnit* unit) {
+void ResourceMgr::requestClearUnitCache_(ResourceUnit* unit) {
     unit->mStatusFlags.reset(ResourceUnit::StatusFlag::_20000);
     if (unit->isStatusFlag8000Set()) {
         ResourceMgrTask::instance()->deregisterUnit(unit);
@@ -170,7 +170,7 @@ struct ForEachContextData {
 KSYS_CHECK_SIZE_NX150(ForEachContextData, 0x28);
 
 struct ForEachContext {
-    void deleteUnit(util::StrTreeMapNode* node_) {
+    void invokeForNode(util::StrTreeMapNode* node_) {
         auto* node = static_cast<ResourceUnitMapNode*>(node_);
         data->invoke(node->key(), node->getUnit());
     }
@@ -180,14 +180,14 @@ struct ForEachContext {
 KSYS_CHECK_SIZE_NX150(ForEachContext, 0x8);
 }  // namespace detail::cache
 
-void ResourceMgr::eraseUnits() {
+void ResourceMgr::requestClearCacheForUnreferencedUnits() {
     using namespace detail::cache;
     ForEachContextData data{};
-    data.fn = &ResourceMgr::removeUnitAndClearCache_;
+    data.fn = &ResourceMgr::requestClearUnitCache_;
     auto lock = sead::makeScopedLock(gCacheCriticalSection);
     ForEachContext context{&data};
     sead::Delegate1<ForEachContext, util::StrTreeMapNode*> delegate{&context,
-                                                                    &ForEachContext::deleteUnit};
+                                                                    &ForEachContext::invokeForNode};
     mMap.forEach(delegate);
 }
 

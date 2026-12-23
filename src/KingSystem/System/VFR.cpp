@@ -115,7 +115,7 @@ void VFR::TimeSpeedMultiplier::update(f32 multiplier) {
     }
 }
 
-void VFR::updateInterval(u32 new_interval) {
+void VFR::update(u32 new_interval) {
     copyAtoB();
 
     if (mHasIntervalOverride)

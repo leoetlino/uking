@@ -74,7 +74,7 @@ public:
     sead::Heap* getTexArcWorkHeap() const { return mTexArcWorkHeap; }
 
     void createTeraWorkHeap();
-    void createStubbed();
+    void stubbed();
     void createMovieHeap();
 
 private:

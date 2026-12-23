@@ -217,7 +217,7 @@ void UMii::reset() {
 
 void UMii::doLoad(const u32& load_req_c) {
     if (ffsd.type.ref() == FFSD::Type_1) {
-        mActorName = ModelCreator::instance()->getActorName({isFemale()});
+        mActorName = ModelCreator::instance()->getRandomActorName({isFemale()});
 
         void* x;
         mActorParam = act::ActorParamMgr::instance()->loadParam(mActorName.cstr(), &mResHandle, &x,

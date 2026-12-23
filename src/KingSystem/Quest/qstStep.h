@@ -14,7 +14,7 @@ class Actor;
 
 namespace ksys::qst {
 
-struct ActorData;
+struct CameraTargetInfo;
 struct Indicator;
 
 struct Step {
@@ -38,7 +38,7 @@ struct Step {
     bool sub_7100FDB89C(act::Actor* actor) const;
     bool sub_7100FDB538(act::Actor* actor, const sead::SafeString& name) const;
     bool acquireIndicatorActorLink(act::Actor* actor) const;
-    bool initActorData(u32 unused, sead::BufferedSafeString* out_message);
+    bool initCameraTargetInfo(u32 unused, sead::BufferedSafeString* out_message);
     bool initIndicator(u32 unused, sead::BufferedSafeString* out_message);
     bool sub_7100FDC2A4(al::ByamlIter* iter);
 
@@ -54,7 +54,7 @@ struct Step {
     gdt::FlagHandle next_flag = gdt::InvalidHandle;
     const char* next_flag_name = &sead::SafeString::cNullChar;
     sead::Heap* heap = nullptr;
-    ActorData* actor_data = nullptr;
+    CameraTargetInfo* camera_target_info = nullptr;
     Indicator* indicator_info = nullptr;
     al::ByamlIter* iter = nullptr;
 };

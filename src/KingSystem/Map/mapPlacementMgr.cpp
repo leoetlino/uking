@@ -48,7 +48,7 @@ void PlacementMgr::reset7F0() {
 }
 
 // NON_MATCHING
-void PlacementMgr::initClusteredRenderer() {
+void PlacementMgr::startThreads() {
     if (mThread != nullptr && mClusteredRenderer == nullptr)
         return;
     if (mThreadHeap == nullptr)

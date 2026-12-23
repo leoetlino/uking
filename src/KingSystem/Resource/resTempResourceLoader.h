@@ -36,9 +36,9 @@ public:
     bool init(const InitArg& arg);
     bool isLoading() const;
     bool isSuccess() const;
-    bool checkLoadStatus() const;
+    bool hasLoadFailed() const;
     void requestLoad(LoadArg& arg);
-    sead::DirectResource* getResourceForLoadRequest(Context* context);
+    sead::DirectResource* tryFinishLoad(Context* context);
     sead::DirectResource* load(LoadArg& arg);
     sead::DirectResource* getResource() const;
     ResourceBinder::Status getHandleStatus() const;

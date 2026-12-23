@@ -52,8 +52,8 @@ bool TaskThread::init(const TaskThread::InitArg& arg) {
     return true;
 }
 
-s32 TaskThread::getNumActiveTasks() const {
-    return mTaskQueue->getNumActiveTasks();
+s32 TaskThread::getNumQueuedTasks() const {
+    return mTaskQueue->getNumQueuedTasks();
 }
 
 void TaskThread::waitForQueueToEmpty() {
@@ -72,7 +72,7 @@ void TaskThread::lock(TaskQueueLock* lock) {
     mTaskQueue->lock(lock);
 }
 
-bool TaskThread::isActiveAndReceivedQueueUpdateMsg() const {
+bool TaskThread::isActiveOrReceivedQueueUpdateMsg() const {
     if (mFlags.isOn(Flag::Paused))
         return false;
     if (mFlags.isOn(Flag::IsActive))
@@ -136,7 +136,7 @@ bool TaskThread::isLookingForTask() const {
     return mFlags.isOn(Flag::IsLookingForTask);
 }
 
-// NON_MATCHING: branching for `if (mTaskQueue->getNumActiveTasks() == 0)`:
+// NON_MATCHING: branching for `if (mTaskQueue->getNumQueuedTasks() == 0)`:
 // Clang got rid of the branch and merged the two mFlags writes
 void TaskThread::calc_(sead::MessageQueue::Element msg) {
     if (mFlags.isOn(Flag::Paused)) {
@@ -213,7 +213,7 @@ void TaskThread::calc_(sead::MessageQueue::Element msg) {
             mTaskProcessedEvent.setSignal();
             mTaskQueue->signalEmptyEventsIfNeeded();
 
-            if (mTaskQueue->getNumActiveTasks() == 0) {
+            if (mTaskQueue->getNumQueuedTasks() == 0) {
                 mFlags.reset(Flag::IsActive);
 #ifdef MATCHING_HACK_NX_CLANG
                 // To make it easier to see what this function is functionally equivalent.

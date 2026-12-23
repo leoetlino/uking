@@ -74,15 +74,15 @@ bool VFRVec3f::chase(const sead::Vector3f& target, f32 t) {
     return VFR::chaseVec(&value, target, t);
 }
 
-void VFRValue::setToMax(const f32& max) {
+void VFRValue::clampMin(const f32& min) {
     const auto a = value;
-    const auto b = max;
+    const auto b = min;
     value = a < b ? b : a;
 }
 
-void VFRValue::setToMin(const f32& min) {
+void VFRValue::clampMax(const f32& max) {
     const auto a = value;
-    const auto b = min;
+    const auto b = max;
     value = a > b ? b : a;
 }
 
@@ -92,11 +92,11 @@ void VFRValue::clamp(const f32& min, const f32& max) {
     value = sead::Mathf::clamp(value, a, b);
 }
 
-void VFRVec3f::normalize(f32 new_norm) {
-    if (value.length() > new_norm) {
+void VFRVec3f::clampLength(f32 max_length) {
+    if (value.length() > max_length) {
         const auto norm = value.length();
         if (norm > 0.0)
-            value *= new_norm / norm;
+            value *= max_length / norm;
     }
 }
 

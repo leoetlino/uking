@@ -11,7 +11,7 @@ public:
     AwarenessInstance();
     virtual ~AwarenessInstance();
 
-    void calcForEvent();
+    void clearDetections();
     void calc();
     void calc2();
 

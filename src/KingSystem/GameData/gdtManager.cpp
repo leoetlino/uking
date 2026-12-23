@@ -574,18 +574,18 @@ void Manager::incrementS32(s32 value, const sead::SafeString& name) {
     }
 }
 
-bool Manager::wasFlagCopied(const sead::SafeString& name) {
+bool Manager::wasBoolFlagCopiedAsTrue(const sead::SafeString& name) {
     bool value;
     return getParam().get().getBuffer()->getBoolIfCopied(&value, name, false, true) && value != 0;
 }
 
-bool Manager::wasFlagNotCopied(const sead::SafeString& name) {
+bool Manager::wasBoolFlagCopiedAsFalse(const sead::SafeString& name) {
     bool value;
     return getParam().get().getBuffer()->getBoolIfCopied(&value, name, false, true) && !value;
 }
 
 void Manager::copyParamToParam1() {
-    mFlagBuffer1->copyChangedFlags(*mFlagBuffer, true, false, false);
+    mFlagBuffer1->copyFlagsFrom(*mFlagBuffer, true, false, false);
 }
 
 FlagHandle Manager::getRevivalFlagHandle(const sead::SafeString& object_name,
@@ -660,7 +660,7 @@ void Manager::syncData(char* data) {
                 mSyncStep = 0;
             }
             mBitFlags.set(BitFlag::_200);
-            syncStart();
+            sendNextSyncData();
         }
     } else if (cmd.compare("SyncEnd") == 0) {
         mSyncStep = 0;
@@ -674,7 +674,7 @@ void Manager::syncData(char* data) {
 
 constexpr size_t ComBufferSize = 0x1a000;
 
-void Manager::syncStart() {
+void Manager::sendNextSyncData() {
     if (KingEditor::instance()->get88() == 0 || util::getDebugHeap() == nullptr)
         return;
 
@@ -1038,7 +1038,7 @@ void Manager::startSyncOnLoadEnd() {
     mBitFlags.reset(BitFlag::SyncFlags);
     mBitFlags.set(BitFlag::_200);
     mSyncStep = 0;
-    syncStart();
+    sendNextSyncData();
 }
 
 void Manager::parseFloats(const sead::SafeString& str, f32* values, u32 n) {

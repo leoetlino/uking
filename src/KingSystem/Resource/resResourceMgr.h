@@ -21,10 +21,10 @@ public:
     ResourceBinder::Status loadResource(const ControlTaskData& data);
 
     void eraseUnit(ResourceUnit* unit);
-    void eraseUnits();
+    void requestClearCacheForUnreferencedUnits();
 
 private:
-    void removeUnitAndClearCache_(ResourceUnit* unit);
+    void requestClearUnitCache_(ResourceUnit* unit);
 
     // This seems to be unused.
     [[maybe_unused]] u8 _8 = 2;

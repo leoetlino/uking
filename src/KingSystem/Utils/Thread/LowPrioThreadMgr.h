@@ -45,7 +45,7 @@ public:
     LowPrioThreadMgr() = default;
     virtual ~LowPrioThreadMgr();
 
-    bool startThread(const LowPrioThreadMgr::InitArg& initArg);
+    bool startThreads(const LowPrioThreadMgr::InitArg& initArg);
     bool submitRequest(const LowPrioThreadMgr::Request& request);
     void pauseAllTasks();
     void resumeAllTasks();

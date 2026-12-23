@@ -211,7 +211,7 @@ bool ResourceBinder::parseResource(Context* context) {
         return false;
 
     if (mTaskHandle.getStatus() == ManagedTaskHandle::Status::TaskRemoved ||
-        (mUnit && mUnit->isTask1NotQueued())) {
+        (mUnit && mUnit->isTask1RemovedFromQueue())) {
         stubbedLogFunction();
         mStatus = Status::Cancelled;
         updateResourceMgrFlag_();
@@ -272,7 +272,7 @@ bool ResourceBinder::parseResource(Context* context) {
     return true;
 }
 
-bool ResourceBinder::hasParsedResource() const {
+bool ResourceBinder::isParseFinished() const {
     return mFlags.isOn(Flag::Parsed);
 }
 
@@ -428,38 +428,38 @@ bool ResourceBinder::isBusy() const {
     return false;
 }
 
-bool ResourceBinder::isReadyOrNeedsParse() const {
+bool ResourceBinder::isReadyToParse() const {
     if ((mFlags.getDirect() & 0xA) != u32(Flag::LoadRequested) || isBusy())
         return false;
 
-    if (isReady())
+    if (isReadyOrFailed())
         return true;
 
     return mUnit && mUnit->needsParse();
 }
 
-bool ResourceBinder::isReady() const {
+bool ResourceBinder::isReadyOrFailed() const {
     if (isSuccess())
         return true;
 
-    return checkLoadStatus();
+    return hasLoadFailed();
 }
 
-bool ResourceBinder::checkLoadStatus() const {
+bool ResourceBinder::hasLoadFailed() const {
     if (isBusy())
         return false;
 
-    bool ok = false;
+    bool failed = false;
     if (mFlags.isOn(Flag::LoadRequested) && mUnit)
-        ok = mUnit->isStatus9_12_15();
+        failed = mUnit->isStatus9_12_15();
 
-    ok |= mStatus == Status::_1 || mStatus == Status::SizeZero || mStatus == Status::_3 ||
-          mStatus == Status::_8 || mStatus == Status::ParseFailed ||
-          mStatus == Status::BadAllocSize || mStatus == Status::Edited ||
-          mStatus == Status::BadHeapSize || mStatus == Status::FileDeviceError ||
-          mStatus == Status::Cancelled;
+    failed |= mStatus == Status::_1 || mStatus == Status::SizeZero || mStatus == Status::_3 ||
+              mStatus == Status::_8 || mStatus == Status::ParseFailed ||
+              mStatus == Status::BadAllocSize || mStatus == Status::Edited ||
+              mStatus == Status::BadHeapSize || mStatus == Status::FileDeviceError ||
+              mStatus == Status::Cancelled;
 
-    return ok;
+    return failed;
 }
 
 sead::SafeString ResourceBinder::makeEmptyString() {

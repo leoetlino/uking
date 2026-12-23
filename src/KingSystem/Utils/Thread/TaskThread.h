@@ -43,14 +43,14 @@ public:
 
     bool init(const InitArg& arg);
 
-    s32 getNumActiveTasks() const;
+    s32 getNumQueuedTasks() const;
 
     void waitForQueueToEmpty();
     void cancelTasks(u8 id);
     void clearQueue();
     void lock(TaskQueueLock* lock);
 
-    bool isActiveAndReceivedQueueUpdateMsg() const;
+    bool isActiveOrReceivedQueueUpdateMsg() const;
     bool isPaused() const;
     bool receivedQueueUpdatedMsg() const;
 

@@ -488,8 +488,8 @@ public:
             onChangedByDebug();
     }
 
-    bool wasFlagCopied(const sead::SafeString& name);
-    bool wasFlagNotCopied(const sead::SafeString& name);
+    bool wasBoolFlagCopiedAsTrue(const sead::SafeString& name);
+    bool wasBoolFlagCopiedAsFalse(const sead::SafeString& name);
 
     void copyParamToParam1();
     void allocParam1();
@@ -588,7 +588,7 @@ private:
     void loadShopGameDataInfo(const sead::SafeString& path);
     void unloadResources();
 
-    void syncStart();
+    void sendNextSyncData();
     void syncUpdate(const char* data);
     static void parseFloats(const sead::SafeString& str, f32* values, u32 n);
     static inline void recordFlagChange(u32 platform_core_id, TriggerParam* tparam, u8 type,

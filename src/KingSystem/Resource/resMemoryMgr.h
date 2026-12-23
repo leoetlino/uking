@@ -67,7 +67,7 @@ public:
                                  sead::Heap::HeapDirection direction, ResourceUnit* unit, bool x);
 
     void addSize(s32 size);
-    void addSize2(s32 size);
+    void addUsedSize(s32 size);
 
     sead::Heap* getHeap() const { return mHeap; }
     sead::Heap* getHeap2() const { return mHeap2; }

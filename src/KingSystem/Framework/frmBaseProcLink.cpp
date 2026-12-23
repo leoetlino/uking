@@ -57,7 +57,7 @@ BaseProc* BaseProcLink::getProc(BaseProcAccessor* accessor) const {
     });
 }
 
-bool BaseProcLink::acquire(BaseProc* proc, bool acquire_immediately) {
+bool BaseProcLink::setProc(BaseProc* proc, bool acquire_immediately) {
     reset();
 
     if (!proc || proc->isDeletedOrDeleting())
@@ -89,7 +89,7 @@ void BaseProcLink::reset() {
     mId = cInvalidId;
 }
 
-bool BaseProcLink::isAccessingSpecifiedProcUnsafe(BaseProc* other) const {
+bool BaseProcLink::isAccessingProcUnsafe(BaseProc* other) const {
     return getProcInContext([&](BaseProc* proc, bool) {
         return proc && !BaseProcMgr::instance()->isAccessingProcSafe(proc, other);
     });
@@ -108,7 +108,7 @@ BaseProc* BaseProcLinkData::getProc(u32 id, bool allow_deleted) const {
 }
 
 sead::CriticalSection* BaseProcLinkData::lockIfNeeded() {
-    if (BaseProcMgr::instance()->isHighPriorityThread())
+    if (BaseProcMgr::instance()->isMainOrHavokWorkerThread())
         return nullptr;
 
     mCS.lock();

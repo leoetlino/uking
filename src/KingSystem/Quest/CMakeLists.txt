@@ -1,6 +1,6 @@
 target_sources(uking PRIVATE
-  qstActorData.cpp
-  qstActorData.h
+  qstCameraTargetInfo.cpp
+  qstCameraTargetInfo.h
   qstIndicator.cpp
   qstIndicator.h
   qstManager.cpp

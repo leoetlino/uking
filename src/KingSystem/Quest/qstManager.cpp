@@ -1,6 +1,6 @@
 
 #include "KingSystem/Quest/qstManager.h"
-#include "KingSystem/Quest/qstActorData.h"
+#include "KingSystem/Quest/qstCameraTargetInfo.h"
 #include "KingSystem/Utils/HeapUtil.h"
 #include "KingSystem/Utils/SafeDelete.h"
 
@@ -35,7 +35,7 @@ void Manager::cleanUp() {
     mHandle.unloadAndResetUnitFlag20000();
 }
 
-bool Manager::isQuestActor(act::Actor* actor) const {
+bool Manager::isExemptFromAttentionOff(act::Actor* actor) const {
     for (int i = 0; i < mQuests.size(); ++i) {
         const auto* quest = mQuests[i];
         if (quest->x_6(actor))
@@ -82,7 +82,7 @@ bool Manager::sub_7100FD78F8() {
     for (int i = 0; i < size; ++i) {
         s32 num2 = mQuests[i]->_148;
         for (int j = 0; j < num2; ++j) {
-            ActorData* data = mQuests[i]->sub_7100FDA5F8(j);
+            CameraTargetInfo* data = mQuests[i]->sub_7100FDA5F8(j);
             if (data != nullptr) {
                 _48.pushBack(data);
             }

@@ -19,7 +19,7 @@ public:
         int type;
     };
 
-    const sead::SafeString& getActorName(const Arg& arg) const;
+    const sead::SafeString& getRandomActorName(const Arg& arg) const;
 };
 
 }  // namespace ksys::mii

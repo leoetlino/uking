@@ -53,7 +53,7 @@ bool TextureArchiveWork::waitForEvent(u32 milliseconds) {
     return true;
 }
 
-void TextureArchiveWork::setEvent() {
+void TextureArchiveWork::signalEvent() {
     mEvent->setSignal();
 }
 

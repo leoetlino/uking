@@ -53,7 +53,7 @@ bool ActorLimiter::List::addActor(frm::BaseProc* proc, bool allow_evicting_old_a
             return false;
     }
 
-    target_node->proc_link.acquire(proc, false);
+    target_node->proc_link.setProc(proc, false);
     mActorList.pushBack(target_node);
     return true;
 }

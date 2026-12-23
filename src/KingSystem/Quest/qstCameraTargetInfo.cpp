@@ -1,13 +1,13 @@
-#include "KingSystem/Quest/qstActorData.h"
+#include "KingSystem/Quest/qstCameraTargetInfo.h"
 #include <Byaml/Byaml.h>
 
 namespace ksys::qst {
 
 CameraTarget::~CameraTarget() = default;
 
-ActorData::ActorData(sead::Heap* heap) : heap(heap) {}
+CameraTargetInfo::CameraTargetInfo(sead::Heap* heap) : heap(heap) {}
 
-ActorData::~ActorData() {
+CameraTargetInfo::~CameraTargetInfo() {
     for (int i = 0; i < targets.size(); ++i) {
         /// @bug The object is destructed twice (UB).
         std::destroy_at(targets[i]);
@@ -16,7 +16,7 @@ ActorData::~ActorData() {
     targets.freeBuffer();
 }
 
-bool ActorData::init(al::ByamlIter* iter, sead::BufferedSafeString* out_message) {
+bool CameraTargetInfo::init(al::ByamlIter* iter, sead::BufferedSafeString* out_message) {
     if (iter == nullptr)
         return true;
 
@@ -57,18 +57,18 @@ bool ActorData::init(al::ByamlIter* iter, sead::BufferedSafeString* out_message)
     return true;
 }
 
-const CameraTarget* ActorData::getTarget(int idx) const {
+const CameraTarget* CameraTargetInfo::getTarget(int idx) const {
     if (targets.size() < 1 || idx < 0 || idx >= targets.size())
         return nullptr;
     return targets[idx];
 }
 
-void ActorData::disableAllTargets() {
+void CameraTargetInfo::disableAllTargets() {
     for (int i = 0; i < targets.size(); ++i)
         targets[i]->enabled = false;
 }
 
-void ActorData::enableAllTargets() {
+void CameraTargetInfo::enableAllTargets() {
     for (int i = 0; i < targets.size(); ++i) {
         targets[i]->enabled = true;
     }

@@ -182,7 +182,7 @@ bool OrderParam::addParamActor(ksys::frm::BaseProc* actor, sead::SafeString& nam
     auto* entry_ptr = tryAllocParam<ksys::frm::BaseProcLink>(name, OrderParamType::Actor);
     if (!entry_ptr)
         return false;
-    if (!entry_ptr->acquire(actor, false))
+    if (!entry_ptr->setProc(actor, false))
         return false;
     ++mEntryCount;
     return true;

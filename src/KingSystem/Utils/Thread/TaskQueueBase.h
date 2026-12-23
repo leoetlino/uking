@@ -58,9 +58,9 @@ public:
     bool addThread(TaskThread* thread);
     void removeThread(TaskThread* thread);
 
-    s32 getNumActiveTasks() const;
+    s32 getNumQueuedTasks() const;
     s32 countTasksInLane(u16 id) const;
-    bool areNoThreadsBusy() const;
+    bool hasNoTasksAndNoBusyThreads() const;
     bool isAnyThreadBusy() const;
     bool areAllThreadsPaused() const;
 
@@ -72,7 +72,7 @@ public:
     void signalEmptyEventsIfNeeded();
 
     void blockTasks(u8 id);
-    void blockTasksAndReloadThreads(u8 id);
+    void blockTasksAndPauseThenResumeThreads(u8 id);
     void unblockTasks(u8 id);
 
     void lock(TaskQueueLock* lock);
@@ -80,10 +80,10 @@ public:
     /// @returns the current thread if it is in the thread pool and nullptr otherwise.
     TaskThread* getCurrentThread() const;
 
-    sead::OffsetList<Task>::iterator activeTasksBegin(TaskQueueLock* lock);
-    sead::OffsetList<Task>::robustIterator activeTasksRobustBegin(TaskQueueLock* lock);
-    sead::OffsetList<Task>::iterator activeTasksEnd() const;
-    sead::OffsetList<Task>::robustIterator activeTasksRobustEnd() const;
+    sead::OffsetList<Task>::iterator queuedTasksBegin(TaskQueueLock* lock);
+    sead::OffsetList<Task>::robustIterator queuedTasksRobustBegin(TaskQueueLock* lock);
+    sead::OffsetList<Task>::iterator queuedTasksEnd() const;
+    sead::OffsetList<Task>::robustIterator queuedTasksRobustEnd() const;
 
     bool push(const PushArg& arg);
     void removeTask(Task* task, bool b);
@@ -98,7 +98,7 @@ protected:
     struct Lane {
         /// If true, tasks in this lane are not allowed to be fetched by any thread.
         bool blocked = false;
-        /// First task in the lane. Tasks are also added to a linked list (mActiveTasks).
+        /// First task in the lane. Tasks are also added to a linked list (mQueuedTasks).
         Task* head_task = nullptr;
         Event* lane_empty_event = nullptr;
     };
@@ -148,7 +148,7 @@ protected:
     void notifyThreadsForNewTasks();
 
     sead::TypedBitFlag<Flag> mFlags;
-    sead::OffsetList<Task> mActiveTasks;
+    sead::OffsetList<Task> mQueuedTasks;
     sead::Buffer<Lane> mLanes;
     Event mQueueEmptyEvent;
     sead::PtrArray<TaskThread> mThreads;

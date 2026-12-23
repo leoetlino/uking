@@ -142,7 +142,7 @@ BaseProc* BaseProcInitializer::createBaseProc(const BaseProcCreateRequest& req) 
     arg.map_object = req.task_data->mMapObject;
     arg.params = req.task_data->mParams;
     if (auto* other = req.task_data->mOtherProc)
-        arg.proc_link.acquire(other, false);
+        arg.proc_link.setProc(other, false);
     else
         arg.proc_link.reset();
 
@@ -153,7 +153,7 @@ BaseProc* BaseProcInitializer::createBaseProc(const BaseProcCreateRequest& req) 
         if (proc->init(arg.heap2, req.task_data->mSleepAfterInit))
             result = proc;
     } else if (arg.map_object) {
-        arg.map_object->onBaseProcCreated(proc);
+        arg.map_object->handleCreateResult(proc);
     }
 
     if (proc)
@@ -163,7 +163,7 @@ BaseProc* BaseProcInitializer::createBaseProc(const BaseProcCreateRequest& req) 
     return result;
 }
 
-void BaseProcInitializer::restartThreads() {
+void BaseProcInitializer::pauseAndResumeThreads() {
     for (int i = 0; i < mThreads.size(); ++i) {
         if (!mThreads[i].thread)
             continue;
@@ -204,14 +204,14 @@ void BaseProcInitializer::unblockPendingTasks() {
     mTaskQueue->unblockTasks(u8(BaseProcCreateTask::LaneId::_0));
 }
 
-void BaseProcInitializer::pauseMainThread() {
+void BaseProcInitializer::pauseMainCoreThread() {
     if (mThreads[0].thread) {
         mThreads[0].thread->pause();
         mThreads[0].valid = false;
     }
 }
 
-void BaseProcInitializer::resumeMainThread() {
+void BaseProcInitializer::resumeMainCoreThread() {
     mThreads[0].valid = true;
     if (!mThreads[0].thread) {
         mThreads[0].thread = new (mHeap) PhysicsMemoryTaskThread(
@@ -233,7 +233,7 @@ void BaseProcInitializer::resumeMainThread() {
 
 bool BaseProcInitializer::isAnyThreadActive() const {
     for (int i = 0; i < mThreads.size(); ++i) {
-        if (mThreads[i].thread && mThreads[i].thread->isActiveAndReceivedQueueUpdateMsg())
+        if (mThreads[i].thread && mThreads[i].thread->isActiveOrReceivedQueueUpdateMsg())
             return true;
     }
     return false;
@@ -274,8 +274,8 @@ int BaseProcInitializer::getQueueSize(int x) const {
 
 void BaseProcInitializer::removeTasksIf(sead::IDelegate1R<Task*, bool>& predicate) {
     TaskQueueLock lock;
-    auto it = mTaskQueue->activeTasksRobustBegin(&lock);
-    const auto end = mTaskQueue->activeTasksRobustEnd();
+    auto it = mTaskQueue->queuedTasksRobustBegin(&lock);
+    const auto end = mTaskQueue->queuedTasksRobustEnd();
     for (; it != end; ++it) {
         if (predicate(std::addressof(*it)))
             it->removeFromQueue();

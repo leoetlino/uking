@@ -15,7 +15,7 @@ public:
 
     bool checkFlag() const;
     bool isWaitingForAck() const;
-    void setFlag(bool ack_requested);
+    void onMessageSent(bool ack_requested);
 
     u8* getFlagPointer() const { return mFlag; }
     void setFlagPointer(u8* ptr);

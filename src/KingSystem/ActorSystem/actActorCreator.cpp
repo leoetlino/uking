@@ -31,7 +31,7 @@ void ActorCreator::onTaskRemoved(const TaskRemoveCallbackContext& context) {
 
     auto* task = sead::DynamicCast<frm::BaseProcCreateTask>(context.mTask);
     if (task)
-        task->onBaseProcCreationFailed(nullptr, true);
+        task->handleCreateResult(nullptr, true);
 }
 
 ActorCreator::~ActorCreator() = default;
@@ -61,8 +61,9 @@ frm::BaseProc* ActorCreator::createActor_(const char* actor_class, const char* n
         has_debug_heap = true;
     }
 
-    const bool is_high_priority_thread = frm::BaseProcMgr::instance()->isHighPriorityThread();
-    SEAD_ASSERT(is_high_priority_thread);
+    const bool is_main_or_havok_worker_thread =
+        frm::BaseProcMgr::instance()->isMainOrHavokWorkerThread();
+    SEAD_ASSERT(is_main_or_havok_worker_thread);
 
     frm::BaseProcCreateTaskData data;
     data.mHeap = heap;

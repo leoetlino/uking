@@ -29,7 +29,7 @@ void ActorInstParamPack::Buffer::add(ActorCallback* callback, const sead::SafeSt
 }
 
 // NON_MATCHING
-bool ActorInstParamPack::Buffer::pop(s32* position, ActorInstParamPack::Entry* out_entry) {
+bool ActorInstParamPack::Buffer::readNext(s32* position, ActorInstParamPack::Entry* out_entry) {
     if (!read(out_entry->key, position))
         return false;
 

@@ -104,7 +104,7 @@ void PreActor::initData(map::MubinIter* iter, u8 idx, u32 actor_data_idx, PreAct
 
 frm::BaseProc* PreActor::tryGetProc(bool force) {
     auto* bpm = frm::BaseProcMgr::instance();
-    if (bpm == nullptr || !bpm->isHighPriorityThread())
+    if (bpm == nullptr || !bpm->isMainOrHavokWorkerThread())
         return nullptr;
     if (mProc == nullptr)
         return nullptr;
@@ -128,7 +128,7 @@ act::Actor* PreActor::tryGetActor(bool force) {
 bool PreActor::getActorWithAccessor(frm::BaseProcAccessor& accessor) {
     frm::BaseProcMgr* instance = frm::BaseProcMgr::instance();
 
-    if (instance == nullptr || !instance->isHighPriorityThread() || mProc == nullptr)
+    if (instance == nullptr || !instance->isMainOrHavokWorkerThread() || mProc == nullptr)
         return accessor.acquire(nullptr);
 
     if (!mProc->isDeleteOrInvalid())
@@ -470,7 +470,7 @@ bool PreActor::x_20() const {
     return false;
 }
 
-void PreActor::onBaseProcCreated(frm::BaseProc* actor) {
+void PreActor::handleCreateResult(frm::BaseProc* actor) {
     if (actor != nullptr) {
         registerBaseProc(actor);
         mFlags0.set(Flag0::ActorCreated);

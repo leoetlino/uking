@@ -314,7 +314,7 @@ void OverlayArenaSystem::createPlacementTreeHeap() {
     res::stubbedLogFunction();
 }
 
-void OverlayArenaSystem::createStubbed() {}
+void OverlayArenaSystem::stubbed() {}
 
 void OverlayArenaSystem::createMovieHeap() {
     res::stubbedLogFunction();

@@ -31,7 +31,7 @@ public:
     /// @return whether the build was successful.
     bool buildFlowchart(evfl::FlowchartContext* context, sead::Heap* heap);
 
-    bool isResourceLoaded(const sead::SafeString& path_substring) const;
+    bool hasFlowchartWithPathContaining(const sead::SafeString& path_substring) const;
 
 private:
     struct Res {

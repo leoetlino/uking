@@ -56,7 +56,7 @@ public:
     bool hasIntervalOverride() const;
     u32 getIntervalOverride() const;
 
-    void updateInterval(u32 new_interval);
+    void update(u32 new_interval);
 
     void useBufferB();
     void useBufferA();

@@ -129,7 +129,7 @@ void StarterPackMgr::unloadBootupGraphicsPack() {
 }
 
 bool StarterPackMgr::isBootupGraphicsPackReadyToParse() {
-    return GameConfig::getInstance()->_419 || mBootupGfxPack.isReadyOrNeedsParse();
+    return GameConfig::getInstance()->_419 || mBootupGfxPack.isReadyToParse();
 }
 
 void StarterPackMgr::setPackToBootupGraphics() {
@@ -150,7 +150,7 @@ void StarterPackMgr::unloadBootupAndBootupLangPack() {
 
 bool StarterPackMgr::areBootupPacksReadyToParse() {
     return GameConfig::getInstance()->_419 ||
-           (mBootupPack.isReadyOrNeedsParse() && mBootupLangPack.isReadyOrNeedsParse());
+           (mBootupPack.isReadyToParse() && mBootupLangPack.isReadyToParse());
 }
 
 void StarterPackMgr::setPackToBootupPack() {
@@ -170,11 +170,11 @@ void StarterPackMgr::unloadTitlePack() {
 }
 
 bool StarterPackMgr::isTitlePackReadyToParse() {
-    return GameConfig::getInstance()->_419 || mTitlePack.isReadyOrNeedsParse();
+    return GameConfig::getInstance()->_419 || mTitlePack.isReadyToParse();
 }
 
 bool StarterPackMgr::isTitlePackParsed() {
-    return GameConfig::getInstance()->_419 || mTitlePack.hasParsedResource();
+    return GameConfig::getInstance()->_419 || mTitlePack.isParseFinished();
 }
 
 void StarterPackMgr::setPackToTitlePack() {
@@ -222,13 +222,13 @@ bool StarterPackMgr::requestedLoadTitlePack() {
 }
 
 res::ResourceBinder* StarterPackMgr::getTitleBGLangPack() {
-    if (!mTitleBGLangPack.hasParsedResource())
+    if (!mTitleBGLangPack.isParseFinished())
         return nullptr;
     return &mTitleBGLangPack;
 }
 
 res::ResourceBinder* StarterPackMgr::getBootupLangPack() {
-    if (!mBootupLangPack.hasParsedResource())
+    if (!mBootupLangPack.isParseFinished())
         return nullptr;
     return &mBootupLangPack;
 }

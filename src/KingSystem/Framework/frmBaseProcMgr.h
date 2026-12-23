@@ -153,15 +153,15 @@ public:
     bool isJobRequested(BaseProcJobLink* job_link, s32 array_idx);
     void clearJobRequests();
 
-    void pushJobQueues(sead::WorkerMgr* mgr, JobType type, bool skip_access_check);
+    void runJobQueues(sead::WorkerMgr* mgr, JobType type, bool skip_access_check);
     bool enqueueJobs(sead::FixedSizeJQ* jq, JobType type, u8 priority, bool begin_phase,
                      bool skip_access_check);
     bool enqueueJobRequests(sead::FixedSizeJQ* jq, JobRequestArray* requests);
     bool enqueueMoreJobs(sead::FixedSizeJQ* jq, JobType type, u8 prio, bool begin_phase,
                          bool skip_access_check);
 
-    void setJobType(JobType type);
-    void setActorJobTypeAndPrio(JobType type, s32 prio, bool skip_access_check);
+    void resetEnqueuedJobCountAndSetJobType(JobType type);
+    void beginJobPhase(JobType type, s32 prio, bool skip_access_check);
     void goIdle();
     void calc();
     void clearPauseMode();
@@ -169,7 +169,7 @@ public:
     void unlockProcMap();
     void deleteAllProcs();
     bool hasFinishedDeletingAllProcs();
-    void jobInvoked(BaseProcJobLink* link, s32 num_procs);
+    void invokeJobs(BaseProcJobLink* link, s32 num_procs);
 
     // endregion
 
@@ -183,7 +183,7 @@ public:
 
     /// Returns true if and only if the calling thread is the main thread or one of the two
     /// HavokWorkerMgr worker threads passed to init, and is running at default priority.
-    bool isHighPriorityThread() const;
+    bool isMainOrHavokWorkerThread() const;
     /// Returns true if and only if it is safe to access the specified BaseProc.
     bool isAccessingProcSafe(BaseProc* proc, BaseProc* other) const;
 
@@ -217,12 +217,12 @@ public:
     void waitForInitializerQueueToEmpty();
     void cancelInitializerTasks();
     void blockInitializerTasks();
-    void restartInitializerThreads();
+    void blockInitializerTasksAndRestartThreads();
     void pauseInitializerThreads();
     void resumeInitializerThreads();
     void unblockInitDeleteTasks();
-    void pauseInitializerMainThread();
-    void resumeInitializerMainThread();
+    void pauseInitializerMainCoreThread();
+    void resumeInitializerMainCoreThread();
     bool isAnyInitializerThreadActive() const;
     int getInitializerQueueSize() const;
     int getInitializerQueueSizeEx(int x = -1) const;
@@ -231,9 +231,9 @@ public:
 
     // endregion
 
-    auto getStageUnloadDepth() const { return mStageUnloadDepth; }
-    void incrementStageUnloadDepth();
-    void decrementStageUnloadDepth();
+    auto getDeleteLinkCheckDisableCount() const { return mDeleteLinkCheckDisableCount; }
+    void disableDeleteLinkCheck();
+    void enableDeleteLinkCheck();
 
     void writeResidentActorsCsv(const sead::SafeString& file_path);
 
@@ -284,7 +284,7 @@ private:
     bool mSkipAccessCheck = false;
     bool mIsInitializingQuestMgr = false;
     s8 mCurrentJobRequestArrayIdx = 0;
-    u8 mStageUnloadDepth = 0;
+    u8 mDeleteLinkCheckDisableCount = 0;
     sead::BitFlag16 mPausedJobTypesMask = 0;
     u32 mMainThreadId = 0;
     u32 mWorkerThreadId1 = 0;

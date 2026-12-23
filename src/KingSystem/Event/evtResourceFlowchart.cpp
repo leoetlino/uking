@@ -75,7 +75,7 @@ bool ResourceFlowchart::finishLoad() {
         if (flowchart.loaded)
             continue;
 
-        if (flowchart.handle.isReadyOrNeedsParse())
+        if (flowchart.handle.isReadyToParse())
             flowchart.handle.parseResource(nullptr);
 
         if (flowchart.handle.isSuccess()) {
@@ -85,7 +85,7 @@ bool ResourceFlowchart::finishLoad() {
                 flowchart.res_flowchart = flowchart.res_event_flow_file->flowcharts.Get()->Get();
                 flowchart.loaded = true;
             }
-        } else if (flowchart.handle.checkLoadStatus()) {
+        } else if (flowchart.handle.hasLoadFailed()) {
             flowchart.loaded = true;
             mLoadFailed = true;
         }
@@ -271,7 +271,8 @@ bool ResourceFlowchart::buildFlowchart(evfl::FlowchartContext* context, sead::He
     return false;
 }
 
-bool ResourceFlowchart::isResourceLoaded(const sead::SafeString& path_substring) const {
+bool ResourceFlowchart::hasFlowchartWithPathContaining(
+    const sead::SafeString& path_substring) const {
     for (int i = 0; i < mFlowcharts.size(); ++i) {
         auto* unit = mFlowcharts[i].handle.getUnit();
         if (unit && unit->getPath().include(path_substring))

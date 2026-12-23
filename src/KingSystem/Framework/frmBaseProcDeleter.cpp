@@ -10,9 +10,9 @@ namespace ksys::frm {
 
 BaseProcDeleter::BaseProcDeleter() = default;
 
-bool BaseProcDeleter::doPreDelete(void* proc) {
+bool BaseProcDeleter::doDelete(void* proc) {
     BaseProc::PreDeleteArg arg;
-    static_cast<BaseProc*>(proc)->doPreDelete(arg);
+    static_cast<BaseProc*>(proc)->doDelete(arg);
     return true;
 }
 

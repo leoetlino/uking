@@ -92,7 +92,7 @@ void BaseProc::wakeUp(BaseProc::SleepWakeReason reason) {
             onWakeUpRequested_(reason);
     }
 
-    if (mProcUnit && !mProcUnit->isParentHandleDefault()) {
+    if (mProcUnit && !mProcUnit->isHandleReleased()) {
         sead::FixedSafeString<0x100> message;
         message.format("BaseProcUnit:%p BaseProc(%s:%p)", mProcUnit, mName.cstr(), this);
     }
@@ -107,9 +107,9 @@ bool BaseProc::deleteLater(DeleteReason reason) {
     mName.cstr();
 
     BaseProcMgr* mgr = BaseProcMgr::instance();
-    const bool is_high_prio = mgr->isHighPriorityThread();
+    const bool is_main_or_havok_worker_thread = mgr->isMainOrHavokWorkerThread();
 
-    if (!is_high_prio) {
+    if (!is_main_or_havok_worker_thread) {
         mgr->getProcUpdateStateListCS().lock();
         if (isDeletedOrDeleting()) {
             mgr->getProcUpdateStateListCS().unlock();
@@ -120,7 +120,7 @@ bool BaseProc::deleteLater(DeleteReason reason) {
     if (BaseProcMgr::instance()->setProcFlag(*this, StateFlags::RequestDelete))
         onDeleteRequested_(reason);
 
-    if (!is_high_prio)
+    if (!is_main_or_havok_worker_thread)
         mgr->getProcUpdateStateListCS().unlock();
 
     return true;
@@ -165,7 +165,7 @@ bool BaseProc::prepareForPreDelete_() {
         return false;
 
     return !mBaseProcLinkData || mBaseProcLinkData->refCount() <= 0 ||
-           BaseProcMgr::instance()->getStageUnloadDepth() || tera::isTeraSystemBusy();
+           BaseProcMgr::instance()->getDeleteLinkCheckDisableCount() || tera::isTeraSystemBusy();
 }
 
 void BaseProc::destruct_(int should_destruct) {
@@ -305,7 +305,7 @@ void BaseProc::onJobPush1_(JobType) {}
 
 void BaseProc::onJobPush2_(JobType) {}
 
-void BaseProc::jobInvoked(JobType type) {
+void BaseProc::invokeJobs(JobType type) {
     for (auto* proc = mConnectedCalcParent; proc; proc = proc->mConnectedCalcParent) {
         if (proc->hasJobType_(type))
             return;
@@ -479,7 +479,7 @@ void BaseProc::freeLinkData() {
     BaseProcLinkDataMgr::instance()->releaseLink(this);
 }
 
-void BaseProc::doPreDelete(const PreDeleteArg& arg) {
+void BaseProc::doDelete(const PreDeleteArg& arg) {
     preDelete1_();
     freePrepareInit_(arg);
     freeResources_(arg);
@@ -600,7 +600,7 @@ bool BaseProc::acquire(BaseProcAccessor& accessor) {
     if (mState == State::Delete)
         return false;
 
-    if (!BaseProcMgr::instance()->isHighPriorityThread()) {
+    if (!BaseProcMgr::instance()->isMainOrHavokWorkerThread()) {
         int ref_count = std::max(0, mRefCount.load());
         int current_ref_count;
         while (!mRefCount.compareExchange(ref_count, ref_count + 1, &current_ref_count)) {

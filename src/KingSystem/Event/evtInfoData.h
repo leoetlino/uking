@@ -21,7 +21,7 @@ class InfoData {
 public:
     bool getEntry(al::ByamlIter* iter, const sead::SafeString& event_flow_name,
                   const sead::SafeString& entry_point);
-    bool getSceneChangeEventTraverseLimit(const sead::SafeString& event_flow_name);
+    bool hasSceneChangeEventTraverseLimit(const sead::SafeString& event_flow_name);
     void init(sead::Heap* heap);
 
 private:

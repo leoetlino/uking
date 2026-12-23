@@ -34,7 +34,7 @@ public:
     void decrementRef();
 
     void setFlag();
-    void reset();
+    void clearFlag();
     bool isFlagSet() const;
 
 private:

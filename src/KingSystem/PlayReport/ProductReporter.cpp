@@ -62,7 +62,7 @@ void ProductReporter::init(sead::Heap* heap) {
     }
 }
 
-void ProductReporter::initGameDataIterators() {
+void ProductReporter::initGameDataHandles() {
     for (int i = 0; i < PlayReportKey::size(); i++) {
         mGameDataHandles[i] = gdt::Manager::instance()->getS32Handle(PlayReportKey::text(i));
     }
@@ -84,7 +84,7 @@ void ProductReporter::resetSceneWorkTime() {
     sWorkTimes.scene = 0;
 }
 
-void ProductReporter::updateTimers() {
+void ProductReporter::calc() {
     if (!mEnabled)
         return;
 
@@ -92,8 +92,8 @@ void ProductReporter::updateTimers() {
 
     if (mIncrementWorkTimesTimer >= 30.0f) {
         mIncrementWorkTimesTimer -= 30.0f;
-        if (incrementSceneAndRomWorkTime()) {
-            mPlayerTrackReporter->setPosTrackEnd();
+        if (updatePlayTimes()) {
+            mPlayerTrackReporter->recordPlayerPosition();
         }
     }
 
@@ -111,7 +111,7 @@ bool ProductReporter::saveReport(PlayReport* playReport) const {
     return false;
 }
 
-bool ProductReporter::incrementSceneAndRomWorkTime() {
+bool ProductReporter::updatePlayTimes() {
     const auto get_flag = [this](auto key, s32* value) {
         gdt::Manager::instance()->getS32(mGameDataHandles[key], value);
     };
@@ -263,8 +263,7 @@ PRODUCT_REPORTER_S32_GETTER(getCtrlModeConsoleFree, PlayReportKey::PlayReport_Ct
 PRODUCT_REPORTER_S32_GETTER(getCtrlModeConsoleExt, PlayReportKey::PlayReport_CtrlMode_Console_Ext)
 PRODUCT_REPORTER_S32_GETTER(getCtrlModeConsoleFullKey,
                             PlayReportKey::PlayReport_CtrlMode_Console_FullKey)
-PRODUCT_REPORTER_S32_GETTER(getCtrlModePlayTimeHandheld,
-                            PlayReportKey::PlayReport_PlayTime_Handheld)
+PRODUCT_REPORTER_S32_GETTER(getPlayTimeHandheld, PlayReportKey::PlayReport_PlayTime_Handheld)
 PRODUCT_REPORTER_S32_GETTER(getPlayTimeConsole, PlayReportKey::PlayReport_PlayTime_Console)
 
 #undef PRODUCT_REPORTER_S32_GETTER

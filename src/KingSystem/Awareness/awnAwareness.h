@@ -40,10 +40,9 @@ private:
 
     SEAD_ENUM(Flag, _0, Paused, _2, _3, EventActive, _5, _6)
 
-    // FIXME: rename
-    struct Unk1 {
-        virtual ~Unk1() { finalize(); }
-        void finalize();
+    struct DeferredJobQueue {
+        virtual ~DeferredJobQueue() { clearJobs(); }
+        void clearJobs();
         void calc();
 
         void* _8{};
@@ -90,7 +89,7 @@ private:
         bool registerInstance(AwarenessInstance* instance);
         void deregisterInstance(AwarenessInstance* instance);
         void calc();
-        void calcForEvent(bool check_334);
+        void clearDetections(bool check_334);
         AwarenessInstance*& get(int i) { return instances[i].instance; }
         AwarenessInstance*& operator[](int i) { return get(i); }
 
@@ -142,7 +141,7 @@ private:
     Instances mInstances;
     Links mLinks;
     Links2 mLinks2;
-    Unk1 mUnk;
+    DeferredJobQueue mDeferredJobQueue;
     sead::OrderedSet<TerrorFilter> mTerrorFilters;
     sead::OrderedSet<SensorFilter> mSensorFilters;
     sead::OrderedSet<SensorFilterBuffer> mSensorFilterBuffers;

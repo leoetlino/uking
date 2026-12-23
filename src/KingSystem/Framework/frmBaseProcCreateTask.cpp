@@ -26,22 +26,22 @@ bool BaseProcCreateTask::onTaskDelegateInvoked(void*) {
         proc->setUnitForBaseProcCreateTask(mUnit);
 
         if (proc->isDeletedOrDeleting() || !proc->init(arg.heap2, false))
-            onBaseProcCreationFailed(proc, false);
+            handleCreateResult(proc, false);
 
         proc->setInitializedFlag();
     } else {
-        onBaseProcCreationFailed(proc, false);
+        handleCreateResult(proc, false);
     }
 
     return true;
 }
 
-void BaseProcCreateTask::onBaseProcCreationFailed(BaseProc* proc, bool set_flag_5) {
+void BaseProcCreateTask::handleCreateResult(BaseProc* proc, bool is_cancellation) {
     if (mMapObject)
-        mMapObject->onBaseProcCreated(proc);
+        mMapObject->handleCreateResult(proc);
 
     if (!proc && mUnit) {
-        mUnit->cleanUp(proc, set_flag_5);
+        mUnit->cleanUp(proc, is_cancellation);
         mUnit = nullptr;
     }
 }
@@ -69,7 +69,7 @@ void BaseProcCreateTask::doPrepare(const BaseProcCreateTaskData* arg) {
         mUnit = data->mProcHandle ? data->mProcHandle->getUnit() : nullptr;
 
         if (data->mOtherProc)
-            mLink.acquire(data->mOtherProc, false);
+            mLink.setProc(data->mOtherProc, false);
         else
             mLink.reset();
     }();

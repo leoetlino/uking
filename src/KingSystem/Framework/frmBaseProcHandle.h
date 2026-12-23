@@ -72,7 +72,7 @@ public:
     bool setProc(BaseProc* proc);
     void unlinkProc(BaseProc* proc);
     void cleanUp(BaseProc* proc, bool is_cancellation);
-    bool isParentHandleDefault() const;
+    bool isHandleReleased() const;
 
     Status getStatus() const { return mStatus; }
     BaseProc* getProc() const { return mProc; }

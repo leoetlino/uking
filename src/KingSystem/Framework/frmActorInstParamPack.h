@@ -97,7 +97,7 @@ public:
             add(&data, name, sizeof(data), EntryType::Matrix34);
         }
 
-        bool pop(s32* position, Entry* out_entry);
+        bool readNext(s32* position, Entry* out_entry);
 
         // helpers for @-params
         void addPosition(const sead::Vector3f& arg) { add(arg, "@P"); }

@@ -36,7 +36,7 @@ public:
     MemoryMgr* getArena() const;
 
     bool waitForEvent(u32 milliseconds = 0);
-    void setEvent();
+    void signalEvent();
 
 private:
     Event* mEvent = nullptr;

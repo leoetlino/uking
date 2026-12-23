@@ -28,9 +28,9 @@ public:
     bool auto0() const;
     PlayerTrackReporter* getPlayerTrackReporter() const;
 
-    void setPlayerTrackReporter28();
-    void setPlayerTrackReporter29();
-    void setPlayerTrackReporter30();
+    void setPlayerTrackWarpPending();
+    void setPlayerTrackSaveLoadPending();
+    void setPlayerTrackGameOverPending();
 
     ProductReporter* getReporter() const { return mReporter; }
 

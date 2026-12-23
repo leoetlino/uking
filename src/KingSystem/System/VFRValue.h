@@ -17,8 +17,8 @@ struct VFRValue {
     void lerp(const f32& b, f32 t, f32 max_delta);
     bool lerp(const f32& b, f32 t, f32 max_delta, f32 min_delta);
     bool chase(const f32& target, f32 step);
-    void setToMax(const f32& max);
-    void setToMin(const f32& min);
+    void clampMin(const f32& min);
+    void clampMax(const f32& max);
     void clamp(const f32& min, const f32& max);
 
     f32 value{};
@@ -35,9 +35,8 @@ struct VFRVec3f {
     void operator*=(f32 scalar);
     void lerp(const sead::Vector3f& b, f32 t);
     bool chase(const sead::Vector3f& target, f32 t);
-    /// Normalize the `value` vector if its norm is greater than `new_norm`.
-    /// Normalization will make the norm equal to `new_norm`.
-    void normalize(f32 new_norm);
+    /// Shorten the `value` vector to `max_length` if it is longer than that.
+    void clampLength(f32 max_length);
 
     sead::Vector3f value;
     sead::Vector3f prev_value;

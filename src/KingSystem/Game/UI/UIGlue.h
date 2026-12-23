@@ -13,6 +13,6 @@ bool isAddingRupee();
 
 namespace ksys::ui {
 
-void applyScreenFade(float progress);
+void setFadeScreenProgress(float progress);
 
 }  // namespace ksys::ui

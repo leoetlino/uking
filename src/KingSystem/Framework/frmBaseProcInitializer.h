@@ -54,14 +54,14 @@ public:
     bool requestCreateBaseProc(const BaseProcCreateRequest& req);
     BaseProc* createBaseProc(const BaseProcCreateRequest& req);
 
-    void restartThreads();
+    void pauseAndResumeThreads();
     void blockPendingTasks();
     void pauseThreads();
     void resumeThreads();
     void unblockPendingTasks();
 
-    void pauseMainThread();
-    void resumeMainThread();
+    void pauseMainCoreThread();
+    void resumeMainCoreThread();
 
     bool isAnyThreadActive() const;
     void waitForTaskQueuesToEmpty();

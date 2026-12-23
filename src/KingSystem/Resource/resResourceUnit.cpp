@@ -153,7 +153,7 @@ void ResourceUnit::updateStatus() {
         mStatus = sUnitStatusTransitionTable[idx];
 }
 
-bool ResourceUnit::isTask1NotQueued() const {
+bool ResourceUnit::isTask1RemovedFromQueue() const {
     return mTask1.getStatus() == Task::Status::RemovedFromQueue;
 }
 
@@ -164,7 +164,7 @@ bool ResourceUnit::isStatus0() const {
 bool ResourceUnit::isTask1ActiveOrStatus7() const {
     if (!mTask1.isInactive())
         return true;
-    if (isTask1NotQueued())
+    if (isTask1RemovedFromQueue())
         return false;
     return mStatus == Status::_7;
 }
@@ -354,7 +354,7 @@ void ResourceUnit::adjustHeapAndArena() {
 
         if (mStatusFlags.isOff(StatusFlag::_4) &&
             mStatusFlags.isOff(StatusFlag::NeedToIncrementRefCount)) {
-            arena->addSize2(mHeap ? mHeap->getSize() : 0);
+            arena->addUsedSize(mHeap ? mHeap->getSize() : 0);
             mStatusFlags.set(StatusFlag::_4);
             return;
         }
@@ -382,7 +382,7 @@ void ResourceUnit::adjustHeapAndArena() {
 
         if (mStatusFlags.isOff(StatusFlag::_4) &&
             mStatusFlags.isOff(StatusFlag::NeedToIncrementRefCount)) {
-            arena->addSize2(mHeap ? mHeap->getSize() : 0);
+            arena->addUsedSize(mHeap ? mHeap->getSize() : 0);
             mStatusFlags.set(StatusFlag::_4);
             return;
         }

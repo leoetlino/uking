@@ -30,7 +30,7 @@ public:
     bool add(const sead::FixedSafeString<48>& key, const sead::SafeString& value);
 
     // TODO: requires LayoutResourceMgr
-    void addRomVersions();
+    void addRomAndAocVersions();
 
     void addPlayTimes();
     void addPosition(const sead::Vector2f& position);

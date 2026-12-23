@@ -23,7 +23,7 @@ void CounterBase::setFlag() {
     mFlag = true;
 }
 
-void CounterBase::reset() {
+void CounterBase::clearFlag() {
     [[maybe_unused]] const auto count = mRefCount;
     mFlag = false;
 }

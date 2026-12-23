@@ -61,7 +61,7 @@ public:
 
     TriggerParam();
 
-    void copyFromTriggerResource(TriggerResource* gdata, sead::Heap* heap);
+    void addFlagsFromResource(TriggerResource* gdata, sead::Heap* heap);
     void init(sead::Heap* heap);
     void destroyHeap();
     void allocBools(s32 size, sead::Heap* heap);
@@ -452,8 +452,8 @@ public:
     bool getS32IfCopied(s32* value, const sead::SafeString& name, bool x, bool y) const;
     bool getF32IfCopied(f32* value, const sead::SafeString& name, bool x, bool y) const;
 
-    void copyChangedFlags(TriggerParam& other, bool set_all_flags, bool record_copies,
-                          bool ignore_temp_flags);
+    void copyFlagsFrom(TriggerParam& other, bool set_all_flags, bool record_copies,
+                       bool ignore_temp_flags);
 
 private:
     friend class Manager;

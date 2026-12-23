@@ -199,7 +199,7 @@ bool doSetFlagValue(bool* success, const T& value, const sead::PtrArray<FlagBase
     }
 }
 
-void sendFlagChangePlayReport(const sead::SafeString& name, const FlagBase* flag) {
+void reportCurrentRupeeFlagChange(const sead::SafeString& name, const FlagBase* flag) {
     if (!ProductReportMgr::instance())
         return;
 
@@ -279,7 +279,7 @@ void reportFlagChange(const FlagBase* flag, s32 sub_idx = -1) {
                 ProductReportMgr::instance()->reportDebug("FlagOff", name);
         }
     } else {
-        sendFlagChangePlayReport(name, flag);
+        reportCurrentRupeeFlagChange(name, flag);
     }
 
     if (sConfig.shouldPrintStackTrace(name)) {
@@ -405,8 +405,8 @@ bool resetFlag(bool* was_reset, const sead::PtrArray<FlagBase>& flags, s32 idx,
 }
 
 template <typename T>
-inline void copyTriggerResourceBuffer(sead::Buffer<T>& source, sead::PtrArray<FlagBase>& dest,
-                                      sead::Heap* heap) {
+inline void addFlagsFromBuffer(sead::Buffer<T>& source, sead::PtrArray<FlagBase>& dest,
+                               sead::Heap* heap) {
     if (source.size() == 0)
         return;
 
@@ -418,9 +418,8 @@ inline void copyTriggerResourceBuffer(sead::Buffer<T>& source, sead::PtrArray<Fl
 }
 
 template <typename T>
-inline void copyTriggerResourceBuffer(sead::PtrArray<sead::Buffer<T>>& source,
-                                      sead::PtrArray<sead::PtrArray<FlagBase>>& dest,
-                                      sead::Heap* heap) {
+inline void addFlagsFromBuffer(sead::PtrArray<sead::Buffer<T>>& source,
+                               sead::PtrArray<sead::PtrArray<FlagBase>>& dest, sead::Heap* heap) {
     const auto n = source.capacity();
     if (n < 1)
         return;
@@ -637,29 +636,29 @@ void copyFlagArrays(sead::PtrArray<sead::PtrArray<FlagBase>>& dest,
     }
 }
 
-void TriggerParam::copyFromTriggerResource(TriggerResource* gdata, sead::Heap* heap) {
+void TriggerParam::addFlagsFromResource(TriggerResource* gdata, sead::Heap* heap) {
     if (!gdata)
         return;
 
-    copyTriggerResourceBuffer(gdata->getBoolFlags(), mBoolFlags, heap);
-    copyTriggerResourceBuffer(gdata->getS32Flags(), mS32Flags, heap);
-    copyTriggerResourceBuffer(gdata->getF32Flags(), mF32Flags, heap);
-    copyTriggerResourceBuffer(gdata->getStringFlags(), mStringFlags, heap);
-    copyTriggerResourceBuffer(gdata->getString64Flags(), mString64Flags, heap);
-    copyTriggerResourceBuffer(gdata->getString256Flags(), mString256Flags, heap);
-    copyTriggerResourceBuffer(gdata->getVector2fFlags(), mVector2fFlags, heap);
-    copyTriggerResourceBuffer(gdata->getVector3fFlags(), mVector3fFlags, heap);
-    copyTriggerResourceBuffer(gdata->getVector4fFlags(), mVector4fFlags, heap);
+    addFlagsFromBuffer(gdata->getBoolFlags(), mBoolFlags, heap);
+    addFlagsFromBuffer(gdata->getS32Flags(), mS32Flags, heap);
+    addFlagsFromBuffer(gdata->getF32Flags(), mF32Flags, heap);
+    addFlagsFromBuffer(gdata->getStringFlags(), mStringFlags, heap);
+    addFlagsFromBuffer(gdata->getString64Flags(), mString64Flags, heap);
+    addFlagsFromBuffer(gdata->getString256Flags(), mString256Flags, heap);
+    addFlagsFromBuffer(gdata->getVector2fFlags(), mVector2fFlags, heap);
+    addFlagsFromBuffer(gdata->getVector3fFlags(), mVector3fFlags, heap);
+    addFlagsFromBuffer(gdata->getVector4fFlags(), mVector4fFlags, heap);
 
-    copyTriggerResourceBuffer(gdata->getBoolArrayFlags(), mBoolArrayFlags, heap);
-    copyTriggerResourceBuffer(gdata->getS32ArrayFlags(), mS32ArrayFlags, heap);
-    copyTriggerResourceBuffer(gdata->getF32ArrayFlags(), mF32ArrayFlags, heap);
-    copyTriggerResourceBuffer(gdata->getStringArrayFlags(), mStringArrayFlags, heap);
-    copyTriggerResourceBuffer(gdata->getString64ArrayFlags(), mString64ArrayFlags, heap);
-    copyTriggerResourceBuffer(gdata->getString256ArrayFlags(), mString256ArrayFlags, heap);
-    copyTriggerResourceBuffer(gdata->getVector2fArrayFlags(), mVector2fArrayFlags, heap);
-    copyTriggerResourceBuffer(gdata->getVector3fArrayFlags(), mVector3fArrayFlags, heap);
-    copyTriggerResourceBuffer(gdata->getVector4fArrayFlags(), mVector4fArrayFlags, heap);
+    addFlagsFromBuffer(gdata->getBoolArrayFlags(), mBoolArrayFlags, heap);
+    addFlagsFromBuffer(gdata->getS32ArrayFlags(), mS32ArrayFlags, heap);
+    addFlagsFromBuffer(gdata->getF32ArrayFlags(), mF32ArrayFlags, heap);
+    addFlagsFromBuffer(gdata->getStringArrayFlags(), mStringArrayFlags, heap);
+    addFlagsFromBuffer(gdata->getString64ArrayFlags(), mString64ArrayFlags, heap);
+    addFlagsFromBuffer(gdata->getString256ArrayFlags(), mString256ArrayFlags, heap);
+    addFlagsFromBuffer(gdata->getVector2fArrayFlags(), mVector2fArrayFlags, heap);
+    addFlagsFromBuffer(gdata->getVector3fArrayFlags(), mVector3fArrayFlags, heap);
+    addFlagsFromBuffer(gdata->getVector4fArrayFlags(), mVector4fArrayFlags, heap);
 
     mResourceFlags = gdata->getField14();
 }
@@ -1920,8 +1919,8 @@ bool TriggerParam::getF32IfCopied(f32* value, const sead::SafeString& name, bool
 }
 
 // FIXME: very incomplete
-void TriggerParam::copyChangedFlags(TriggerParam& other, bool set_all_flags, bool record_copies,
-                                    bool ignore_temp_flags) {
+void TriggerParam::copyFlagsFrom(TriggerParam& other, bool set_all_flags, bool record_copies,
+                                 bool ignore_temp_flags) {
     if (!set_all_flags) {
         for (s32 i = 0; i < 3; ++i) {
             auto lock = sead::makeScopedLock(other.mCriticalSections[i]);
