@@ -36,6 +36,6 @@ class Water {
     void setUpAttributeTable();
 };
 
-bool checkTeraSystemStatus();
+bool isTeraSystemBusy();
 
 }  // namespace ksys::tera

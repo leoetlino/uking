@@ -165,7 +165,7 @@ bool BaseProc::prepareForPreDelete_() {
         return false;
 
     return !mBaseProcLinkData || mBaseProcLinkData->refCount() <= 0 ||
-           BaseProcMgr::instance()->getStageUnloadDepth() || tera::checkTeraSystemStatus();
+           BaseProcMgr::instance()->getStageUnloadDepth() || tera::isTeraSystemBusy();
 }
 
 void BaseProc::destruct_(int should_destruct) {

@@ -355,7 +355,7 @@ void PreActor::unlinkProc(bool force) {
     bool set = false;
     auto flag = Flag0::ResetOnUnlinkFailed;
 
-    if (!tera::checkTeraSystemStatus()) {
+    if (!tera::isTeraSystemBusy()) {
         auto* thread = sead::ThreadMgr::instance()->getCurrentThread();
         thread->getPriority();
     }
