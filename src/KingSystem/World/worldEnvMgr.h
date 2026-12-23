@@ -203,7 +203,7 @@ public:
     void setWarpMistIntensity(float intensity);
     void setFogDirect(bool fog_near_use, bool fog_instant_sw, bool fog_far_use, float fog_ratio,
                       float fog_near, float fog_far);
-    float getBloodMoonProgress() const;
+    float getBloodMoonIntensity() const;
 
     void allowPaletteOverride();
 

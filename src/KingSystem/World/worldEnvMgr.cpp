@@ -550,7 +550,7 @@ void EnvMgr::setFogDirect(bool fog_near_use, bool fog_instant_sw, bool fog_far_u
     mFogInstantSW = fog_instant_sw;
 }
 
-float EnvMgr::getBloodMoonProgress() const {
+float EnvMgr::getBloodMoonIntensity() const {
     if (mEnvAttributeState == 2)
         return mEnvAttributeTransition;
     if (mPrevEnvAttributeState == 2)
