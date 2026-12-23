@@ -13,7 +13,7 @@ Step::Step(const u8** iter_data, sead::Heap* heap) : heap(heap) {
     }
 }
 
-bool Step::sub_7100FDB89C(act::Actor* actor) const {
+bool Step::isActorLinked(act::Actor* actor) const {
     for (int i = 0; i < links.size(); ++i) {
         if (!links[i]->link.hasProc())
             continue;
@@ -23,7 +23,7 @@ bool Step::sub_7100FDB89C(act::Actor* actor) const {
     return false;
 }
 
-bool Step::sub_7100FDB538(act::Actor* actor, const sead::SafeString& name) const {
+bool Step::acquireActorLink(act::Actor* actor, const sead::SafeString& name) const {
     if (actor == nullptr)
         return false;
     if (!_28)
@@ -38,7 +38,7 @@ bool Step::sub_7100FDB538(act::Actor* actor, const sead::SafeString& name) const
         if (uniqName != links[i]->unique_name)
             continue;
 
-        if (links[i]->sub_71012B43D0(actor, name)) {
+        if (links[i]->linkActorIfMatching(actor, name)) {
             return true;
         }
     }

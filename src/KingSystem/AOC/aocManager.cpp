@@ -488,7 +488,7 @@ bool Manager::VersionFile::readVersion() {
 }
 
 void Manager::initGameData() {
-    reinitFlags();
+    initFlagHandles();
     gdt::Manager::instance()->addReinitCallback(mGdtReinitSlot);
 }
 
@@ -500,7 +500,7 @@ static const sead::SafeString& getDungeonFlag(int number) {
     return sead::SafeString::cEmptyString;
 }
 
-void Manager::reinitFlags() {
+void Manager::initFlagHandles() {
     mFlagAocVerAtLastPlay = gdt::Manager::instance()->getS32Handle("AoCVerAtLastPlay");
     mFlagLatestAocVerPlayed = gdt::Manager::instance()->getS32Handle("LatestAoCVerPlayed");
     mFlagHasAocVer1 =
@@ -540,7 +540,7 @@ void Manager::setGameDataFlags() const {
 }
 
 void Manager::onGdtReinit(gdt::Manager::ReinitEvent* event) {
-    reinitFlags();
+    initFlagHandles();
 }
 
 }  // namespace ksys::aoc

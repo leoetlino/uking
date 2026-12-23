@@ -608,8 +608,8 @@ FlagHandle Manager::getRevivalFlagHandle(const sead::SafeString& object_name,
 
 void Manager::allocParam1() {
     auto* parent_heap = res::OverlayArenaSystem::instance()->getGameDataWorkHeap();
-    auto* heap = util::createDualHeap(0, "param1", parent_heap, nullptr,
-                                      sead::Heap::cHeapDirection_Forward, false);
+    sead::Heap* heap = util::DualFrameHeap::create(0, "param1", parent_heap, nullptr,
+                                                   sead::Heap::cHeapDirection_Forward, false);
     mFlagBuffer1 = new (heap) TriggerParam;
     mFlagBuffer1->copyAllFlags(*mFlagBuffer, heap, true);
     heap->adjust();
@@ -631,12 +631,12 @@ bool Manager::getShopInfoIter(u32 hash, al::ByamlIter* out, const al::ByamlIter&
     return false;
 }
 
-void Manager::allocRetryBuffer(sead::Heap* heap) {
+void Manager::saveToRetryBuffer(sead::Heap* heap) {
     if (mRetryBuffer)
         return;
 
-    auto* buffer_heap = util::createDualHeap(0x100000, "RetryBuffer", heap, nullptr,
-                                             sead::Heap::cHeapDirection_Reverse, false);
+    sead::Heap* buffer_heap = util::DualFrameHeap::create(
+        0x100000, "RetryBuffer", heap, nullptr, sead::Heap::cHeapDirection_Reverse, false);
     mRetryBuffer = new (buffer_heap) TriggerParam;
     mRetryBuffer->copyPermanentFlags(*mFlagBuffer1, buffer_heap);
     buffer_heap->adjust();
@@ -775,7 +775,7 @@ void Manager::sendNextSyncData() {
         mSyncStep = step + 1;
         break;
     default:
-        KingEditor::instance()->log(getName(), "[SendAllData]");
+        KingEditor::instance()->sendMessage(getName(), "[SendAllData]");
         mBitFlags.reset(BitFlag::SyncFlags);
         mBitFlags.set(BitFlag::_100);
         break;
@@ -1034,7 +1034,7 @@ void Manager::startSyncOnLoadEnd() {
     if (!mBitFlags.isOn(BitFlag::_100) || mBitFlags.isOn(BitFlag::_200))
         return;
 
-    KingEditor::instance()->log(getName(), "[LoadEnd]");
+    KingEditor::instance()->sendMessage(getName(), "[LoadEnd]");
     mBitFlags.reset(BitFlag::SyncFlags);
     mBitFlags.set(BitFlag::_200);
     mSyncStep = 0;
@@ -1071,11 +1071,11 @@ void writeToBuffer(u8* buffer, u32* written, const T& value) {
 template <typename T>
 void Manager::doSyncArray(const sead::PtrArray<FlagBase>& array, u8* buffer,
                           const char* description) {
-    KingEditor::instance()->log(getName(), "[ArrayStart]");
+    KingEditor::instance()->sendMessage(getName(), "[ArrayStart]");
 
     u32 offset = 0;
     const auto flush = [&] {
-        KingEditor::instance()->log(getName(), description, buffer, offset);
+        KingEditor::instance()->sendMessage(getName(), description, buffer, offset);
         offset = 0;
     };
     for (FlagBase& flag : array) {
@@ -1094,17 +1094,17 @@ void Manager::doSyncArray(const sead::PtrArray<FlagBase>& array, u8* buffer,
     if (offset != 0)
         flush();
 
-    KingEditor::instance()->log(getName(), "[ArrayEnd]");
+    KingEditor::instance()->sendMessage(getName(), "[ArrayEnd]");
 }
 
 template <int N>
 void Manager::doSyncArrayStr(const sead::PtrArray<FlagBase>& array, u8* buffer,
                              const char* description, u32 n) {
-    KingEditor::instance()->log(getName(), "[ArrayStart]");
+    KingEditor::instance()->sendMessage(getName(), "[ArrayStart]");
 
     u32 offset = 0;
     const auto flush = [&] {
-        KingEditor::instance()->log(getName(), description, buffer, offset);
+        KingEditor::instance()->sendMessage(getName(), description, buffer, offset);
         offset = 0;
     };
     for (FlagBase& flag : array) {
@@ -1126,17 +1126,17 @@ void Manager::doSyncArrayStr(const sead::PtrArray<FlagBase>& array, u8* buffer,
     if (offset != 0)
         flush();
 
-    KingEditor::instance()->log(getName(), "[ArrayEnd]");
+    KingEditor::instance()->sendMessage(getName(), "[ArrayEnd]");
 }
 
 template <typename T>
 void Manager::doSyncArrayVec(const sead::PtrArray<FlagBase>& array, u8* buffer,
                              const char* description, u32 n) {
-    KingEditor::instance()->log(getName(), "[ArrayStart]");
+    KingEditor::instance()->sendMessage(getName(), "[ArrayStart]");
 
     u32 offset = 0;
     const auto flush = [&] {
-        KingEditor::instance()->log(getName(), description, buffer, offset);
+        KingEditor::instance()->sendMessage(getName(), description, buffer, offset);
         offset = 0;
     };
     for (FlagBase& flag : array) {
@@ -1156,13 +1156,13 @@ void Manager::doSyncArrayVec(const sead::PtrArray<FlagBase>& array, u8* buffer,
     if (offset != 0)
         flush();
 
-    KingEditor::instance()->log(getName(), "[ArrayEnd]");
+    KingEditor::instance()->sendMessage(getName(), "[ArrayEnd]");
 }
 
 template <typename T>
 void Manager::doSyncArray(const sead::PtrArray<sead::PtrArray<FlagBase>>& array, u8* buffer,
                           const char* description) {
-    KingEditor::instance()->log(getName(), "[ArrayStart]");
+    KingEditor::instance()->sendMessage(getName(), "[ArrayStart]");
 
     for (auto& flags : array) {
         u32 written = [&] {
@@ -1181,16 +1181,16 @@ void Manager::doSyncArray(const sead::PtrArray<sead::PtrArray<FlagBase>>& array,
         }();
 
         if (written != 0)
-            KingEditor::instance()->log(getName(), description, buffer, written);
+            KingEditor::instance()->sendMessage(getName(), description, buffer, written);
     }
 
-    KingEditor::instance()->log(getName(), "[ArrayEnd]");
+    KingEditor::instance()->sendMessage(getName(), "[ArrayEnd]");
 }
 
 template <int N>
 void Manager::doSyncArrayStr(const sead::PtrArray<sead::PtrArray<FlagBase>>& array, u8* buffer,
                              const char* description, u32 n) {
-    KingEditor::instance()->log(getName(), "[ArrayStart]");
+    KingEditor::instance()->sendMessage(getName(), "[ArrayStart]");
 
     for (auto& flags : array) {
         u32 written = [&] {
@@ -1215,10 +1215,10 @@ void Manager::doSyncArrayStr(const sead::PtrArray<sead::PtrArray<FlagBase>>& arr
         }();
 
         if (written != 0)
-            KingEditor::instance()->log(getName(), description, buffer, written);
+            KingEditor::instance()->sendMessage(getName(), description, buffer, written);
     }
 
-    KingEditor::instance()->log(getName(), "[ArrayEnd]");
+    KingEditor::instance()->sendMessage(getName(), "[ArrayEnd]");
 }
 
 template <typename T>
@@ -1242,15 +1242,15 @@ static u32 syncOneVec(Manager*, u8* buffer, const sead::PtrArray<FlagBase>& flag
 template <typename T>
 void Manager::doSyncArrayVec(const sead::PtrArray<sead::PtrArray<FlagBase>>& array, u8* buffer,
                              const char* description, u32 n) {
-    KingEditor::instance()->log(getName(), "[ArrayStart]");
+    KingEditor::instance()->sendMessage(getName(), "[ArrayStart]");
 
     for (auto& flags : array) {
         u32 written = syncOneVec<T>(this, buffer, flags, n);
         if (written != 0)
-            KingEditor::instance()->log(getName(), description, buffer, written);
+            KingEditor::instance()->sendMessage(getName(), description, buffer, written);
     }
 
-    KingEditor::instance()->log(getName(), "[ArrayEnd]");
+    KingEditor::instance()->sendMessage(getName(), "[ArrayEnd]");
 }
 
 }  // namespace ksys::gdt

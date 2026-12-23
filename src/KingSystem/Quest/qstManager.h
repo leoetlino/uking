@@ -20,13 +20,13 @@ public:
     void init(sead::Heap* heap);
     void cleanUp();
 
-    void auto0(act::Actor* actor);
-    bool auto4(act::Actor* actor) const;
+    void acquireCurrentStepIndicatorActorLinks(act::Actor* actor);
+    bool acquireCurrentStepActorLinks(act::Actor* actor) const;
 
     bool sub_7100FD78F8();
 
-    bool sub_7100FD7B30(const sead::SafeString& quest_name, const sead::SafeString& step_name,
-                        bool setAocVersionFlag1);
+    bool rollbackQuest(const sead::SafeString& quest_name, const sead::SafeString& step_name,
+                       bool setAocVersionFlag1);
     bool setQuestStepFromEvent(const sead::SafeString& quest_name,
                                const sead::SafeString& step_name, bool force_run_telop,
                                bool setAocVersionFlag1);

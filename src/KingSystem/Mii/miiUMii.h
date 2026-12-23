@@ -279,7 +279,7 @@ public:
 
 private:
     void reset();
-    void doLoad(const u32& load_req_c);
+    void resolveRandomValues(const u32& load_req_c);
 
     /// Name of the UMii config file ("user" in ActorLink).
     sead::FixedSafeString<64> mUser;

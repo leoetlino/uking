@@ -41,7 +41,7 @@ void preInitializeApp(const InitParams& params) {
         // TODO: FontMgr::createInstance()
         ui::LayoutResourceMgr::createInstance(params.king_sys_heap);
         ui::LayoutResourceMgr::instance()->init(params.king_sys_heap);
-        ui::LayoutResourceMgr::instance()->loadLangFont(params.king_sys_heap);
+        ui::LayoutResourceMgr::instance()->loadRegionFont(params.king_sys_heap);
         ui::LayoutResourceMgr::instance()->loadExtraLangFonts(params.king_sys_heap);
     }
 

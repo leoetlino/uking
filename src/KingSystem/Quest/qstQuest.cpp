@@ -49,8 +49,8 @@ void Quest::initFlags(gdt::Manager* gdm) {
     }
 }
 
-void Quest::setField31() {
-    _31 = 1;
+void Quest::setStepRequestPending() {
+    mStepRequestPending = 1;
 }
 
 bool Quest::x_1() const {
@@ -85,7 +85,7 @@ bool Quest::x_6(act::Actor* actor) const {
     if (!isStepUnderSize() || !mSteps[_140]->attention_off)
         return false;
 
-    return mSteps[_140]->sub_7100FDB89C(actor);
+    return mSteps[_140]->isActorLinked(actor);
 }
 
 bool Quest::x_7() const {
@@ -97,7 +97,7 @@ bool Quest::x_7() const {
 
 bool Quest::x_8(act::Actor* actor) {
     if (isStepUnderCapacity())
-        mSteps[_140]->sub_7100FDB538(actor, mName);
+        mSteps[_140]->acquireActorLink(actor, mName);
 
     return true;
 }

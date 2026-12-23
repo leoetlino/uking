@@ -29,14 +29,14 @@ struct Step {
         void* _40;
         const char* unique_name;
 
-        bool sub_71012B43D0(act::Actor* actor, const sead::SafeString& name) const;
+        bool linkActorIfMatching(act::Actor* actor, const sead::SafeString& name) const;
     };
 
     Step(const u8** iter_data, sead::Heap* heap);
     virtual ~Step();
 
-    bool sub_7100FDB89C(act::Actor* actor) const;
-    bool sub_7100FDB538(act::Actor* actor, const sead::SafeString& name) const;
+    bool isActorLinked(act::Actor* actor) const;
+    bool acquireActorLink(act::Actor* actor, const sead::SafeString& name) const;
     bool acquireIndicatorActorLink(act::Actor* actor) const;
     bool initCameraTargetInfo(u32 unused, sead::BufferedSafeString* out_message);
     bool initIndicator(u32 unused, sead::BufferedSafeString* out_message);
