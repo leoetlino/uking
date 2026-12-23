@@ -162,7 +162,7 @@ void GameSaveData::allocFlags(u32 file_name_hash, s32 count, sead::Heap* heap) {
     (*file)->flags.allocBuffer(count, heap);
 }
 
-void GameSaveData::copyFrom(const GameSaveData& src, sead::Heap* heap) {
+void GameSaveData::merge(const GameSaveData& src, sead::Heap* heap) {
     if (!mSaveInfo && src.mSaveInfo) {
         mSaveInfo = new (heap) SaveInfo;
         *mSaveInfo = *src.mSaveInfo;

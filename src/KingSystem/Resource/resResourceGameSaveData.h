@@ -94,7 +94,7 @@ public:
     void addFile(u32 hash, sead::Heap* heap);
     std::optional<File*> getFile(u32 hash) const;
     void allocFlags(u32 file_name_hash, s32 count, sead::Heap* heap);
-    void copyFrom(const GameSaveData& src, sead::Heap* heap);
+    void merge(const GameSaveData& src, sead::Heap* heap);
     void sortFlags();
 
     const sead::PtrArray<File>& getFiles() const { return mFiles; }

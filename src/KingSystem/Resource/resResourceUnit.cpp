@@ -185,7 +185,7 @@ bool ResourceUnit::isStatus9_12_15() const {
 }
 
 // NON_MATCHING: branching for the second if
-bool ResourceUnit::isParseOk() const {
+bool ResourceUnit::isReady() const {
     auto* ksys_res = sead::DynamicCast<res::Resource>(mResource);
 
     const auto status = mStatus.value();
@@ -260,7 +260,7 @@ void ResourceUnit::requestInitLoad(const RequestInitLoadArg& arg) {
 
 bool ResourceUnit::waitForResourceAndParse(Context* context) {
     const auto adjust_heap_and_dec_ref = [&] {
-        adjustHeapAndArena();
+        requestHeapAdjust();
         if (mStatusFlags.isOn(StatusFlag::_80000)) {
             mRefCount.decrement();
             mStatusFlags.reset(StatusFlag::_80000);
@@ -268,7 +268,7 @@ bool ResourceUnit::waitForResourceAndParse(Context* context) {
         }
     };
 
-    if (isParseOk())
+    if (isReady())
         return true;
 
     if (mCounter.increment() >= 1) {
@@ -314,7 +314,7 @@ bool ResourceUnit::waitForResourceAndParse(Context* context) {
                 }
                 mStatus = ok ? Status::_14 : Status::_15;
                 if (ok) {
-                    adjustHeapAndArena();
+                    requestHeapAdjust();
                     mEvent.setSignal();
                     return true;
                 }
@@ -338,7 +338,7 @@ bool ResourceUnit::waitForTask1() {
     return true;
 }
 
-void ResourceUnit::adjustHeapAndArena() {
+void ResourceUnit::requestHeapAdjust() {
     if (mStatusFlags.isOn(StatusFlag::HasHeap)) {
         mStatusFlags.set(StatusFlag::_8);
         return;

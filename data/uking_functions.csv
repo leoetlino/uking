@@ -85118,7 +85118,7 @@ Address,Quality,Size,Name
 0x0000007100fde638,m,000580,_ZN4ksys3res18OverlayArenaSystem4initERKNS1_7InitArgEPN4sead4HeapE
 0x0000007100fde87c,U,000088,ksys::res::OverlayArenaSystem::delegatedFunction
 0x0000007100fde8d4,U,000192,ksys::res::OverlayArenaSystem::preCalcMovieModeTransitionMaybe
-0x0000007100fde994,U,000032,ksys::res::OverlayArenaSystem::isMovieModeTransitionDoneMaybe
+0x0000007100fde994,U,000032,ksys::res::OverlayArenaSystem::isMovieModeTransitionPending
 0x0000007100fde9b4,O,000016,_ZNK4ksys3res18OverlayArenaSystem18getSzsDecompressorEPPN4sead15SZSDecompressorE
 0x0000007100fde9c4,O,000008,_ZNK4ksys3res18OverlayArenaSystem8getArenaEv
 0x0000007100fde9cc,O,000008,_ZNK4ksys3res18OverlayArenaSystem19getTeraSzsWorkArenaEv
@@ -85185,7 +85185,7 @@ Address,Quality,Size,Name
 0x0000007100fe0c40,U,000184,ksys::res::TextureHandleMgr::Unit::freeTexture
 0x0000007100fe0cf8,U,000020,ksys::res::TextureHandleMgr::Unit::isTex2Loaded
 0x0000007100fe0d0c,U,000016,ksys::res::TextureHandleMgr::Unit::hasTextureBlock
-0x0000007100fe0d1c,U,000028,ksys::res::TextureHandleMgr::Unit::usesSecondHeapBlock
+0x0000007100fe0d1c,U,000028,ksys::res::TextureHandleMgr::Unit::isFullyLoaded
 0x0000007100fe0d38,U,000096,ksys::res::TextureHandleMgr::Unit::addHandle
 0x0000007100fe0d98,U,000080,ksys::res::TextureHandleMgr::Unit::removeHandle
 0x0000007100fe0de8,U,000008,ksys::res::TextureHandleMgr::Unit::getRefCount
@@ -85259,7 +85259,7 @@ Address,Quality,Size,Name
 0x0000007100fe3dc0,U,001368,ksys::res::TextureHandleMgr::doRepairHandlesHighPrio
 0x0000007100fe4318,U,000160,ksys::res::TextureHandleMgr::doRepairAllHandlesForSync
 0x0000007100fe43b8,U,000588,ksys::res::TextureHandleMgr::doRepairExecute
-0x0000007100fe4604,U,000788,ksys::res::TextureHandleMgr::repairExecute
+0x0000007100fe4604,U,000788,ksys::res::TextureHandleMgr::onRepairTaskPostRun
 0x0000007100fe4918,U,000440,ksys::res::TextureHandleMgr::submitRepairHandlesHighPrio
 0x0000007100fe4ad0,U,000156,ksys::res::TextureHandleMgr::onRepairTextureTaskRemoved
 0x0000007100fe4b6c,U,000168,ksys::res::TextureHandleMgr::onRepairExecuteTaskRemoved
@@ -93719,7 +93719,7 @@ Address,Quality,Size,Name
 0x0000007101205fe8,U,000008,ksys::res::callUnitClearCache
 0x0000007101205ff0,U,000024,ksys::res::callUnitHandleClearCacheResult
 0x0000007101206008,U,000056,ksys::res::callDeleteUnit
-0x0000007101206040,U,000456,ksys::res::ResourceMgrTask::clearAllCachesInvoker
+0x0000007101206040,U,000456,ksys::res::ResourceMgrTask::doClearAllCaches
 0x0000007101206208,U,000360,ksys::res::ResourceMgrTask::doClearCaches
 0x0000007101206370,U,000576,ksys::res::ResourceMgrTask::doDefragAllMemoryMgr
 0x00000071012065b0,U,000152,ksys::res::ResourceMgrTask::doLoadOnThread
@@ -93729,7 +93729,7 @@ Address,Quality,Size,Name
 0x00000071012067e0,U,000260,ksys::res::ResourceMgrTask::updateNextArenaHeapUsageStats
 0x00000071012068e4,U,000352,_ZN4ksys3res15ResourceMgrTask20compactionThreadFuncEPN4sead6ThreadEl
 0x0000007101206a44,U,000072,ksys::res::ResourceMgrTask::initTexHandleMgrGpuMemAndPrimitiveTextures
-0x0000007101206a8c,U,000188,ksys::res::ResourceMgrTask::destroyCompactionWork
+0x0000007101206a8c,U,000188,ksys::res::ResourceMgrTask::destroyMip0Heap
 0x0000007101206b48,U,000460,ksys::res::ResourceMgrTask::recreateMip0HeapAndResumeThreads
 0x0000007101206d14,U,000064,ksys::res::ResourceMgrTask::resumeThreadsAndWaitForAck
 0x0000007101206d54,U,000016,ksys::res::ResourceMgrTask::freeTexHandleMgrSecondHeapBlocks
@@ -93779,7 +93779,7 @@ Address,Quality,Size,Name
 0x000000710120a4d8,U,001292,_ZN4ksys3res15ResourceMgrTask4loadERKNS1_13DirectLoadArgE
 0x000000710120a9e4,O,000008,_ZNK4ksys3res15ResourceMgrTask12canUseSdCardEv
 0x000000710120a9ec,O,000008,_ZNK4ksys3res15ResourceMgrTask10isHostPathERKN4sead14SafeStringBaseIcEE
-0x000000710120a9f4,O,000756,_ZNK4ksys3res15ResourceMgrTask26dropSFromExtensionIfNeededERKN4sead14SafeStringBaseIcEERNS2_22BufferedSafeStringBaseIcEEiS6_
+0x000000710120a9f4,O,000756,_ZNK4ksys3res15ResourceMgrTask20shouldLoadCompressedERKN4sead14SafeStringBaseIcEERNS2_22BufferedSafeStringBaseIcEEiS6_
 0x000000710120ace8,O,000084,_ZN4ksys3res15ResourceMgrTask18unloadSeadResourceEPN4sead8ResourceE
 0x000000710120ad3c,O,000328,_ZNK4ksys3res15ResourceMgrTask15getResourceSizeERKN4sead14SafeStringBaseIcEEPv
 0x000000710120ae84,O,000116,_ZN4ksys3res15ResourceMgrTask24registerFileDevicePrefixERNS0_16FileDevicePrefixE
@@ -93813,7 +93813,7 @@ Address,Quality,Size,Name
 0x000000710120ba64,O,000288,_ZN4ksys3res15ResourceMgrTask27clearAllCachesSynchronouslyEPNS0_9MemoryMgrE
 0x000000710120bb84,O,000008,_ZN4ksys3res15ResourceMgrTask10returnTrueEv
 0x000000710120bb8c,U,001708,ksys::res::ResourceMgrTask::getHeapSizeForResLoad
-0x000000710120c238,U,000424,ksys::res::getRequiredBufferSizeForFile
+0x000000710120c238,U,000424,ksys::res::getRequiredHeapSize
 0x000000710120c3e0,U,000336,ksys::res::ResourceMgrTask::y
 0x000000710120c530,O,000152,_ZN4ksys3res15ResourceMgrTask15removeMemoryMgrEPNS0_9MemoryMgrE
 0x000000710120c5c8,U,000268,ksys::res::ResourceMgrTask::checkOutOfMemoryOrTextureRepairStalled
@@ -93868,7 +93868,7 @@ Address,Quality,Size,Name
 0x000000710120dd04,O,000016,_ZNK4ksys3res12ResourceUnit9isStatus1Ev
 0x000000710120dd14,O,000200,_ZNK4ksys3res12ResourceUnit10needsParseEv
 0x000000710120dddc,O,000044,_ZNK4ksys3res12ResourceUnit15isStatus9_12_15Ev
-0x000000710120de08,m,000228,_ZNK4ksys3res12ResourceUnit9isParseOkEv
+0x000000710120de08,m,000228,_ZNK4ksys3res12ResourceUnit7isReadyEv
 0x000000710120deec,O,000012,_ZNK4ksys3res12ResourceUnit19isStatusFlag8000SetEv
 0x000000710120def8,O,000032,_ZNK4ksys3res12ResourceUnit25isLinkedToResourceMgrTaskEv
 0x000000710120df18,O,000024,_ZNK4ksys3res12ResourceUnit11getHeapSizeEv
@@ -93880,7 +93880,7 @@ Address,Quality,Size,Name
 0x000000710120dfb0,O,000204,_ZN4ksys3res12ResourceUnit15requestInitLoadERKNS1_18RequestInitLoadArgE
 0x000000710120e07c,O,000792,_ZN4ksys3res12ResourceUnit23waitForResourceAndParseEPNS0_7ContextE
 0x000000710120e394,O,000028,_ZN4ksys3res12ResourceUnit12waitForTask1Ev
-0x000000710120e3b0,O,000552,_ZN4ksys3res12ResourceUnit18adjustHeapAndArenaEv
+0x000000710120e3b0,O,000552,_ZN4ksys3res12ResourceUnit17requestHeapAdjustEv
 0x000000710120e5d8,O,000008,_ZN4ksys3res12ResourceUnit12waitForTask1ERKN4sead8TickSpanE
 0x000000710120e5e0,O,000008,_ZN4ksys3res12ResourceUnit17detachFromBinder_EPNS0_14ResourceBinderE
 0x000000710120e5e8,O,000016,_ZN4ksys3res12ResourceUnit18setStatusFlag10000Ev
@@ -95220,7 +95220,7 @@ Address,Quality,Size,Name
 0x000000710127b658,O,000012,_ZN4ksys3res12GameSaveData10allocFilesEiPN4sead4HeapE
 0x000000710127b664,O,000112,_ZN4ksys3res12GameSaveData7addFileEjPN4sead4HeapE
 0x000000710127b6d4,O,000228,_ZN4ksys3res12GameSaveData10allocFlagsEjiPN4sead4HeapE
-0x000000710127b7b8,O,000932,_ZN4ksys3res12GameSaveData8copyFromERKS1_PN4sead4HeapE
+0x000000710127b7b8,O,000932,_ZN4ksys3res12GameSaveData5mergeERKS1_PN4sead4HeapE
 0x000000710127bb5c,m,000936,_ZN4ksys3resL21sortGameSaveDataFlagsERN4sead10RingBufferINS0_12GameSaveData4FlagEEE
 0x000000710127bf04,O,000064,_ZN4ksys3res12GameSaveData9sortFlagsEv
 0x000000710127bf44,O,000160,_ZN4ksys3res12GameSaveDataD2Ev
@@ -96127,7 +96127,7 @@ Address,Quality,Size,Name
 0x00000071012b8270,U,001144,ksys::res::CompactedHeap::compactReallocAndCopyBack
 0x00000071012b86e8,U,000380,ksys::res::CompactedHeap::compactFinishMoves
 0x00000071012b8864,U,000140,ksys::res::CompactedHeap::setTempBuffer
-0x00000071012b88f0,U,000156,ksys::res::CompactedHeap::compact
+0x00000071012b88f0,U,000156,ksys::res::CompactedHeap::stepCompaction
 0x00000071012b898c,U,000236,_ZN4ksys3res19CompactedHeapHandle10setOwnerIdEj
 0x00000071012b8a78,U,000408,_ZN4ksys3res19CompactedHeapHandle9setLockedEb
 0x00000071012b8c10,U,000108,_ZN4ksys3res19CompactedHeapHandle4lockEv

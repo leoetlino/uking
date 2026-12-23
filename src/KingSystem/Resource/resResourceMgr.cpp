@@ -92,7 +92,7 @@ ResourceBinder::Status ResourceMgr::loadResource(const ControlTaskData& data) {
             ++it;
             sead::SafeString extension;
             extension = &*it;
-            set_flag_4 = ResourceMgrTask::instance()->dropSFromExtensionIfNeeded(
+            set_flag_4 = ResourceMgrTask::instance()->shouldLoadCompressed(
                 data.mResLoadReq.mPath, new_path, it.getIndex() - 1, extension);
         }
 

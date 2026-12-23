@@ -420,9 +420,9 @@ bool ResourceMgrTask::callSystemCalc_(void* userdata) {
     return true;
 }
 
-bool ResourceMgrTask::dropSFromExtensionIfNeeded(const sead::SafeString& path,
-                                                 sead::BufferedSafeString& new_path, s32 dot_idx,
-                                                 const sead::SafeString& extension) const {
+bool ResourceMgrTask::shouldLoadCompressed(const sead::SafeString& path,
+                                           sead::BufferedSafeString& new_path, s32 dot_idx,
+                                           const sead::SafeString& extension) const {
     if (extension == "sbfevfl" || extension == "sbcamanim" || extension == "sbarslist") {
         new_path.copyAtWithTerminate(0, path, dot_idx);
         new_path.appendWithFormat(".%s", &extension.at(1));
