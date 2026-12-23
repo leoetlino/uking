@@ -38057,7 +38057,7 @@ Address,Quality,Size,Name
 0x0000007100622810,U,000024,uking::behavior::FadeLeaf::init_
 0x0000007100622828,U,000644,uking::behavior::FadeLeaf::enter
 0x0000007100622aac,U,000004,uking::behavior::FadeLeaf::calc
-0x0000007100622ab0,U,000724,uking::behavior::FadeLeaf::updateModelAlphaByCameraCollision
+0x0000007100622ab0,U,000724,uking::behavior::FadeLeaf::updateCameraFadeAlpha
 0x0000007100622d84,U,000004,uking::behavior::FadeLeaf::leave
 0x0000007100622d88,U,000100,uking::behavior::FadeLeaf::loadParams
 0x0000007100622dec,U,000204,uking::behavior::FadeLeaf::checkDerivedRuntimeTypeInfo
@@ -40361,8 +40361,8 @@ Address,Quality,Size,Name
 0x00000071006716a0,O,000108,_ZN5uking13DamageInfoMgr18SingletonDisposer_D0Ev
 0x000000710067170c,O,000136,_ZN5uking13DamageInfoMgr14createInstanceEPN4sead4HeapE
 0x0000007100671794,U,000684,uking::DamageInfoMgr::EnemyNoticeLimitList::update
-0x0000007100671a40,U,000036,uking::DamageInfoMgr::EnemyNoticeLimitList::tryStartAttackPermitInterval
-0x0000007100671a64,U,000016,uking::DamageInfoMgr::EnemyNoticeLimitList::isAttackPermitIntervalOver
+0x0000007100671a40,U,000036,uking::DamageInfoMgr::EnemyNoticeLimitList::tryStartGlobalNoAtkTime
+0x0000007100671a64,U,000016,uking::DamageInfoMgr::EnemyNoticeLimitList::isGlobalNoAtkTimeOver
 0x0000007100671a74,U,001124,uking::DamageInfoMgr::EnemyNoticeLimitList::tryAdd
 0x0000007100671ed8,U,000160,uking::DamageInfoMgr::EnemyNoticeLimitList::contains
 0x0000007100671f78,U,000236,uking::DamageInfoMgr::EnemyNoticeLimitList::remove
@@ -45285,7 +45285,7 @@ Address,Quality,Size,Name
 0x00000071006dcef0,U,000144,uking::act::DynamicActor::onEnterCalcInit
 0x00000071006dcf80,U,000452,uking::act::DynamicActor::preCalcBegin
 0x00000071006dd144,U,000216,uking::act::DynamicActor::preCalc
-0x00000071006dd21c,U,000796,uking::act::DynamicActor::updateRagdollFromDamage
+0x00000071006dd21c,U,000796,uking::act::DynamicActor::updateSmallRagdollReaction
 0x00000071006dd538,U,000516,uking::act::DynamicActor::postCalc
 0x00000071006dd73c,U,000152,uking::act::DynamicActor::postSensorCalc
 0x00000071006dd7d4,U,000088,uking::act::DynamicActor::getJobPauseState_
@@ -45730,7 +45730,7 @@ Address,Quality,Size,Name
 0x00000071006ecf0c,U,000500,uking::act::RagdollReactionController::setupBodies
 0x00000071006ed100,U,000900,uking::act::RagdollReactionController::startBlowFromDamage
 0x00000071006ed484,U,000200,uking::act::RagdollReactionController::startFull
-0x00000071006ed54c,U,001184,uking::act::RagdollReactionController::startPartialFromDamage
+0x00000071006ed54c,U,001184,uking::act::RagdollReactionController::startSmallFromDamage
 0x00000071006ed9ec,U,000108,uking::act::RagdollReactionController::isFullActive
 0x00000071006eda58,U,000040,uking::act::RagdollReactionController::removeFromWorldAndResetLinks
 0x00000071006eda80,U,000568,uking::act::RagdollReactionController::calcBlend
@@ -45745,7 +45745,7 @@ Address,Quality,Size,Name
 0x00000071006ee128,U,000032,uking::act::RagdollReactionController::getImpulseValuesMaybe
 0x00000071006ee148,U,000020,uking::act::RagdollReactionController::getImpulseSpeedPerFrame
 0x00000071006ee15c,U,000072,uking::act::RagdollReactionController::isAtRest
-0x00000071006ee1a4,U,000084,uking::act::RagdollReactionController::isMovingWithTimerExpiredMaybe
+0x00000071006ee1a4,U,000084,uking::act::RagdollReactionController::isVibrating
 0x00000071006ee1f8,U,000124,uking::act::RagdollReactionController::updateVibrateCheckerRefPosFromBone
 0x00000071006ee274,U,000012,
 0x00000071006ee280,U,000048,uking::act::RagdollReactionController::updateDamageIdxByName
@@ -46411,7 +46411,7 @@ Address,Quality,Size,Name
 0x0000007100715e94,U,000976,uking::act::BoneLookAtTracker::calcRotation
 0x0000007100716264,U,000420,uking::act::BoneLookAtTracker::scaleRotation
 0x0000007100716408,U,000164,uking::act::PosVibrateChecker::update
-0x00000071007164ac,U,000652,uking::act::PosVibrateChecker::updateStuckTimer
+0x00000071007164ac,U,000652,uking::act::PosVibrateChecker::updateVibrateTimer
 0x0000007100716738,U,000660,uking::act::PosVibrateChecker::pushHistory
 0x00000071007169cc,U,000076,uking::act::PosVibrateChecker::isHistoryWithinSize
 0x0000007100716a18,U,000052,uking::act::PriestBossCircleFormation::ctor
@@ -61613,7 +61613,7 @@ Address,Quality,Size,Name
 0x0000007100a95420,U,000224,uking::ui::openMagnesisHudParts
 0x0000007100a95500,U,000224,uking::ui::openStasisHudParts
 0x0000007100a955e0,U,000224,uking::ui::openCryonisHudParts
-0x0000007100a956c0,U,000112,uking::ui::setPlayerBuffLevelForUi
+0x0000007100a956c0,U,000112,uking::ui::setPlayerStatusUpForUi
 0x0000007100a95730,U,000216,uking::ui::openSkipScreen
 0x0000007100a95808,U,000212,uking::ui::isPauseMenuInMovieState
 0x0000007100a958dc,U,000060,uking::ui::closeSkipScreen
@@ -62000,7 +62000,7 @@ Address,Quality,Size,Name
 0x0000007100aa46f0,U,000288,uking::ui::findLayoutIconItemIndex
 0x0000007100aa4810,U,000184,uking::ui::fillCookEffectDisplayInfo
 0x0000007100aa48c8,U,000356,uking::ui::getCureItemEffectInfo
-0x0000007100aa4a2c,U,000032,uking::ui::getBonusTypeForBuffType
+0x0000007100aa4a2c,U,000032,uking::ui::getCookEffectIdForStatusUp
 0x0000007100aa4a4c,U,000128,uking::ui::getBonusIconFrame
 0x0000007100aa4acc,U,000128,uking::ui::getBonusIconFrame_0
 0x0000007100aa4b4c,U,000788,uking::ui::getCookEffectNameMessage
@@ -73360,7 +73360,7 @@ Address,Quality,Size,Name
 0x0000007100d107a0,U,000148,_ZNK4ksys3act24ActorLinkConstDataAccess15getAttentionPosEv
 0x0000007100d10834,U,000156,_ZNK4ksys3act24ActorLinkConstDataAccess12getLookAtPosEv
 0x0000007100d108d0,U,000156,ksys::act::ActorLinkConstDataAccess::getCursorAIInfoBasePos
-0x0000007100d1096c,U,000156,_ZNK4ksys3act24ActorLinkConstDataAccess19getObstacleCheckPosEv
+0x0000007100d1096c,U,000156,_ZNK4ksys3act24ActorLinkConstDataAccess21getAtObstacleCheckPosEv
 0x0000007100d10a08,U,000148,ksys::act::ActorLinkConstDataAccess::getCursorOffsetY
 0x0000007100d10a9c,U,000156,ksys::act::ActorLinkConstDataAccess::getCutTargetPos
 0x0000007100d10b38,U,000156,ksys::act::ActorLinkConstDataAccess::getGameCameraPos
@@ -73392,7 +73392,7 @@ Address,Quality,Size,Name
 0x0000007100d12100,U,000148,ksys::act::ActorLinkConstDataAccess::getScaleX
 0x0000007100d12194,O,000172,_ZN4ksys3act24ActorLinkConstDataAccess20setThisActorAsParentEPNS_3frm8BaseProcEb
 0x0000007100d12240,O,000172,_ZN4ksys3act24ActorLinkConstDataAccess19setThisActorAsChildEPNS_3frm8BaseProcEb
-0x0000007100d122ec,U,000180,ksys::act::ActorLinkConstDataAccess::addToNavMeshIgnoreList
+0x0000007100d122ec,U,000180,ksys::act::ActorLinkConstDataAccess::addToNavMeshNonAvoidList
 0x0000007100d123a0,U,000672,ksys::act::ActorLinkConstDataAccess::isOnPassableNavMesh
 0x0000007100d12640,U,000280,ksys::act::ActorLinkConstDataAccess::addChemicalElementPairLinks
 0x0000007100d12758,U,000308,ksys::act::ActorLinkConstDataAccess::addChemicalElementPairLink
@@ -79145,11 +79145,11 @@ Address,Quality,Size,Name
 0x0000007100e62f44,U,000076,ksys::game::AnimalUnit::updateAS
 0x0000007100e62f90,U,000004,ksys::game::AnimalUnit::onActorPostCalc
 0x0000007100e62f94,U,000440,ksys::game::AnimalUnit::handleMessage
-0x0000007100e6314c,U,000076,ksys::game::AnimalUnit::requestGearLimitMaybe
-0x0000007100e63198,U,000140,ksys::game::AnimalUnit::calcNextGear
+0x0000007100e6314c,U,000076,ksys::game::AnimalUnit::requestGearLimit
+0x0000007100e63198,U,000140,ksys::game::AnimalUnit::getSwitchableGear
 0x0000007100e63224,U,000128,ksys::game::AnimalUnit::requestGear
 0x0000007100e632a4,U,000208,ksys::game::AnimalUnit::getMaxAllowedGear
-0x0000007100e63374,U,000056,ksys::game::AnimalUnit::getGearLimitReasonMaybe
+0x0000007100e63374,U,000056,ksys::game::AnimalUnit::getGearLimitReason
 0x0000007100e633ac,U,000120,ksys::game::AnimalUnit::resetASAndMotion
 0x0000007100e63424,U,000076,ksys::game::AnimalUnit::updateSetWaitASAtGear0Flag
 0x0000007100e63470,U,000240,ksys::game::AnimalUnit::updateMove
@@ -79374,7 +79374,7 @@ Address,Quality,Size,Name
 0x0000007100e78cb0,U,000336,ksys::game::AnimalUnit::ASController::isRequestedASAnyOf
 0x0000007100e78e00,U,000016,ksys::game::AnimalUnit::ASController::requestSecondAnmTargetResync
 0x0000007100e78e10,U,000748,ksys::game::AnimalUnit::ASController::syncASToSecondAnmTarget
-0x0000007100e790fc,U,000428,ksys::game::AnimalMoveType::text_
+0x0000007100e790fc,U,000428,ksys::game::GearType::text_
 0x0000007100e792a8,U,000372,sinit_actAnimalMoveMaybe
 0x0000007100e7941c,U,000052,ksys::game::HorseJumpChecker::ctor
 0x0000007100e79450,U,000088,ksys::game::HorseJumpChecker::dtor
@@ -83246,11 +83246,11 @@ Address,Quality,Size,Name
 0x0000007100f7d0fc,U,000008,
 0x0000007100f7d104,U,000176,
 0x0000007100f7d1b4,U,000024,
-0x0000007100f7d1cc,U,000104,ksys::phys::NavMeshCharacter::addIgnoredCharacterId
-0x0000007100f7d234,U,000100,ksys::phys::NavMeshCharacter::addIgnoredId
-0x0000007100f7d298,U,000048,ksys::phys::NavMeshCharacter::setIgnoredCharacterIdAt
-0x0000007100f7d2c8,U,000064,ksys::phys::NavMeshCharacter::popIgnoredId
-0x0000007100f7d308,U,000072,ksys::phys::NavMeshCharacter::popIgnoredIdIfLast
+0x0000007100f7d1cc,U,000104,ksys::phys::NavMeshCharacter::addNonAvoidCharacter
+0x0000007100f7d234,U,000100,ksys::phys::NavMeshCharacter::addNonAvoidNavMeshObj
+0x0000007100f7d298,U,000048,ksys::phys::NavMeshCharacter::setNonAvoidCharacterAt
+0x0000007100f7d2c8,U,000064,ksys::phys::NavMeshCharacter::popNonAvoidTarget
+0x0000007100f7d308,U,000072,ksys::phys::NavMeshCharacter::popNonAvoidTargetIfLast
 0x0000007100f7d350,U,000008,
 0x0000007100f7d358,U,000468,
 0x0000007100f7d52c,U,000328,
@@ -83293,7 +83293,7 @@ Address,Quality,Size,Name
 0x0000007100f7f604,U,000156,ksys::phys::NavMeshObj::dtor
 0x0000007100f7f6a0,U,000500,ksys::phys::NavMeshObj::finalize
 0x0000007100f7f894,U,000152,ksys::phys::NavMeshObj::dtorDelete
-0x0000007100f7f92c,U,000056,ksys::phys::NavMeshObj::nextId
+0x0000007100f7f92c,U,000056,ksys::phys::NavMeshObj::nextOwnerId
 0x0000007100f7f964,U,000356,ksys::phys::NavMeshObj::applyShapeUpdate
 0x0000007100f7fac8,U,000068,ksys::phys::NavMeshObj::setEnabled
 0x0000007100f7fb0c,U,000052,ksys::phys::NavMeshObj::setVelocityThresholdEnabled
@@ -92662,7 +92662,7 @@ Address,Quality,Size,Name
 0x00000071011cf228,U,000272,ksys::act::Actor::getTgtBodyCenterWorldPos
 0x00000071011cf338,U,000088,ksys::act::Actor::updateAttentionPos
 0x00000071011cf390,U,000132,ksys::act::Actor::updateLookAtPos
-0x00000071011cf414,U,000816,ksys::act::Actor::updateObstacleCheckPos
+0x00000071011cf414,U,000816,ksys::act::Actor::updateAtObstacleCheckPos
 0x00000071011cf744,U,000816,ksys::act::Actor::updateGameCameraPos
 0x00000071011cfa74,U,000208,ksys::act::Actor::updateMainBodyLocalCenter
 0x00000071011cfb44,U,000312,ksys::act::Actor::needsMaterialAnim
