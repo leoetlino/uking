@@ -21,10 +21,10 @@ public:
     u32 getCollisionMasks(RigidBody::CollisionMasks* masks, const u32* shape_key,
                           const sead::Vector3f& contact_point) override;
 
-    void enableContactLayer(ContactLayer layer, bool alt_mask);
     void disableContactLayer(ContactLayer layer, bool alt_mask);
-    void setContactAll(bool alt_mask);
+    void enableContactLayer(ContactLayer layer, bool alt_mask);
     void setContactNone(bool alt_mask);
+    void setContactAll(bool alt_mask);
 
     auto* getParentBody_() const { return mParentBody; }
     auto& getChildBodies_() const { return mChildBodies; }

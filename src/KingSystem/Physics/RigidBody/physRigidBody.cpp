@@ -565,12 +565,12 @@ void RigidBody::setCollidableQualityType(hkpCollidableQualityType quality) {
     getHkBody()->getCollidableRw()->setQualityType(quality);
 }
 
-void RigidBody::enableContactLayer(ContactLayer layer) {
+void RigidBody::disableContactLayer(ContactLayer layer) {
     assertLayerType(layer);
     mContactMask.setBit(getLayerBit(layer));
 }
 
-void RigidBody::disableContactLayer(ContactLayer layer) {
+void RigidBody::enableContactLayer(ContactLayer layer) {
     assertLayerType(layer);
     mContactMask.resetBit(getLayerBit(layer));
 }
@@ -579,11 +579,11 @@ void RigidBody::setContactMask(u32 value) {
     mContactMask.setDirect(value);
 }
 
-void RigidBody::setContactAll() {
+void RigidBody::setContactNone() {
     mContactMask.makeAllOne();
 }
 
-void RigidBody::setContactNone() {
+void RigidBody::setContactAll() {
     mContactMask.makeAllZero();
 }
 

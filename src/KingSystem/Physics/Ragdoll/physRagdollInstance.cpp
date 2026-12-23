@@ -389,19 +389,14 @@ void RagdollInstance::setContactPointInfo(ContactPointInfo* info) {
         body->setContactPointInfo(info);
 }
 
-void RagdollInstance::enableContactLayer(ContactLayer layer) {
-    for (auto* body : mBoneRigidBodies)
-        body->enableContactLayer(layer, false);
-}
-
 void RagdollInstance::disableContactLayer(ContactLayer layer) {
     for (auto* body : mBoneRigidBodies)
         body->disableContactLayer(layer, false);
 }
 
-void RagdollInstance::setContactAll() {
+void RagdollInstance::enableContactLayer(ContactLayer layer) {
     for (auto* body : mBoneRigidBodies)
-        body->setContactAll(false);
+        body->enableContactLayer(layer, false);
 }
 
 void RagdollInstance::setContactNone() {
@@ -409,12 +404,17 @@ void RagdollInstance::setContactNone() {
         body->setContactNone(false);
 }
 
-void RagdollInstance::setContactAll(int bone_index) {
-    mBoneRigidBodies[bone_index]->setContactAll(false);
+void RagdollInstance::setContactAll() {
+    for (auto* body : mBoneRigidBodies)
+        body->setContactAll(false);
 }
 
 void RagdollInstance::setContactNone(int bone_index) {
     mBoneRigidBodies[bone_index]->setContactNone(false);
+}
+
+void RagdollInstance::setContactAll(int bone_index) {
+    mBoneRigidBodies[bone_index]->setContactAll(false);
 }
 
 void RagdollInstance::changeWorldState(RagdollInstance::WorldState state) {
@@ -455,7 +455,7 @@ void RagdollInstance::changeWorldState(RagdollInstance::WorldState state) {
         _e8 = _e9;
 
         for (auto* body : mBoneRigidBodies)
-            body->setContactNone(true);
+            body->setContactAll(true);
 
         mFlags.set(Flag::_20);
         mFlags.set(Flag::AddedToWorld);

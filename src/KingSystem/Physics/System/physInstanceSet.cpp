@@ -98,27 +98,27 @@ void InstanceSet::sub_7100FBACE0(phys::ContactLayer layer) {
     bool sensor = phys::getContactLayerType(layer) != ContactLayerType::Entity;
 
     for (auto& rb : mRigidBodySets) {
-        rb.disableContactLayer(layer);
+        rb.enableContactLayer(layer);
     }
     if (sensor)
         return;
 
     if (mRagdollInstance != nullptr)
-        mRagdollInstance->disableContactLayer(layer);
+        mRagdollInstance->enableContactLayer(layer);
 
     if (mCharacterController != nullptr)
-        mCharacterController->enableContactLayer(layer);
+        mCharacterController->disableContactLayer(layer);
 }
 
 void InstanceSet::sub_7100FBAD74() {
     for (auto& rb : mRigidBodySets) {
-        rb.disableAllContactLayers();
+        rb.enableAllContactLayers();
     }
     if (mRagdollInstance != nullptr) {
-        mRagdollInstance->setContactNone();
+        mRagdollInstance->setContactAll();
     }
     if (mCharacterController != nullptr) {
-        mCharacterController->setContactNone();
+        mCharacterController->setContactAll();
     }
 }
 

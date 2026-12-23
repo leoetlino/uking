@@ -84,7 +84,7 @@ bool RigidBodyFromResource::isMaterial(Material material) const {
 
 u32 RigidBodyFromResource::getCollisionMasks(RigidBody::CollisionMasks* masks, const u32* unk,
                                              const sead::Vector3f& contact_point) {
-    masks->ignored_layers = ~mContactMask;
+    masks->enabled_layers = ~mContactMask;
     auto* collidable = getHkBody()->getCollidable();
     if (unk != nullptr) {
         return getCollisionFilterInfoFromCollidable(masks, &masks->collision_filter_info,

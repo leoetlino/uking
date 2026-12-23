@@ -57,9 +57,9 @@ public:
 
     void setTransform(const sead::Matrix34f& mtx);
 
-    void enableContactLayer(ContactLayer layer);
     void disableContactLayer(ContactLayer layer);
-    void disableAllContactLayers();
+    void enableContactLayer(ContactLayer layer);
+    void enableAllContactLayers();
 
     void setScaleAndUpdateImmediately(float scale);
     void setScale(float scale);

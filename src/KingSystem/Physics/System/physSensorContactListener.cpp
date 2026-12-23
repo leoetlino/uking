@@ -81,8 +81,8 @@ bool SensorContactListener::regularContactPointCallback(
 
     const bool result = contactPointCallbackImpl(0, 0, body_a, body_b, layer_a, layer_b, event);
 
-    if (body_a->getIgnoredLayers().isOnBit(rlayer_b) &&
-        body_b->getIgnoredLayers().isOnBit(rlayer_a)) {
+    if (body_a->getEnabledLayers().isOnBit(rlayer_b) &&
+        body_b->getEnabledLayers().isOnBit(rlayer_a)) {
         const auto notify_result =
             notifyContactPointInfo(body_a, body_b, layer_a, layer_b, masks_a, masks_b, event, true);
 
