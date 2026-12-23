@@ -108,7 +108,7 @@ bool CreatePlayerEquipActorMgr::areAllEquipmentActorsReady() const {
             return false;
         }
         auto* weapon = sead::DynamicCast<ksys::game::WeaponBase>(handle->getProc());
-        if (weapon && !weapon->areExtraActorsReady()) {
+        if (weapon && !weapon->isOptionalWeaponReady()) {
             return false;
         }
     }

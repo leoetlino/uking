@@ -281,7 +281,7 @@ public:
     virtual void getModelOpacity();
     virtual void isAttackActive();
     virtual void getLinkedWeapon();
-    virtual void isHeldByEnemy();
+    virtual void isParentEnemy();
     virtual void connectActorEditorNode();
     virtual void disconnectActorEditorNode();
     virtual void beforeModelMatrixUpdate();

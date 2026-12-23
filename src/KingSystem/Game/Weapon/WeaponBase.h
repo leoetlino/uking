@@ -12,7 +12,7 @@ namespace ksys::game {
 // TODO
 class WeaponBase : public act::Actor {
 public:
-    bool areExtraActorsReady() const;
+    bool isOptionalWeaponReady() const;
 
     static void requestCreateWeaponActor(const char* actor, const sead::Matrix34f& matrix,
                                          f32 scale, sead::Heap* heap,
