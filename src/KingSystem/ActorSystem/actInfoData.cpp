@@ -74,7 +74,7 @@ void InfoData::getModelInfo(const char* actor, InfoData::ModelInfo& info) const 
     const char** ptr;
     al::ByamlIter iter;
     if (!getActorIter(&iter, actor)) {
-        static_cast<void>(logFailure(actor));
+        static_cast<void>(shouldLogFailure(actor));
         ptr = &info.bfres;
     } else {
         const auto getFloat = [&](f32* value, const char* key, float default_) {
@@ -144,12 +144,12 @@ bool InfoData::getActorIter(al::ByamlIter* iter, const char* actor, bool x) cons
     }
 
     if (x)
-        static_cast<void>(logFailure(actor));
+        static_cast<void>(shouldLogFailure(actor));
 
     return false;
 }
 
-bool InfoData::logFailure(const sead::SafeString& actor_name) const {
+bool InfoData::shouldLogFailure(const sead::SafeString& actor_name) const {
 #ifdef MATCHING_HACK_NX_CLANG
     // This is required to prevent LLVM from detecting that 'this' is unused
     // and optimizing out the passing of 'this' in callers.
@@ -705,7 +705,7 @@ bool InfoData::getVariationMatAnim(const char* actor, const char** anim, f32* fr
     return (*anim)[0] != 0;
 }
 
-bool InfoData::getName(al::ByamlIter* iter, const char** name, s32 idx) const {
+bool InfoData::getActorIterByIndex(al::ByamlIter* iter, const char** name, s32 idx) const {
     if (idx < 0 || idx >= mNumActors)
         return false;
 

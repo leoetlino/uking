@@ -188,7 +188,7 @@ public:
     virtual void m46();
     virtual void removeExtraPhysicsFromWorld();
     virtual void getAttackerActor();
-    virtual void isAlreadyHitOrLinkedActorBody();
+    virtual void isAlreadyHitByOrLinkedToBody();
     virtual void isStruckByLightning();
     virtual void setIgnoreChemicalElements();
     virtual void getChemicalPos();
@@ -271,8 +271,8 @@ public:
     virtual void getIPlayer();
     virtual void getRideInfo();
     virtual void getRidableUnit();
-    virtual void getRidableUnchecked();
-    virtual void getRiderLink();
+    virtual void getAnimalUnit();
+    virtual void getRidable();
     virtual void getDropData();
     virtual void getDieInfo();
     virtual LifeRecoverInfo* getLifeRecoverInfo();

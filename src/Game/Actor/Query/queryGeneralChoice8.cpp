@@ -10,7 +10,7 @@ GeneralChoice8::~GeneralChoice8() = default;
 
 // FIXME: implement
 int GeneralChoice8::doQuery() {
-    s32 idx = ksys::game::getSelectedChoiceIdx(8, getName());
+    s32 idx = ksys::game::getSelectedChoiceIdx(8, getClassName());
     if (idx < 0)
         return 0;
 

@@ -151,7 +151,7 @@ bool ActorParamMgr::checkPath(const sead::SafeString& path) const {
     return res::returnFalse3(path);
 }
 
-ActorParam* ActorParamMgr::allocParam(const char* actor_name, bool* allocated_new) {
+ActorParam* ActorParamMgr::getOrAllocParam(const char* actor_name, bool* allocated_new) {
     auto lock = sead::makeScopedLock(mCS);
 
     ActorParam* free_param = nullptr;
@@ -190,7 +190,7 @@ ActorParam* ActorParamMgr::getParam(const char* actor_name, ActorParam** out_fre
 ActorParam* ActorParamMgr::loadParam(const char* actor_name, res::ResourceBinder* pack_handle,
                                      void* x, u32 lane_id) {
     bool allocated_new = false;
-    ActorParam* param = allocParam(actor_name, &allocated_new);
+    ActorParam* param = getOrAllocParam(actor_name, &allocated_new);
 
     if (allocated_new) {
         loadFiles(param, mTempHeap, pack_handle, x, lane_id);
@@ -250,7 +250,7 @@ bool ActorParamMgr::requestLoadActorPack(res::ResourceBinder* handle,
 
 ActorParam* ActorParamMgr::loadParamAsync(const char* actor_name, res::ResourceBinder* pack_handle,
                                           bool* allocated_new, void* x, u32 lane_id) {
-    auto* param = allocParam(actor_name, allocated_new);
+    auto* param = getOrAllocParam(actor_name, allocated_new);
     if (!*allocated_new)
         return param;
 

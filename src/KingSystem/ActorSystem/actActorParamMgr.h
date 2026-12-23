@@ -41,7 +41,7 @@ public:
 
     void init(sead::Heap* heap, sead::Heap* debug_heap);
 
-    ActorParam* allocParam(const char* actor_name, bool* allocated_new);
+    ActorParam* getOrAllocParam(const char* actor_name, bool* allocated_new);
     ActorParam* getParam(const char* actor_name, ActorParam** out_free_param) const;
     ActorParam* loadParam(const char* actor_name, res::ResourceBinder* pack_handle, void* x,
                           u32 lane_id);

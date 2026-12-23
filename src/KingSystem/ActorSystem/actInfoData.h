@@ -90,7 +90,7 @@ public:
 
     void getModelInfo(const char* actor, ModelInfo& info) const;
     bool getActorIter(al::ByamlIter* iter, const char* actor, bool x = true) const;
-    bool logFailure(const sead::SafeString& actor_name) const;
+    bool shouldLogFailure(const sead::SafeString& actor_name) const;
     void getRecipeInfo(const char* actor, RecipeInfo& info) const;
     void getLocators(const char* actor, Locators& info) const;
     void getHomeAreas(const char* actor, HomeAreas& info) const;
@@ -129,7 +129,7 @@ public:
     u32 getBugMask(const char* actor) const;
     u32 getModelFlags(const char* actor) const;
     bool getVariationMatAnim(const char* actor, const char** anim, f32* frame) const;
-    bool getName(al::ByamlIter* iter, const char** name, s32 idx) const;
+    bool getActorIterByIndex(al::ByamlIter* iter, const char** name, s32 idx) const;
     bool sub_7100D30DF8(InvalidLifeConditions& info, const sead::Vector3f& vec);
 
     const char* getString(const char* actor, const char* key,
