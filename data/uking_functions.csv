@@ -1692,7 +1692,7 @@ Address,Quality,Size,Name
 0x000000710005aaa8,O,000036,_ZN5uking6action21FixedMagneSliderBlockD0Ev
 0x000000710005aacc,O,000004,_ZN5uking6action21FixedMagneSliderBlock5init_EPN4sead4HeapE
 0x000000710005aad0,O,000004,_ZN5uking6action21FixedMagneSliderBlock6enter_EPN4ksys3act2ai15InlineParamPackE
-0x000000710005aad4,U,000508,uking::action::FixedMagneSliderBlock::setupConstraintPivot
+0x000000710005aad4,U,000508,uking::action::FixedMagneSliderBlock::setupConstraintFrames
 0x000000710005acd0,O,000004,_ZN5uking6action21FixedMagneSliderBlock5calc_Ev
 0x000000710005acd4,O,000004,_ZN5uking6action21FixedMagneSliderBlock6leave_Ev
 0x000000710005acd8,O,000004,_ZN5uking6action21FixedMagneSliderBlock11loadParams_Ev
@@ -1787,7 +1787,7 @@ Address,Quality,Size,Name
 0x000000710005d394,O,000004,_ZN5uking6action20HingeMagneFixedRigid5calc_Ev
 0x000000710005d398,O,000004,_ZN5uking6action20HingeMagneFixedRigid6leave_Ev
 0x000000710005d39c,U,000176,uking::action::HingeMagneFixedRigid::createConstraint
-0x000000710005d44c,U,000444,uking::action::HingeMagneFixedRigid::setupConstraintPivot
+0x000000710005d44c,U,000444,uking::action::HingeMagneFixedRigid::setupConstraintFrames
 0x000000710005d608,O,000004,_ZN5uking6action20HingeMagneFixedRigid11loadParams_Ev
 0x000000710005d60c,O,000132,_ZNK5uking6action20HingeMagneFixedRigid27checkDerivedRuntimeTypeInfoEPKN4sead15RuntimeTypeInfo9InterfaceE
 0x000000710005d690,O,000092,_ZNK5uking6action20HingeMagneFixedRigid18getRuntimeTypeInfoEv
@@ -1888,7 +1888,7 @@ Address,Quality,Size,Name
 0x0000007100060594,W,002412,_ZN5uking6action24MotorcycleRiddenByPlayer5calc_Ev
 0x0000007100060f00,U,000492,uking::action::MotorcycleRiddenByPlayer::setAttackRigidBodyMode
 0x00000071000610ec,U,000348,uking::action::MotorcycleRiddenByPlayer::calcCanSpinturn
-0x0000007100061248,U,000568,uking::action::MotorcycleRiddenByPlayer::calcCanWheelieMaybe
+0x0000007100061248,U,000568,uking::action::MotorcycleRiddenByPlayer::calcCanWheelieOrDrift
 0x0000007100061480,U,000512,uking::action::MotorcycleRiddenByPlayer::updateAttackRigidBodyTransform
 0x0000007100061680,U,000692,uking::action::MotorcycleRiddenByPlayer::calcCutGrassAndLowTrees
 0x0000007100061934,U,000356,uking::action::MotorcycleRiddenByPlayer::updateTerror
@@ -2556,7 +2556,7 @@ Address,Quality,Size,Name
 0x0000007100086988,O,000004,_ZN5uking6action10AirOctaMgr6leave_Ev
 0x000000710008698c,O,000212,_ZN5uking6action10AirOctaMgr11loadParams_Ev
 0x0000007100086a60,U,001664,uking::action::AirOctaMgr::updateBoardContacts
-0x00000071000870e0,U,000788,uking::action::AirOctaMgr::updateOctaAwareness
+0x00000071000870e0,U,000788,uking::action::AirOctaMgr::updatePlayerDetection
 0x00000071000873f4,U,000244,
 0x00000071000874e8,U,000288,uking::action::AirOctaMgr::updateAttachedBalloonHeight
 0x0000007100087608,U,000272,uking::action::AirOctaMgr::onBoardContactWithEnemy
@@ -2577,7 +2577,7 @@ Address,Quality,Size,Name
 0x0000007100088364,W,000156,_ZN5uking6action11AirOctaMove5calc_Ev
 0x0000007100088400,U,000432,uking::action::AirOctaMove::updateGoalReached
 0x00000071000885b0,U,000264,uking::action::AirOctaMove::dampAndClampAngularVelocity
-0x00000071000886b8,U,001188,uking::action::AirOctaMove::updateTiltRotation
+0x00000071000886b8,U,001188,uking::action::AirOctaMove::updateHeadRotation
 0x0000007100088b5c,W,000048,_ZN5uking6action11AirOctaMove6leave_Ev
 0x0000007100088b8c,O,000156,_ZN5uking6action11AirOctaMove11loadParams_Ev
 0x0000007100088c28,U,000384,uking::action::AirOctaMove::calcFloatMove
@@ -2972,7 +2972,7 @@ Address,Quality,Size,Name
 0x00000071000954d4,O,000092,_ZNK5uking6action9AnmDamage18getRuntimeTypeInfoEv
 0x0000007100095530,U,000004,uking::action::KnockBackBase::onImpactUpdated
 0x0000007100095534,U,000008,uking::action::KnockBackBase::isCancelledBySlowTime
-0x000000710009553c,U,000012,uking::action::KnockBackBase::isImpactFinished
+0x000000710009553c,U,000012,uking::action::KnockBackBase::shouldFinish
 0x0000007100095548,O,000140,_ZNK4sead15RuntimeTypeInfo6DeriveIN5uking6action18KnockBackNoRotBaseEE9isDerivedEPKNS0_9InterfaceE
 0x00000071000955d4,O,000140,_ZNK4sead15RuntimeTypeInfo6DeriveIN5uking6action13KnockBackBaseEE9isDerivedEPKNS0_9InterfaceE
 0x0000007100095660,O,000372,_ZN5uking6action13KnockBackBase33checkDerivedRuntimeTypeInfoStaticEPKN4sead15RuntimeTypeInfo9InterfaceE
@@ -3344,7 +3344,7 @@ Address,Quality,Size,Name
 0x00000071000a29a4,W,000192,_ZN5uking6action14ArrowShootMove6enter_EPN4ksys3act2ai15InlineParamPackE
 0x00000071000a2a64,U,000448,uking::action::ArrowShootMove::initShoot
 0x00000071000a2c24,W,000700,_ZN5uking6action14ArrowShootMove5calc_Ev
-0x00000071000a2ee0,U,000960,uking::action::ArrowShootMove::syncAttachedBodyToMainBody
+0x00000071000a2ee0,U,000960,uking::action::ArrowShootMove::syncAttackRigidBody
 0x00000071000a32a0,W,000124,_ZN5uking6action14ArrowShootMove6leave_Ev
 0x00000071000a331c,U,000228,uking::action::ArrowShootMove::requestHitReactionFromAttackInfo
 0x00000071000a3400,U,000284,uking::action::ArrowShootMove::setupArrowAttackRigidBody
@@ -3825,11 +3825,11 @@ Address,Quality,Size,Name
 0x00000071000b7818,W,000020,_ZN5uking6action11BalloonBase5init_EPN4sead4HeapE
 0x00000071000b782c,U,000008,uking::action::BalloonBase::setBaseHeight
 0x00000071000b7834,W,000332,_ZN5uking6action11BalloonBase6enter_EPN4ksys3act2ai15InlineParamPackE
-0x00000071000b7980,U,000092,uking::action::BalloonBase::getWindSpeed
-0x00000071000b79dc,U,000084,uking::action::BalloonBase::getWindSpeedY
+0x00000071000b7980,U,000092,uking::action::BalloonBase::getWindForce
+0x00000071000b79dc,U,000084,uking::action::BalloonBase::getWindForceY
 0x00000071000b7a30,W,001380,_ZN5uking6action11BalloonBase5calc_Ev
 0x00000071000b7f94,U,000192,uking::action::BalloonBase::sendMessageToLinkedActor
-0x00000071000b8054,U,000228,uking::action::BalloonBase::cutOffRope
+0x00000071000b8054,U,000228,uking::action::BalloonBase::releaseHungActor
 0x00000071000b8138,U,000008,uking::action::BalloonBase::chaseRiseSpeed
 0x00000071000b8140,W,000380,_ZN5uking6action11BalloonBase6leave_Ev
 0x00000071000b82bc,O,000436,_ZN5uking6action11BalloonBase11loadParams_Ev
@@ -3846,7 +3846,7 @@ Address,Quality,Size,Name
 0x00000071000b8c3c,O,000004,_ZN5uking6action15BalloonRopeBase5init_EPN4sead4HeapE
 0x00000071000b8c40,W,000464,_ZN5uking6action15BalloonRopeBase6enter_EPN4ksys3act2ai15InlineParamPackE
 0x00000071000b8e10,W,000244,_ZN5uking6action15BalloonRopeBase5calc_Ev
-0x00000071000b8f04,U,000080,uking::action::BalloonRopeBase::getWindSpeedY
+0x00000071000b8f04,U,000080,uking::action::BalloonRopeBase::getWindForceY
 0x00000071000b8f54,U,000076,uking::action::BalloonRopeBase::chaseRiseSpeed
 0x00000071000b8fa0,W,000080,_ZN5uking6action15BalloonRopeBase6leave_Ev
 0x00000071000b8ff0,W,000308,_ZN5uking6action15BalloonRopeBase11loadParams_Ev
@@ -4131,7 +4131,7 @@ Address,Quality,Size,Name
 0x00000071000c22d0,O,000092,_ZNK5uking6action12BeamNeckSpin18getRuntimeTypeInfoEv
 0x00000071000c232c,W,000068,_ZN5uking6action12BeamNeckSpinD1Ev
 0x00000071000c2370,W,000076,_ZN5uking6action12BeamNeckSpinD0Ev
-0x00000071000c23bc,U,000008,uking::action::NeckSpin::getSpinSpeed
+0x00000071000c23bc,U,000008,uking::action::NeckSpin::getSpinAngleDelta
 0x00000071000c23c4,U,000008,uking::action::BeamNeckSpin::getBeamActorName
 0x00000071000c23cc,U,000008,uking::action::BeamNeckSpin::getBeamActorKey
 0x00000071000c23d4,U,000008,uking::action::BeamNeckSpin::getMaxLengthTime
@@ -5150,7 +5150,7 @@ Address,Quality,Size,Name
 0x00000071000e8a28,W,000152,_ZN5uking6action15DemoCookPotCookD0Ev
 0x00000071000e8ac0,O,000008,_ZN5uking6action15DemoCookPotCook5init_EPN4sead4HeapE
 0x00000071000e8ac8,W,000716,_ZN5uking6action15DemoCookPotCook6enter_EPN4ksys3act2ai15InlineParamPackE
-0x00000071000e8d94,U,001148,uking::action::DemoCookPotCook::updateCookBoneMtxs
+0x00000071000e8d94,U,001148,uking::action::DemoCookPotCook::updateMaterialMatrices
 0x00000071000e9210,W,000764,_ZN5uking6action15DemoCookPotCook5calc_Ev
 0x00000071000e950c,W,000360,_ZN5uking6action15DemoCookPotCook6leave_Ev
 0x00000071000e9674,O,000192,_ZN5uking6action15DemoCookPotCook11loadParams_Ev
@@ -6379,7 +6379,7 @@ Address,Quality,Size,Name
 0x0000007100114104,O,000372,_ZN5uking6action14EscapeBackTurn33checkDerivedRuntimeTypeInfoStaticEPKN4sead15RuntimeTypeInfo9InterfaceE
 0x0000007100114278,U,000012,_ZNK5uking6action8FreeMove12isChangeableEv
 0x0000007100114284,U,000008,uking::action::FreeMove::isMoveFailed
-0x000000710011428c,U,000012,uking::action::FreeMove::getMoveSpeed
+0x000000710011428c,U,000012,uking::action::FreeMove::getTargetSpeed
 0x0000007100114298,O,000140,_ZNK4sead15RuntimeTypeInfo6DeriveIN5uking6action16FreeMoveToTargetEE9isDerivedEPKNS0_9InterfaceE
 0x0000007100114324,O,000140,_ZNK4sead15RuntimeTypeInfo6DeriveIN5uking6action8FreeMoveEE9isDerivedEPKNS0_9InterfaceE
 0x00000071001143b0,O,000372,_ZN5uking6action16FreeMoveToTarget33checkDerivedRuntimeTypeInfoStaticEPKN4sead15RuntimeTypeInfo9InterfaceE
@@ -7359,7 +7359,7 @@ Address,Quality,Size,Name
 0x000000710012e3c4,W,000024,_ZN5uking6action15FixedMagneStick6enter_EPN4ksys3act2ai15InlineParamPackE
 0x000000710012e3dc,U,000164,uking::action::FixedMagneStick::createConstraint
 0x000000710012e480,U,000692,uking::action::FixedMagneStick::tryAttachToNearestActor
-0x000000710012e734,U,001508,uking::action::FixedMagneStick::setupConstraintPivot
+0x000000710012e734,U,001508,uking::action::FixedMagneStick::setupConstraintFrames
 0x000000710012ed18,W,000300,_ZN5uking6action15FixedMagneStick5calc_Ev
 0x000000710012ee44,W,000080,_ZN5uking6action15FixedMagneStick6leave_Ev
 0x000000710012ee94,O,000128,_ZN5uking6action15FixedMagneStick11loadParams_Ev
@@ -8565,7 +8565,7 @@ Address,Quality,Size,Name
 0x000000710014df20,O,000004,_ZN5uking6action26ForkEmitChmFieldFromWeapon5calc_Ev
 0x000000710014df24,O,000004,_ZN5uking6action26ForkEmitChmFieldFromWeapon6leave_Ev
 0x000000710014df28,W,000136,_ZN5uking6action26ForkEmitChmFieldFromWeapon11loadParams_Ev
-0x000000710014dfb0,U,000424,uking::action::ForkEmitChmFieldFromWeapon::calcWeaponGroundHitPos
+0x000000710014dfb0,U,000424,uking::action::ForkEmitChmFieldFromWeapon::calcWeaponTipGroundMtx
 0x000000710014e158,U,000108,uking::action::ForkEmitChmFieldFromWeapon::getEmitMtx
 0x000000710014e1c4,O,000132,_ZNK5uking6action26ForkEmitChmFieldFromWeapon27checkDerivedRuntimeTypeInfoEPKN4sead15RuntimeTypeInfo9InterfaceE
 0x000000710014e248,O,000092,_ZNK5uking6action26ForkEmitChmFieldFromWeapon18getRuntimeTypeInfoEv
@@ -8695,7 +8695,7 @@ Address,Quality,Size,Name
 0x0000007100151e24,O,000004,_ZN5uking6action16ForkFollowGround6leave_Ev
 0x0000007100151e28,O,000184,_ZN5uking6action16ForkFollowGround11loadParams_Ev
 0x0000007100151ee0,U,000488,uking::action::ForkFollowGround::updateFollowGround
-0x00000071001520c8,U,000520,uking::action::ForkFollowGround::updateGroundNormal
+0x00000071001520c8,U,000520,uking::action::ForkFollowGround::updateTargetUpDir
 0x00000071001522d0,O,000288,_ZNK5uking6action16ForkFollowGround27checkDerivedRuntimeTypeInfoEPKN4sead15RuntimeTypeInfo9InterfaceE
 0x00000071001523f0,O,000092,_ZNK5uking6action16ForkFollowGround18getRuntimeTypeInfoEv
 0x000000710015244c,O,000048,_ZN5uking6action14ForkForceGetUpC1ERKN4ksys3act2ai10ActionBase7InitArgE
@@ -9001,7 +9001,7 @@ Address,Quality,Size,Name
 0x000000710015a334,O,000004,_ZN5uking6action18ForkKnockBackNoRot11loadParams_Ev
 0x000000710015a338,O,000216,_ZNK5uking6action18ForkKnockBackNoRot27checkDerivedRuntimeTypeInfoEPKN4sead15RuntimeTypeInfo9InterfaceE
 0x000000710015a410,O,000092,_ZNK5uking6action18ForkKnockBackNoRot18getRuntimeTypeInfoEv
-0x000000710015a46c,U,000008,uking::action::ForkKnockBackNoRot::isImpactFinished
+0x000000710015a46c,U,000008,uking::action::ForkKnockBackNoRot::shouldFinish
 0x000000710015a474,U,000084,uking::action::ForkLodNoCountTimer::ctor
 0x000000710015a4c8,O,000004,_ZN5uking6action19ForkLodNoCountTimerD1Ev
 0x000000710015a4cc,O,000036,_ZN5uking6action19ForkLodNoCountTimerD0Ev
@@ -9760,7 +9760,7 @@ Address,Quality,Size,Name
 0x000000710016db3c,U,000292,uking::action::FreeMoveToNearGround::updateMoveSpeed
 0x000000710016dc60,O,000132,_ZNK5uking6action20FreeMoveToNearGround27checkDerivedRuntimeTypeInfoEPKN4sead15RuntimeTypeInfo9InterfaceE
 0x000000710016dce4,O,000092,_ZNK5uking6action20FreeMoveToNearGround18getRuntimeTypeInfoEv
-0x000000710016dd40,U,000008,uking::action::FreeMoveToNearGround::getMoveSpeed
+0x000000710016dd40,U,000008,uking::action::FreeMoveToNearGround::getTargetSpeed
 0x000000710016dd48,U,000060,uking::action::FreeMoveToTarget::ctor
 0x000000710016dd84,O,000004,_ZN5uking6action16FreeMoveToTargetD1Ev
 0x000000710016dd88,O,000036,_ZN5uking6action16FreeMoveToTargetD0Ev
@@ -9921,7 +9921,7 @@ Address,Quality,Size,Name
 0x0000007100173138,U,002076,uking::action::GanonAttackWithEmitChemical::emitChemicalActor
 0x0000007100173954,W,000212,_ZN5uking6action27GanonAttackWithEmitChemical6leave_Ev
 0x0000007100173a28,W,000612,_ZN5uking6action27GanonAttackWithEmitChemical11loadParams_Ev
-0x0000007100173c8c,U,000032,uking::action::GanonAttackWithEmitChemical::getEmitPos
+0x0000007100173c8c,U,000032,uking::action::GanonAttackWithEmitChemical::getEmitBasePos
 0x0000007100173cac,U,000012,uking::action::GanonAttackWithEmitChemical::getEmitDistance
 0x0000007100173cb8,O,000008,_ZNK5uking6action27GanonAttackWithEmitChemical27checkDerivedRuntimeTypeInfoEPKN4sead15RuntimeTypeInfo9InterfaceE
 0x0000007100173cc0,O,000092,_ZNK5uking6action27GanonAttackWithEmitChemical18getRuntimeTypeInfoEv
@@ -10086,7 +10086,7 @@ Address,Quality,Size,Name
 0x000000710017bb00,W,000076,_ZN5uking6action18GanonThrowFireBallD0Ev
 0x000000710017bb4c,O,000008,_ZN5uking6action18GanonThrowFireBall5init_EPN4sead4HeapE
 0x000000710017bb54,W,000076,_ZN5uking6action18GanonThrowFireBall6enter_EPN4ksys3act2ai15InlineParamPackE
-0x000000710017bba0,U,000576,uking::action::GanonThrowFireBall::placePartsActorAtWeaponL
+0x000000710017bba0,U,000576,uking::action::GanonThrowFireBall::spawnBall
 0x000000710017bde0,W,000104,_ZN5uking6action18GanonThrowFireBall5calc_Ev
 0x000000710017be48,U,000352,uking::action::GanonThrowFireBall::throwBall
 0x000000710017bfa8,O,000004,_ZN5uking6action18GanonThrowFireBall6leave_Ev
@@ -10741,7 +10741,7 @@ Address,Quality,Size,Name
 0x000000710018fe90,O,000052,_ZN5uking6action10GrabAttackD0Ev
 0x000000710018fec4,W,000156,_ZN5uking6action10GrabAttack6enter_EPN4ksys3act2ai15InlineParamPackE
 0x000000710018ff60,W,000548,_ZN5uking6action10GrabAttack5calc_Ev
-0x0000007100190184,U,000308,uking::action::GrabAttack::activateRigidBodyShieldBreakAttack
+0x0000007100190184,U,000308,uking::action::GrabAttack::activateAttack
 0x00000071001902b8,W,000236,_ZN5uking6action10GrabAttack6leave_Ev
 0x00000071001903a4,O,000108,_ZN5uking6action10GrabAttack11loadParams_Ev
 0x0000007100190410,U,000064,uking::action::GrabAttack::playGrabAS
@@ -11325,7 +11325,7 @@ Address,Quality,Size,Name
 0x00000071001a5b74,U,000784,uking::action::HorseRiddenByPlayer::isHittingWallAtTopGear
 0x00000071001a5e84,U,003820,uking::action::HorseRiddenByPlayer::updateMoveAndTurnAS
 0x00000071001a6d70,U,006844,uking::action::HorseRiddenByPlayer::updateRiddenAS
-0x00000071001a882c,U,000256,uking::action::getHorseGearValueFromEnum
+0x00000071001a882c,U,000256,uking::action::getHorseGearChangeValue
 0x00000071001a892c,U,000272,uking::action::HorseRiddenByPlayer::updateRideTimers
 0x00000071001a8a3c,U,000956,uking::action::HorseRiddenByPlayer::updateFamiliarity
 0x00000071001a8df8,U,000392,uking::action::HorseRiddenByPlayer::isObstacleAhead
@@ -11347,7 +11347,7 @@ Address,Quality,Size,Name
 0x00000071001ac478,U,000004,j__ZdlPv_56
 0x00000071001ac47c,O,000288,_ZNK5uking6action19HorseRiddenByPlayer27checkDerivedRuntimeTypeInfoEPKN4sead15RuntimeTypeInfo9InterfaceE
 0x00000071001ac59c,O,000092,_ZNK5uking6action19HorseRiddenByPlayer18getRuntimeTypeInfoEv
-0x00000071001ac5f8,U,000312,uking::action::getHorseGearIndexFromValue
+0x00000071001ac5f8,U,000312,uking::action::getHorseGearChangeIndex
 0x00000071001ac730,O,000100,_ZN4sead13DelegateEventIPN4ksys3gdt7Manager11ReinitEventEE4SlotD0Ev
 0x00000071001ac794,U,000048,_ZN4sead9Delegate1IN5uking6action19HorseRiddenByPlayerEPN4ksys3gdt7Manager11ReinitEventEE6invokeES8_
 0x00000071001ac7c4,U,000092,_ZNK4sead9Delegate1IN5uking6action19HorseRiddenByPlayerEPN4ksys3gdt7Manager11ReinitEventEE5cloneEPNS_4HeapE
@@ -12166,7 +12166,7 @@ Address,Quality,Size,Name
 0x00000071001c952c,W,000388,_ZN5uking6action13KnockBackBase5calc_Ev
 0x00000071001c96b0,U,000300,uking::action::KnockBackBase::applyImpactVelocity
 0x00000071001c97dc,U,000016,uking::action::KnockBackBase::calcImpactDir
-0x00000071001c97ec,U,000028,uking::action::KnockBackBase::updateImpactDirOnHitMaybe
+0x00000071001c97ec,U,000028,uking::action::KnockBackBase::getImpactDir
 0x00000071001c9808,W,000308,_ZN5uking6action13KnockBackBase11loadParams_Ev
 0x00000071001c993c,O,000008,_ZNK5uking6action13KnockBackBase27checkDerivedRuntimeTypeInfoEPKN4sead15RuntimeTypeInfo9InterfaceE
 0x00000071001c9944,O,000092,_ZNK5uking6action13KnockBackBase18getRuntimeTypeInfoEv
@@ -12367,7 +12367,7 @@ Address,Quality,Size,Name
 0x00000071001cf3d0,O,000008,_ZN5uking6action28LastBossChemicalPillarAttack5init_EPN4sead4HeapE
 0x00000071001cf3d8,W,000112,_ZN5uking6action28LastBossChemicalPillarAttack6enter_EPN4ksys3act2ai15InlineParamPackE
 0x00000071001cf448,W,001080,_ZN5uking6action28LastBossChemicalPillarAttack5calc_Ev
-0x00000071001cf880,U,000296,uking::action::LastBossChemicalPillarAttack::hasNoActiveIronPile
+0x00000071001cf880,U,000296,uking::action::LastBossChemicalPillarAttack::hasNoFreeIronPile
 0x00000071001cf9a8,O,000004,_ZN5uking6action28LastBossChemicalPillarAttack6leave_Ev
 0x00000071001cf9ac,O,000156,_ZN5uking6action28LastBossChemicalPillarAttack11loadParams_Ev
 0x00000071001cfa48,U,000220,uking::action::LastBossChemicalPillarAttack::acquireIronPileActor
@@ -12680,7 +12680,7 @@ Address,Quality,Size,Name
 0x00000071001dd888,O,000004,_ZN5uking6action12LookAtObject11loadParams_Ev
 0x00000071001dd88c,O,000216,_ZNK5uking6action12LookAtObject27checkDerivedRuntimeTypeInfoEPKN4sead15RuntimeTypeInfo9InterfaceE
 0x00000071001dd964,O,000092,_ZNK5uking6action12LookAtObject18getRuntimeTypeInfoEv
-0x00000071001dd9c0,U,000004,uking::action::TurnAndLookToObjBase::applyLookAtToLinkedProc
+0x00000071001dd9c0,U,000004,uking::action::TurnAndLookToObjBase::lookAtAttentionTarget
 0x00000071001dd9c4,U,000008,uking::action::TurnAndLookToObjBase::getTurnTargetPos
 0x00000071001dd9cc,O,000140,_ZNK4sead15RuntimeTypeInfo6DeriveIN5uking6action20TurnAndLookToObjBaseEE9isDerivedEPKNS0_9InterfaceE
 0x00000071001dda58,O,000140,_ZNK4sead15RuntimeTypeInfo6DeriveIN5uking6action10PlayerBaseEE9isDerivedEPKNS0_9InterfaceE
@@ -13793,7 +13793,7 @@ Address,Quality,Size,Name
 0x0000007100203d30,W,000092,_ZN5uking6action7NPCTalk6leave_Ev
 0x0000007100203d8c,O,000376,_ZN5uking6action7NPCTalk11loadParams_Ev
 0x0000007100203f04,U,000288,uking::action::NPCTalk::playTalkOrRideWaitAS
-0x0000007100204024,U,000780,uking::action::NPCTalk::playFaceASFromASEvent
+0x0000007100204024,U,000780,uking::action::NPCTalk::playFaceTalkAS
 0x0000007100204330,O,000288,_ZNK5uking6action7NPCTalk27checkDerivedRuntimeTypeInfoEPKN4sead15RuntimeTypeInfo9InterfaceE
 0x0000007100204450,O,000092,_ZNK5uking6action7NPCTalk18getRuntimeTypeInfoEv
 0x00000071002044ac,U,000108,sinit_actionNPCTalk
@@ -13807,7 +13807,7 @@ Address,Quality,Size,Name
 0x0000007100205ba8,U,000316,uking::action::NPCTargetMove::updateWallHitTimerAndCheckStuck
 0x0000007100205ce4,U,000400,uking::action::NPCTargetMove::setTurnAngleASKey
 0x0000007100205e74,U,001036,uking::action::NPCTargetMove::updateSwimASAndForm
-0x0000007100206280,U,000220,uking::action::NPCTargetMove::updateRainWalkAS
+0x0000007100206280,U,000220,uking::action::NPCTargetMove::updateShelteredWalkAS
 0x000000710020635c,U,000672,uking::action::NPCTargetMove::isVelocityBlockedOnNavMeshAndOffPath
 0x00000071002065fc,U,000296,uking::action::NPCTargetMove::canBoostAnimDrivenAngularVelocity
 0x0000007100206724,U,000652,uking::action::NPCTargetMove::updateTurnSpeedTowardPath
@@ -14371,7 +14371,7 @@ Address,Quality,Size,Name
 0x00000071002177ec,O,000008,_ZN5uking6action21OpenMessageDialogBase5init_EPN4sead4HeapE
 0x00000071002177f4,W,000328,_ZN5uking6action21OpenMessageDialogBase6enter_EPN4ksys3act2ai15InlineParamPackE
 0x000000710021793c,W,002120,_ZN5uking6action21OpenMessageDialogBase5calc_Ev
-0x0000007100218184,U,000368,uking::action::OpenMessageDialogBase::applyAnimDrivenMotion
+0x0000007100218184,U,000368,uking::action::OpenMessageDialogBase::applyEventTransAnim
 0x00000071002182f4,W,000096,_ZN5uking6action21OpenMessageDialogBase6leave_Ev
 0x0000007100218354,O,000436,_ZN5uking6action21OpenMessageDialogBase11loadParams_Ev
 0x0000007100218508,O,000288,_ZNK5uking6action21OpenMessageDialogBase27checkDerivedRuntimeTypeInfoEPKN4sead15RuntimeTypeInfo9InterfaceE
@@ -14728,7 +14728,7 @@ Address,Quality,Size,Name
 0x0000007100221f98,W,000072,_ZN5uking6action22PriestBossFastWarpMoveD1Ev
 0x0000007100221fe0,W,000104,_ZN5uking6action22PriestBossFastWarpMoveD0Ev
 0x0000007100222048,U,000040,_ZNK5uking6action22PriestBossFastWarpMove10isFinishedEv
-0x0000007100222070,U,000464,uking::action::PriestBossFastWarpMove::warpActorTo
+0x0000007100222070,U,000464,uking::action::PriestBossFastWarpMove::wakeUpAfterImage
 0x0000007100222240,O,000004,_ZN5uking6action22PriestBossFastWarpMove5init_EPN4sead4HeapE
 0x0000007100222244,W,000680,_ZN5uking6action22PriestBossFastWarpMove6enter_EPN4ksys3act2ai15InlineParamPackE
 0x00000071002224ec,W,001096,_ZN5uking6action22PriestBossFastWarpMove5calc_Ev
@@ -16047,7 +16047,7 @@ Address,Quality,Size,Name
 0x000000710024e5a0,U,000124,uking::action::ShootArrow::ctor
 0x000000710024e61c,W,000376,_ZN5uking6action10ShootArrow11loadParams_Ev
 0x000000710024e794,W,000160,_ZN5uking6action10ShootArrow6enter_EPN4ksys3act2ai15InlineParamPackE
-0x000000710024e834,U,000216,uking::action::ShootArrow::applyMoveReduce
+0x000000710024e834,U,000216,uking::action::ShootArrow::updateMovement
 0x000000710024e90c,U,000136,uking::action::ShootArrow::applyMoveReduceToCharacterController
 0x000000710024e994,U,000116,uking::action::ShootArrow::applyAngVelReduceToCharacterController
 0x000000710024ea08,W,000296,_ZN5uking6action10ShootArrow5calc_Ev
@@ -16389,7 +16389,7 @@ Address,Quality,Size,Name
 0x000000710025b95c,U,001548,uking::action::SiteBossLswordAtkWithChemical::emitChemicalPartsActor
 0x000000710025bf68,W,000064,_ZN5uking6action29SiteBossLswordAtkWithChemical6leave_Ev
 0x000000710025bfa8,W,000528,_ZN5uking6action29SiteBossLswordAtkWithChemical11loadParams_Ev
-0x000000710025c1b8,U,000032,uking::action::SiteBossLswordAtkWithChemical::getAttackCenterPos
+0x000000710025c1b8,U,000032,uking::action::SiteBossLswordAtkWithChemical::getEmitCenterPos
 0x000000710025c1d8,U,000012,uking::action::SiteBossLswordAtkWithChemical::getEmitOffsetFromParent
 0x000000710025c1e4,O,000008,_ZNK5uking6action29SiteBossLswordAtkWithChemical27checkDerivedRuntimeTypeInfoEPKN4sead15RuntimeTypeInfo9InterfaceE
 0x000000710025c1ec,O,000092,_ZNK5uking6action29SiteBossLswordAtkWithChemical18getRuntimeTypeInfoEv
@@ -16501,7 +16501,7 @@ Address,Quality,Size,Name
 0x00000071002609ac,O,000036,_ZN5uking6action24SiteBossLswordWhirlSlashD0Ev
 0x00000071002609d0,W,000136,_ZN5uking6action24SiteBossLswordWhirlSlash5calc_Ev
 0x0000007100260a58,W,000108,_ZN5uking6action24SiteBossLswordWhirlSlash11loadParams_Ev
-0x0000007100260ac4,U,000076,uking::action::SiteBossLswordWhirlSlash::getAttackCenterPos
+0x0000007100260ac4,U,000076,uking::action::SiteBossLswordWhirlSlash::getEmitCenterPos
 0x0000007100260b10,U,000240,uking::action::SiteBossLswordWhirlSlash::findLinkedRailPointNearActorXZ
 0x0000007100260c00,U,000024,uking::action::SiteBossLswordWhirlSlash::getEmitOffsetFromParent
 0x0000007100260c18,U,000104,uking::action::SiteBossLswordWhirlSlash::getAttackAttr
@@ -16835,7 +16835,7 @@ Address,Quality,Size,Name
 0x000000710026f2d4,W,000052,_ZN5uking6action19SlideMoveViewTargetD0Ev
 0x000000710026f308,O,000008,_ZN5uking6action19SlideMoveViewTarget5init_EPN4sead4HeapE
 0x000000710026f310,W,000088,_ZN5uking6action19SlideMoveViewTarget6enter_EPN4ksys3act2ai15InlineParamPackE
-0x000000710026f368,U,000344,uking::action::SlideMoveViewTarget::updateASTurnAngleToTarget
+0x000000710026f368,U,000344,uking::action::SlideMoveViewTarget::updateASMoveAngle
 0x000000710026f4c0,W,000036,_ZN5uking6action19SlideMoveViewTarget5calc_Ev
 0x000000710026f4e4,O,000004,_ZN5uking6action19SlideMoveViewTarget6leave_Ev
 0x000000710026f4e8,W,000084,_ZN5uking6action19SlideMoveViewTarget11loadParams_Ev
@@ -16934,7 +16934,7 @@ Address,Quality,Size,Name
 0x0000007100272004,O,000004,_ZN5uking6action30SmallDamageDirectPreTargetBackD1Ev
 0x0000007100272008,O,000036,_ZN5uking6action30SmallDamageDirectPreTargetBackD0Ev
 0x000000710027202c,U,000016,uking::action::SmallDamageDirectPreTargetBack::calcImpactDir
-0x000000710027203c,U,000036,uking::action::SmallDamageDirectPreTargetBack::updateImpactDirOnHitMaybe
+0x000000710027203c,U,000036,uking::action::SmallDamageDirectPreTargetBack::getImpactDir
 0x0000007100272060,O,000008,_ZNK5uking6action30SmallDamageDirectPreTargetBack27checkDerivedRuntimeTypeInfoEPKN4sead15RuntimeTypeInfo9InterfaceE
 0x0000007100272068,O,000092,_ZNK5uking6action30SmallDamageDirectPreTargetBack18getRuntimeTypeInfoEv
 0x00000071002720c4,O,000384,_ZN5uking6action30SmallDamageDirectPreTargetBack33checkDerivedRuntimeTypeInfoStaticEPKN4sead15RuntimeTypeInfo9InterfaceE
@@ -18005,7 +18005,7 @@ Address,Quality,Size,Name
 0x000000710029a190,W,000136,_ZN5uking6action15TimeredNeckSpin11loadParams_Ev
 0x000000710029a218,O,000300,_ZNK5uking6action15TimeredNeckSpin27checkDerivedRuntimeTypeInfoEPKN4sead15RuntimeTypeInfo9InterfaceE
 0x000000710029a344,O,000092,_ZNK5uking6action15TimeredNeckSpin18getRuntimeTypeInfoEv
-0x000000710029a3a0,U,000008,uking::action::TimeredNeckSpin::getSpinSpeed
+0x000000710029a3a0,U,000008,uking::action::TimeredNeckSpin::getSpinAngleDelta
 0x000000710029a3a8,U,000056,uking::action::TimeredPreJumpAttack::ctor
 0x000000710029a3e0,O,000004,_ZN5uking6action20TimeredPreJumpAttack5init_EPN4sead4HeapE
 0x000000710029a3e4,W,000104,_ZN5uking6action20TimeredPreJumpAttack6enter_EPN4ksys3act2ai15InlineParamPackE
@@ -18113,7 +18113,7 @@ Address,Quality,Size,Name
 0x000000710029d7e4,O,000004,_ZN5uking6action21TurnAndChargeAndShoot5calc_Ev
 0x000000710029d7e8,O,000004,_ZN5uking6action21TurnAndChargeAndShoot6leave_Ev
 0x000000710029d7ec,W,000084,_ZN5uking6action21TurnAndChargeAndShoot11loadParams_Ev
-0x000000710029d840,U,000184,uking::action::TurnAndChargeAndShoot::applyMoveReduce
+0x000000710029d840,U,000184,uking::action::TurnAndChargeAndShoot::updateMovement
 0x000000710029d8f8,U,000304,uking::action::TurnAndChargeAndShoot::getTurnDirectionSign
 0x000000710029da28,U,000548,uking::action::TurnAndChargeAndShoot::turnTowardTarget
 0x000000710029dc4c,O,000216,_ZNK5uking6action21TurnAndChargeAndShoot27checkDerivedRuntimeTypeInfoEPKN4sead15RuntimeTypeInfo9InterfaceE
@@ -19142,8 +19142,8 @@ Address,Quality,Size,Name
 0x00000071002c2c14,U,000360,uking::action::ZoraSurfing::findRail
 0x00000071002c2d7c,U,000276,uking::action::ZoraSurfing::updateRailPoint
 0x00000071002c2e90,U,000532,uking::action::ZoraSurfing::startRailMove
-0x00000071002c30a4,U,000912,uking::action::ZoraSurfing::setupMoveToTargetPosAndDir
-0x00000071002c3434,U,000048,uking::action::ZoraSurfing::updateRailTarget
+0x00000071002c30a4,U,000912,uking::action::ZoraSurfing::setupMoveToTargetPos
+0x00000071002c3434,U,000048,uking::action::ZoraSurfing::onReachRailPoint
 0x00000071002c3464,U,000184,uking::action::ZoraSurfing::getRailMoveSpeed
 0x00000071002c351c,U,000136,uking::action::ZoraSurfing::playSurfingAS
 0x00000071002c35a4,O,000288,_ZNK5uking6action11ZoraSurfing27checkDerivedRuntimeTypeInfoEPKN4sead15RuntimeTypeInfo9InterfaceE
@@ -21048,7 +21048,7 @@ Address,Quality,Size,Name
 0x000000710031d378,O,000004,_ZN5uking2ai26AssassinMiddleAzitoDlcRoot6leave_Ev
 0x000000710031d37c,O,000004,_ZN5uking2ai26AssassinMiddleAzitoDlcRoot11loadParams_Ev
 0x000000710031d380,U,000232,uking::ai::IsRemainsLithographBallAoCActorFilter::isMatch
-0x000000710031d468,U,000120,uking::ai::AssassinMiddleAzitoDlcRoot::findNoticedTarget
+0x000000710031d468,U,000120,uking::ai::AssassinMiddleAzitoDlcRoot::findSuspiciousObject
 0x000000710031d4e0,O,000300,_ZNK5uking2ai26AssassinMiddleAzitoDlcRoot27checkDerivedRuntimeTypeInfoEPKN4sead15RuntimeTypeInfo9InterfaceE
 0x000000710031d60c,O,000092,_ZNK5uking2ai26AssassinMiddleAzitoDlcRoot18getRuntimeTypeInfoEv
 0x000000710031d668,U,000008,uking::ai::EnemyNormal::isValidSoundPos
@@ -21483,7 +21483,7 @@ Address,Quality,Size,Name
 0x000000710032bc2c,O,000036,_ZN5uking2ai14BezierRailMoveD0Ev
 0x000000710032bc50,O,000008,_ZN5uking2ai14BezierRailMove5init_EPN4sead4HeapE
 0x000000710032bc58,W,000084,_ZN5uking2ai14BezierRailMove6enter_EPN4ksys3act2ai15InlineParamPackE
-0x000000710032bcac,U,000076,uking::ai::BezierRailMove::startRailAtPosForward
+0x000000710032bcac,U,000076,uking::ai::BezierRailMove::setRailAndPosition
 0x000000710032bcf8,U,000912,_ZN5uking2ai14BezierRailMove5calc_Ev
 0x000000710032c088,U,000076,uking::ai::BezierRailMove::changeToNextRailMove
 0x000000710032c0d4,U,000476,uking::ai::BezierRailMove::changeToMove
@@ -21702,7 +21702,7 @@ Address,Quality,Size,Name
 0x000000710033a1f0,U,000352,uking::ai::BowShoot::startSingleShot
 0x000000710033a350,U,000832,uking::ai::BowShoot::shouldCreateArrowActorAndDeleteIfOutOfArrows
 0x000000710033a690,U,001016,uking::ai::BowShoot::createArrowActor
-0x000000710033aa88,U,001764,uking::ai::BowShoot::shootSingleArrow
+0x000000710033aa88,U,001764,uking::ai::BowShoot::shootRapidFireArrow
 0x000000710033b16c,U,002600,uking::ai::BowShoot::shootSpreadArrow
 0x000000710033bb94,W,000004,_ZN5uking2ai8BowShoot6leave_Ev
 0x000000710033bb98,U,000504,uking::ai::BowShoot::shootRemainingArrows
@@ -22014,7 +22014,7 @@ Address,Quality,Size,Name
 0x000000710034974c,U,000756,_ZN5uking2ai23ChildDeviceReflectArrow5calc_Ev
 0x0000007100349a40,W,000136,_ZN5uking2ai23ChildDeviceReflectArrow11loadParams_Ev
 0x0000007100349ac8,U,000436,uking::ai::ChildDeviceReflectArrow::processAttackInfoHits
-0x0000007100349c7c,U,000004,uking::ai::ChildDeviceReflectArrow::onHit
+0x0000007100349c7c,U,000004,uking::ai::ChildDeviceReflectArrow::stick
 0x0000007100349c80,U,000032,uking::ai::ChildDeviceReflectArrow::getAccel
 0x0000007100349ca0,U,000032,uking::ai::ChildDeviceReflectArrow::getAimSpeed
 0x0000007100349cc0,U,000020,uking::ai::ChildDeviceReflectArrow::getStickTime
@@ -22410,7 +22410,7 @@ Address,Quality,Size,Name
 0x00000071003566b4,O,000036,_ZN5uking2ai19ConnectableRailRootD0Ev
 0x00000071003566d8,O,000008,_ZN5uking2ai19ConnectableRailRoot5init_EPN4sead4HeapE
 0x00000071003566e0,W,000132,_ZN5uking2ai19ConnectableRailRoot6enter_EPN4ksys3act2ai15InlineParamPackE
-0x0000007100356764,U,000080,uking::ai::ConnectableRailRoot::startRailAtPosForward
+0x0000007100356764,U,000080,uking::ai::ConnectableRailRoot::setRailAndPosition
 0x00000071003567b4,U,000172,_ZN5uking2ai19ConnectableRailRoot8reenter_EPN4ksys3act2ai10ActionBaseEb
 0x0000007100356860,U,000540,_ZN5uking2ai19ConnectableRailRoot5calc_Ev
 0x0000007100356a7c,U,000640,uking::ai::ConnectableRailRoot::updateMoveTarget
@@ -22699,7 +22699,7 @@ Address,Quality,Size,Name
 0x0000007100360110,W,000172,_ZN5uking2ai17DgnObj_DLC_Faucet5init_EPN4sead4HeapE
 0x00000071003601bc,W,000100,_ZN5uking2ai17DgnObj_DLC_Faucet6enter_EPN4ksys3act2ai15InlineParamPackE
 0x0000007100360220,U,000016,_ZN5uking2ai17DgnObj_DLC_Faucet5calc_Ev
-0x0000007100360230,U,000764,uking::ai::DgnObj_DLC_Faucet::updateRotationStateByAngularVelocity
+0x0000007100360230,U,000764,uking::ai::DgnObj_DLC_Faucet::updateRotation
 0x000000710036052c,U,000292,uking::ai::DgnObj_DLC_Faucet::applyDownwardTiltImpulse
 0x0000007100360650,O,000004,_ZN5uking2ai17DgnObj_DLC_Faucet6leave_Ev
 0x0000007100360654,O,000004,_ZN5uking2ai17DgnObj_DLC_Faucet11loadParams_Ev
@@ -22818,7 +22818,7 @@ Address,Quality,Size,Name
 0x0000007100362afc,U,000052,_ZNK5uking2ai17DistanceLostCheck8isFailedEv
 0x0000007100362b30,U,000036,_ZNK5uking2ai17DistanceLostCheck10isFinishedEv
 0x0000007100362b54,U,000036,_ZNK5uking2ai17DistanceLostCheck12isChangeableEv
-0x0000007100362b78,U,000088,uking::ai::DistanceLostCheck::isTargetLost
+0x0000007100362b78,U,000088,uking::ai::DistanceLostCheck::isLosingTarget
 0x0000007100362bd0,U,000204,
 0x0000007100362c9c,U,000092,
 0x0000007100362cf8,U,000004,j__ZdlPv_97
@@ -22850,7 +22850,7 @@ Address,Quality,Size,Name
 0x00000071003635e8,W,000212,_ZN5uking2ai9DogNormal5init_EPN4sead4HeapE
 0x00000071003636bc,W,000048,_ZN5uking2ai9DogNormal6enter_EPN4ksys3act2ai15InlineParamPackE
 0x00000071003636ec,U,001448,_ZN5uking2ai9DogNormal5calc_Ev
-0x0000007100363c94,U,000956,uking::ai::DogNormal::updateAttachedState
+0x0000007100363c94,U,000956,uking::ai::DogNormal::updateFriendliness
 0x0000007100364050,U,000288,uking::ai::DogNormal::changeToBefriend
 0x0000007100364170,U,000272,uking::ai::DogNormal::isInInterruptibleChild
 0x0000007100364280,U,000316,uking::ai::DogNormal::changeToTurnAroundChild
@@ -22975,7 +22975,7 @@ Address,Quality,Size,Name
 0x000000710036ac98,U,000528,uking::ai::DragonIceRoot::onDamaged
 0x000000710036aea8,U,001688,uking::ai::DragonIceRoot::handleGrudgeHitByBodyPart
 0x000000710036b540,U,000860,uking::ai::DragonIceRoot::updateNearPlayerEffects
-0x000000710036b89c,U,000216,uking::ai::acquireReadyProcHandlesToLinks
+0x000000710036b89c,U,000216,uking::ai::moveReadyProcsToLinks
 0x000000710036b974,U,000528,uking::ai::DragonIceRoot::updateDropDisabled
 0x000000710036bb84,U,000172,uking::ai::DragonIceRoot::isOnScreen
 0x000000710036bc30,O,000132,_ZNK5uking2ai13DragonIceRoot27checkDerivedRuntimeTypeInfoEPKN4sead15RuntimeTypeInfo9InterfaceE
@@ -23206,12 +23206,12 @@ Address,Quality,Size,Name
 0x0000007100378550,U,000004,_ZN5uking2ai24DungeonRotateTag4FireApp5calc_Ev
 0x0000007100378554,O,000004,_ZN5uking2ai24DungeonRotateTag4FireApp6leave_Ev
 0x0000007100378558,U,000008,uking::ai::DungeonRotateTag4FireApp::consumeRotateRequest
-0x0000007100378560,U,000004,uking::ai::DungeonRotateTag4FireApp::isRotateCase1
-0x0000007100378564,U,000004,uking::ai::DungeonRotateTag4FireApp::isRotateCase2
-0x0000007100378568,U,000008,uking::ai::DungeonRotateTag4FireApp::isRotateCase3
-0x0000007100378570,U,000024,uking::ai::DungeonRotateTag4FireApp::applyRotateCase1
-0x0000007100378588,U,000008,uking::ai::DungeonRotateTag4FireApp::applyRotateCase2
-0x0000007100378590,U,000004,uking::ai::DungeonRotateTag4FireApp::applyRotateCase3
+0x0000007100378560,U,000004,uking::ai::DungeonRotateTag4FireApp::isRotateRequest1
+0x0000007100378564,U,000004,uking::ai::DungeonRotateTag4FireApp::isRotateRequest2
+0x0000007100378568,U,000008,uking::ai::DungeonRotateTag4FireApp::isRotateRequest3
+0x0000007100378570,U,000024,uking::ai::DungeonRotateTag4FireApp::setRotateTarget1
+0x0000007100378588,U,000008,uking::ai::DungeonRotateTag4FireApp::setRotateTarget2
+0x0000007100378590,U,000004,uking::ai::DungeonRotateTag4FireApp::setRotateTarget3
 0x0000007100378594,U,000220,uking::ai::DungeonRotateTag4FireApp::setRotationGdtFlags
 0x0000007100378670,U,000064,uking::ai::DungeonRotateTag4FireApp::endRotation
 0x00000071003786b0,U,000076,uking::ai::DungeonRotateTag4FireApp::startRotation
@@ -23240,12 +23240,12 @@ Address,Quality,Size,Name
 0x00000071003790f0,U,000004,_ZN5uking2ai24DungeonRotateTag4WindApp5calc_Ev
 0x00000071003790f4,O,000004,_ZN5uking2ai24DungeonRotateTag4WindApp6leave_Ev
 0x00000071003790f8,U,000008,uking::ai::DungeonRotateTag4WindApp::consumeRotateRequest
-0x0000007100379100,U,000004,uking::ai::DungeonRotateTag4WindApp::isRotateCase1
-0x0000007100379104,U,000004,uking::ai::DungeonRotateTag4WindApp::isRotateCase2
-0x0000007100379108,U,000004,uking::ai::DungeonRotateTag4WindApp::isRotateCase3
-0x000000710037910c,U,000024,uking::ai::DungeonRotateTag4WindApp::applyRotateCase1
-0x0000007100379124,U,000028,uking::ai::DungeonRotateTag4WindApp::applyRotateCase2
-0x0000007100379140,U,000008,uking::ai::DungeonRotateTag4WindApp::applyRotateCase3
+0x0000007100379100,U,000004,uking::ai::DungeonRotateTag4WindApp::isRotateRequest1
+0x0000007100379104,U,000004,uking::ai::DungeonRotateTag4WindApp::isRotateRequest2
+0x0000007100379108,U,000004,uking::ai::DungeonRotateTag4WindApp::isRotateRequest3
+0x000000710037910c,U,000024,uking::ai::DungeonRotateTag4WindApp::setRotateTarget1
+0x0000007100379124,U,000028,uking::ai::DungeonRotateTag4WindApp::setRotateTarget2
+0x0000007100379140,U,000008,uking::ai::DungeonRotateTag4WindApp::setRotateTarget3
 0x0000007100379148,U,000452,uking::ai::DungeonRotateTag4WindApp::setRotationGdtFlags
 0x000000710037930c,U,000052,uking::ai::DungeonRotateTag4WindApp::endRotation
 0x0000007100379340,U,000056,uking::ai::DungeonRotateTag4WindApp::startRotation
@@ -23266,12 +23266,12 @@ Address,Quality,Size,Name
 0x00000071003797ec,O,000288,_ZNK5uking2ai19DungeonRotateTagApp27checkDerivedRuntimeTypeInfoEPKN4sead15RuntimeTypeInfo9InterfaceE
 0x000000710037990c,O,000092,_ZNK5uking2ai19DungeonRotateTagApp18getRuntimeTypeInfoEv
 0x0000007100379968,U,000008,uking::ai::DungeonRotateTagApp::consumeRotateRequest
-0x0000007100379970,U,000008,uking::ai::DungeonRotateTagApp::isRotateCase1
-0x0000007100379978,U,000008,uking::ai::DungeonRotateTagApp::isRotateCase2
-0x0000007100379980,U,000008,uking::ai::DungeonRotateTagApp::isRotateCase3
-0x0000007100379988,U,000004,uking::ai::DungeonRotateTagApp::applyRotateCase1
-0x000000710037998c,U,000004,uking::ai::DungeonRotateTagApp::applyRotateCase2
-0x0000007100379990,U,000004,uking::ai::DungeonRotateTagApp::applyRotateCase3
+0x0000007100379970,U,000008,uking::ai::DungeonRotateTagApp::isRotateRequest1
+0x0000007100379978,U,000008,uking::ai::DungeonRotateTagApp::isRotateRequest2
+0x0000007100379980,U,000008,uking::ai::DungeonRotateTagApp::isRotateRequest3
+0x0000007100379988,U,000004,uking::ai::DungeonRotateTagApp::setRotateTarget1
+0x000000710037998c,U,000004,uking::ai::DungeonRotateTagApp::setRotateTarget2
+0x0000007100379990,U,000004,uking::ai::DungeonRotateTagApp::setRotateTarget3
 0x0000007100379994,U,000004,uking::ai::DungeonRotateTagApp::setRotationGdtFlags
 0x0000007100379998,O,000052,_ZN5uking2ai20DungeonRotateTagContC1ERKN4ksys3act2ai10ActionBase7InitArgE
 0x00000071003799cc,O,000004,_ZN5uking2ai20DungeonRotateTagContD1Ev
@@ -24022,7 +24022,7 @@ Address,Quality,Size,Name
 0x000000710039fba8,U,000632,uking::ai::EnemyNormal::updateChildTarget
 0x000000710039fe20,U,000392,uking::ai::EnemyNormal::findActiveAllyAwarenessEntry
 0x000000710039ffa8,U,000364,uking::ai::EnemyNormal::tryNoticeTargetAndChangeToPlayerFound
-0x00000071003a0114,U,000400,uking::ai::EnemyNormal::findAwarenessSourceForNoticeKind
+0x00000071003a0114,U,000400,uking::ai::EnemyNormal::findAwarenessSourceForTargetKind
 0x00000071003a02a4,U,000060,uking::ai::EnemyNormal::NoticeTarget::initFromAwarenessInstance
 0x00000071003a02e0,U,000512,uking::ai::EnemyNormal::changeToPlayerFound
 0x00000071003a04e0,U,000468,uking::ai::EnemyNormal::findAwarenessSourceForNotice
@@ -24198,7 +24198,7 @@ Address,Quality,Size,Name
 0x00000071003a7660,W,000272,_ZN5uking2ai17EnemyNoticeTerror6enter_EPN4ksys3act2ai15InlineParamPackE
 0x00000071003a7770,U,000792,_ZN5uking2ai17EnemyNoticeTerror5calc_Ev
 0x00000071003a7a88,U,000220,uking::ai::EnemyNoticeTerror::isTerrorSourceGone
-0x00000071003a7b64,U,000224,uking::ai::EnemyNoticeTerror::getSourceActorOrLastPos
+0x00000071003a7b64,U,000224,uking::ai::EnemyNoticeTerror::getTerrorSourcePos
 0x00000071003a7c44,U,000212,uking::ai::EnemyNoticeTerror::changeToGazeChild
 0x00000071003a7d18,O,000004,_ZN5uking2ai17EnemyNoticeTerror6leave_Ev
 0x00000071003a7d1c,O,000184,_ZN5uking2ai17EnemyNoticeTerror11loadParams_Ev
@@ -24282,7 +24282,7 @@ Address,Quality,Size,Name
 0x00000071003acd3c,U,000272,uking::ai::EnemyRangeKeepMove::changeToForcedRetreatChild
 0x00000071003ace4c,U,000524,uking::ai::EnemyRangeKeepMove::isVibrateDetected
 0x00000071003ad058,U,000264,uking::ai::EnemyRangeKeepMove::isBackAwayPathBlocked
-0x00000071003ad160,U,000148,uking::ai::EnemyRangeKeepMove::canReachTargetOnNavMesh
+0x00000071003ad160,U,000148,uking::ai::EnemyRangeKeepMove::hasNavMeshLineOfSightToTarget
 0x00000071003ad1f4,O,000004,_ZN5uking2ai18EnemyRangeKeepMove6leave_Ev
 0x00000071003ad1f8,U,000160,uking::ai::EnemyRangeKeepMove::isTargetWithinBaseDistPlusWeaponReachXZ
 0x00000071003ad298,U,000172,uking::ai::EnemyRangeKeepMove::isTargetWithinCloseDist
@@ -25055,7 +25055,7 @@ Address,Quality,Size,Name
 0x00000071003d16f8,O,000008,_ZN5uking2ai27FlyingEnemyDistanceKeepMove5init_EPN4sead4HeapE
 0x00000071003d1700,W,000220,_ZN5uking2ai27FlyingEnemyDistanceKeepMove6enter_EPN4ksys3act2ai15InlineParamPackE
 0x00000071003d17dc,U,001132,_ZN5uking2ai27FlyingEnemyDistanceKeepMove5calc_Ev
-0x00000071003d1c48,U,000832,uking::ai::FlyingEnemyDistanceKeepMove::changeToMoveOrAdjustChild
+0x00000071003d1c48,U,000832,uking::ai::FlyingEnemyDistanceKeepMove::tryChangeChild
 0x00000071003d1f88,U,000296,uking::ai::FlyingEnemyDistanceKeepMove::isWithinAngleRange
 0x00000071003d20b0,U,000804,uking::ai::FlyingEnemyDistanceKeepMove::calcNextPosTowardKeepPos
 0x00000071003d23d4,O,000004,_ZN5uking2ai27FlyingEnemyDistanceKeepMove6leave_Ev
@@ -25434,7 +25434,7 @@ Address,Quality,Size,Name
 0x00000071003e0dc4,U,000520,uking::ai::GanonApproachOnWallRoot::changeToMoveChild
 0x00000071003e0fcc,U,000844,_ZN5uking2ai23GanonApproachOnWallRoot5calc_Ev
 0x00000071003e1318,U,000416,uking::ai::GanonApproachOnWallRoot::calcClampedPosAroundHome
-0x00000071003e14b8,U,001432,uking::ai::GanonApproachOnWallRoot::pickWallMoveTargetPos
+0x00000071003e14b8,U,001432,uking::ai::GanonApproachOnWallRoot::calcWallMoveDstPos
 0x00000071003e1a50,O,000004,_ZN5uking2ai23GanonApproachOnWallRoot6leave_Ev
 0x00000071003e1a54,O,000248,_ZN5uking2ai23GanonApproachOnWallRoot11loadParams_Ev
 0x00000071003e1b4c,O,000288,_ZNK5uking2ai23GanonApproachOnWallRoot27checkDerivedRuntimeTypeInfoEPKN4sead15RuntimeTypeInfo9InterfaceE
@@ -25936,7 +25936,7 @@ Address,Quality,Size,Name
 0x00000071003f6c6c,O,000036,_ZN5uking2ai26GiantEscapeFromDamageWaterD0Ev
 0x00000071003f6c90,W,000028,_ZN5uking2ai26GiantEscapeFromDamageWater5init_EPN4sead4HeapE
 0x00000071003f6cac,W,000068,_ZN5uking2ai26GiantEscapeFromDamageWater6enter_EPN4ksys3act2ai15InlineParamPackE
-0x00000071003f6cf0,U,000640,uking::ai::GiantEscapeFromDamageWater::searchEscapePoints
+0x00000071003f6cf0,U,000640,uking::ai::GiantEscapeFromDamageWater::setNavGoals
 0x00000071003f6f70,U,001128,_ZN5uking2ai26GiantEscapeFromDamageWater5calc_Ev
 0x00000071003f73d8,U,000172,uking::ai::GiantEscapeFromDamageWater::setNavGoalToTargetPos
 0x00000071003f7484,O,000004,_ZN5uking2ai26GiantEscapeFromDamageWater6leave_Ev
@@ -26164,7 +26164,7 @@ Address,Quality,Size,Name
 0x00000071003fe764,O,000008,_ZN5uking2ai13GolemReaction5init_EPN4sead4HeapE
 0x00000071003fe76c,W,000600,_ZN5uking2ai13GolemReaction6enter_EPN4ksys3act2ai15InlineParamPackE
 0x00000071003fe9c4,U,000236,uking::ai::GolemReaction::detachArmsHitByAttack
-0x00000071003feab0,U,000460,uking::ai::GolemReaction::changeToBlownAwayChild
+0x00000071003feab0,U,000460,uking::ai::GolemReaction::tryDetachArmByBomb
 0x00000071003fec7c,U,000236,uking::ai::GolemReaction::hasLargeOrWeakPointDamageOrPartChemicalVanished
 0x00000071003fed68,U,001680,_ZN5uking2ai13GolemReaction5calc_Ev
 0x00000071003ff3f8,U,000352,uking::ai::GolemReaction::findHitPartFromSensorAttack
@@ -26428,7 +26428,7 @@ Address,Quality,Size,Name
 0x000000710040cf88,U,000192,uking::ai::GuardHomePosNormal::findReachableNoticedTarget
 0x000000710040d048,U,000332,uking::ai::GuardHomePosNormal::canReachNoticedTarget
 0x000000710040d194,U,000328,uking::ai::GuardHomePosNormal::getNoticeResponse
-0x000000710040d2dc,U,000204,uking::ai::GuardHomePosNormal::findNoticedTarget
+0x000000710040d2dc,U,000204,uking::ai::GuardHomePosNormal::findSuspiciousObject
 0x000000710040d3a8,U,000380,uking::ai::GuardHomePosNormal::changeToFindSuspiciousObjectChild
 0x000000710040d524,U,000028,uking::ai::GuardHomePosNormal::findNoticeTarget
 0x000000710040d540,U,000276,uking::ai::GuardHomePosNormal::setNoticeTarget
@@ -26921,7 +26921,7 @@ Address,Quality,Size,Name
 0x0000007100428358,U,000992,uking::ai::GuardianMiniRoot::setEquippedWeaponMaterialsVisible
 0x0000007100428738,U,000832,
 0x0000007100428a78,U,000508,_ZN5uking2ai16GuardianMiniRoot14handleMessage_ERKN4ksys7MessageE
-0x0000007100428c74,U,000300,uking::ai::GuardianMiniRoot::ChangeColorCallback::invoke
+0x0000007100428c74,U,000300,uking::ai::GuardianMiniRoot::ResetMaterialsCallback::invoke
 0x0000007100428da0,U,000064,
 0x0000007100428de0,O,000008,_ZNK5uking2ai16GuardianMiniRoot27checkDerivedRuntimeTypeInfoEPKN4sead15RuntimeTypeInfo9InterfaceE
 0x0000007100428de8,O,000092,_ZNK5uking2ai16GuardianMiniRoot18getRuntimeTypeInfoEv
@@ -27171,7 +27171,7 @@ Address,Quality,Size,Name
 0x0000007100432878,O,000008,_ZN5uking2ai26HiddenOctarockSearchTarget5init_EPN4sead4HeapE
 0x0000007100432880,W,000020,_ZN5uking2ai26HiddenOctarockSearchTarget6enter_EPN4ksys3act2ai15InlineParamPackE
 0x0000007100432894,U,000632,_ZN5uking2ai26HiddenOctarockSearchTarget5calc_Ev
-0x0000007100432b0c,U,000680,uking::ai::HiddenOctarockSearchTarget::getTargetAwarenessPos
+0x0000007100432b0c,U,000680,uking::ai::HiddenOctarockSearchTarget::findAwarenessSourcePos
 0x0000007100432db4,W,000024,_ZN5uking2ai26HiddenOctarockSearchTarget6leave_Ev
 0x0000007100432dcc,O,000100,_ZN5uking2ai26HiddenOctarockSearchTarget11loadParams_Ev
 0x0000007100432e30,O,000288,_ZNK5uking2ai26HiddenOctarockSearchTarget27checkDerivedRuntimeTypeInfoEPKN4sead15RuntimeTypeInfo9InterfaceE
@@ -27196,7 +27196,7 @@ Address,Quality,Size,Name
 0x0000007100434cb8,U,001224,uking::ai::Horse::updateWarpAppearDisappear
 0x0000007100435180,U,000224,uking::ai::Horse::beginWarpDisappear
 0x0000007100435260,U,000448,uking::ai::Horse::beginWarpAppear
-0x0000007100435420,U,000260,uking::ai::Horse::endWarpEffect
+0x0000007100435420,U,000260,uking::ai::Horse::endWarp
 0x0000007100435524,W,000004,_ZN5uking2ai5Horse6leave_Ev
 0x0000007100435528,U,001088,_ZN5uking2ai5Horse14handleMessage_ERKN4ksys7MessageE
 0x0000007100435968,O,000100,_ZN5uking2ai5Horse11loadParams_Ev
@@ -27512,7 +27512,7 @@ Address,Quality,Size,Name
 0x000000710044490c,O,000036,_ZN5uking2ai9IAIAttackD0Ev
 0x0000007100444930,O,000008,_ZN5uking2ai9IAIAttack5init_EPN4sead4HeapE
 0x0000007100444938,W,000112,_ZN5uking2ai9IAIAttack6enter_EPN4ksys3act2ai15InlineParamPackE
-0x00000071004449a8,U,000328,uking::ai::IAIAttack::checkNavLineOfSightToLROffsetTargetPos
+0x00000071004449a8,U,000328,uking::ai::IAIAttack::calcOffsetTargetPos
 0x0000007100444af0,U,000324,_ZN5uking2ai9IAIAttack5calc_Ev
 0x0000007100444c34,O,000004,_ZN5uking2ai9IAIAttack6leave_Ev
 0x0000007100444c38,U,000216,uking::ai::IAIAttack::changeToRunUp
@@ -28234,7 +28234,7 @@ Address,Quality,Size,Name
 0x0000007100463a2c,W,000136,_ZN5uking2ai5ArrowD0Ev
 0x0000007100463ab4,W,000144,_ZN5uking2ai5Arrow11loadParams_Ev
 0x0000007100463b44,W,000024,_ZN5uking2ai5Arrow5init_EPN4sead4HeapE
-0x0000007100463b5c,U,000420,uking::ai::Arrow::spawnElectricWaterBall
+0x0000007100463b5c,U,000420,uking::ai::Arrow::requestCreateElectricWaterBall
 0x0000007100463d00,W,000616,_ZN5uking2ai5Arrow6enter_EPN4ksys3act2ai15InlineParamPackE
 0x0000007100463f68,U,000328,uking::ai::Arrow::changeToBeforeHoldChild
 0x00000071004640b0,U,002488,uking::ai::Arrow::startShoot
@@ -28498,7 +28498,7 @@ Address,Quality,Size,Name
 0x0000007100478a5c,U,000288,uking::ai::LastBossRecognizeRoot::changeToBattle
 0x0000007100478b7c,U,000292,uking::ai::LastBossRecognizeRoot::changeToNoticeTargetPosState
 0x0000007100478ca0,U,000728,_ZN5uking2ai21LastBossRecognizeRoot5calc_Ev
-0x0000007100478f78,U,000124,uking::ai::LastBossRecognizeRoot::getEnemyTargetOrPlayerPos
+0x0000007100478f78,U,000124,uking::ai::LastBossRecognizeRoot::getPlayerTargetPos
 0x0000007100478ff4,O,000004,_ZN5uking2ai21LastBossRecognizeRoot6leave_Ev
 0x0000007100478ff8,O,000220,_ZN5uking2ai21LastBossRecognizeRoot11loadParams_Ev
 0x00000071004790d4,U,000496,uking::ai::LastBossRecognizeRoot::changeToWarpMove
@@ -28510,7 +28510,7 @@ Address,Quality,Size,Name
 0x00000071004794e4,U,000012,uking::ai::LastBossRecognizeRoot::isWarpSuppressed
 0x00000071004794f0,O,000288,_ZNK5uking2ai21LastBossRecognizeRoot27checkDerivedRuntimeTypeInfoEPKN4sead15RuntimeTypeInfo9InterfaceE
 0x0000007100479610,O,000092,_ZNK5uking2ai21LastBossRecognizeRoot18getRuntimeTypeInfoEv
-0x000000710047966c,U,000124,uking::ai::LastBossRecognizeRoot::getTargetOrPlayerPos
+0x000000710047966c,U,000124,uking::ai::LastBossRecognizeRoot::getTargetPos
 0x00000071004796e8,U,000124,uking::ai::LastBossRoot::ctor
 0x0000007100479764,W,000060,_ZN5uking2ai12LastBossRoot5init_EPN4sead4HeapE
 0x00000071004797a0,W,000712,_ZN5uking2ai12LastBossRoot6enter_EPN4ksys3act2ai15InlineParamPackE
@@ -28941,7 +28941,7 @@ Address,Quality,Size,Name
 0x0000007100490a78,W,000084,_ZN5uking2ai22LynelDistanceLostCheck11loadParams_Ev
 0x0000007100490acc,O,000008,_ZNK5uking2ai22LynelDistanceLostCheck27checkDerivedRuntimeTypeInfoEPKN4sead15RuntimeTypeInfo9InterfaceE
 0x0000007100490ad4,O,000092,_ZNK5uking2ai22LynelDistanceLostCheck18getRuntimeTypeInfoEv
-0x0000007100490b30,U,000060,uking::ai::LynelDistanceLostCheck::isTargetLost
+0x0000007100490b30,U,000060,uking::ai::LynelDistanceLostCheck::isLosingTarget
 0x0000007100490b6c,O,000372,_ZN5uking2ai22LynelDistanceLostCheck33checkDerivedRuntimeTypeInfoStaticEPKN4sead15RuntimeTypeInfo9InterfaceE
 0x0000007100490ce0,O,000140,_ZNK4sead15RuntimeTypeInfo6DeriveIN5uking2ai17DistanceLostCheckEE9isDerivedEPKNS0_9InterfaceE
 0x0000007100490d6c,U,000064,uking::ai::LynelEscapeFromTarget::ctor
@@ -29003,7 +29003,7 @@ Address,Quality,Size,Name
 0x00000071004931c4,O,000220,_ZN5uking2ai18LynelNavMoveNoStop11loadParams_Ev
 0x00000071004932a0,O,000288,_ZNK5uking2ai18LynelNavMoveNoStop27checkDerivedRuntimeTypeInfoEPKN4sead15RuntimeTypeInfo9InterfaceE
 0x00000071004933c0,O,000092,_ZNK5uking2ai18LynelNavMoveNoStop18getRuntimeTypeInfoEv
-0x000000710049341c,U,000008,uking::ai::LynelNavMoveNoStop::canStop
+0x000000710049341c,U,000008,uking::ai::LynelNavMoveNoStop::ignoresObstacleAhead
 0x0000007100493424,U,000052,uking::ai::LynelNavMoveTarget::ctor
 0x0000007100493458,O,000004,_ZN5uking2ai18LynelNavMoveTargetD1Ev
 0x000000710049345c,O,000036,_ZN5uking2ai18LynelNavMoveTargetD0Ev
@@ -29016,7 +29016,7 @@ Address,Quality,Size,Name
 0x0000007100493d54,W,000108,_ZN5uking2ai18LynelNavMoveTarget11loadParams_Ev
 0x0000007100493dc0,O,000008,_ZNK5uking2ai18LynelNavMoveTarget27checkDerivedRuntimeTypeInfoEPKN4sead15RuntimeTypeInfo9InterfaceE
 0x0000007100493dc8,O,000092,_ZNK5uking2ai18LynelNavMoveTarget18getRuntimeTypeInfoEv
-0x0000007100493e24,U,000008,uking::ai::LynelNavMoveTarget::canStop
+0x0000007100493e24,U,000008,uking::ai::LynelNavMoveTarget::ignoresObstacleAhead
 0x0000007100493e2c,O,000372,_ZN5uking2ai18LynelNavMoveTarget33checkDerivedRuntimeTypeInfoStaticEPKN4sead15RuntimeTypeInfo9InterfaceE
 0x0000007100493fa0,O,000140,_ZNK4sead15RuntimeTypeInfo6DeriveIN5uking2ai18LynelNavMoveNoStopEE9isDerivedEPKNS0_9InterfaceE
 0x000000710049402c,U,000132,uking::ai::LynelNormal::ctor
@@ -29777,7 +29777,7 @@ Address,Quality,Size,Name
 0x00000071004b5514,O,000036,_ZN5uking2ai25NavMeshTurnAwayFromHitPosD0Ev
 0x00000071004b5538,O,000008,_ZN5uking2ai25NavMeshTurnAwayFromHitPos5init_EPN4sead4HeapE
 0x00000071004b5540,W,000372,_ZN5uking2ai25NavMeshTurnAwayFromHitPos6enter_EPN4ksys3act2ai15InlineParamPackE
-0x00000071004b56b4,U,001000,uking::ai::NavMeshTurnAwayFromHitPos::findClearTurnDir
+0x00000071004b56b4,U,001000,uking::ai::NavMeshTurnAwayFromHitPos::findClearPos
 0x00000071004b5a9c,U,000428,_ZN5uking2ai25NavMeshTurnAwayFromHitPos5calc_Ev
 0x00000071004b5c48,O,000004,_ZN5uking2ai25NavMeshTurnAwayFromHitPos6leave_Ev
 0x00000071004b5c4c,O,000248,_ZN5uking2ai25NavMeshTurnAwayFromHitPos11loadParams_Ev
@@ -29840,7 +29840,7 @@ Address,Quality,Size,Name
 0x00000071004b8f54,U,000552,uking::ai::NavMoveTarget::updateVibrateChecker
 0x00000071004b917c,U,000524,uking::ai::NavMoveTarget::isVibrateDetected
 0x00000071004b9388,U,000252,uking::ai::NavMoveTarget::isTargetWithinReach
-0x00000071004b9484,U,000268,uking::ai::NavMoveTarget::isTargetStillValid
+0x00000071004b9484,U,000268,uking::ai::NavMoveTarget::isTargetInSight
 0x00000071004b9590,U,000360,uking::ai::NavMoveTarget::trySetGoalToClosestNavMeshPos
 0x00000071004b96f8,U,000432,uking::ai::NavMoveTarget::changeToJumpChild
 0x00000071004b98a8,W,000184,_ZN5uking2ai13NavMoveTarget6leave_Ev
@@ -30069,7 +30069,7 @@ Address,Quality,Size,Name
 0x00000071004c6740,W,000624,_ZN5uking2ai16NPCConfrontEnemy6enter_EPN4ksys3act2ai15InlineParamPackE
 0x00000071004c69b0,U,000172,uking::ai::NPCConfrontEnemy::findLinkedNpcActor
 0x00000071004c6a5c,U,000620,uking::ai::NPCConfrontEnemy::changeToAlert
-0x00000071004c6cc8,U,000580,uking::ai::NPCConfrontEnemy::trackNoticedEnemiesMaxRank
+0x00000071004c6cc8,U,000580,uking::ai::NPCConfrontEnemy::addNewEnemyLinks
 0x00000071004c6f0c,U,000624,uking::ai::NPCConfrontEnemy::findNearestEnemyThreat
 0x00000071004c717c,U,000320,uking::ai::NPCConfrontEnemy::changeToBattle
 0x00000071004c72bc,U,004116,_ZN5uking2ai16NPCConfrontEnemy5calc_Ev
@@ -30190,7 +30190,7 @@ Address,Quality,Size,Name
 0x00000071004d426c,O,000128,_ZN5uking2ai7NPCMove11loadParams_Ev
 0x00000071004d42ec,U,000372,_ZN5uking2ai7NPCMove14handleMessage_ERKN4ksys7MessageE
 0x00000071004d4460,U,000080,_ZN5uking2ai7NPCMove10handleAck_ERKN4ksys10MessageAckE
-0x00000071004d44b0,U,000384,uking::ai::NPCMove::setAwarenessMode
+0x00000071004d44b0,U,000384,uking::ai::NPCMove::setReactionType
 0x00000071004d4630,U,001384,uking::ai::NPCMove::calcGetUpDirectionAngle
 0x00000071004d4b98,U,000268,uking::ai::NPCMove::updateNearDoorFlagAndFindDoorToOpen
 0x00000071004d4ca4,U,000324,uking::ai::NPCMove::changeToWander
@@ -30296,7 +30296,7 @@ Address,Quality,Size,Name
 0x00000071004dd4e8,W,000364,_ZN5uking2ai10NPCRunaway6enter_EPN4ksys3act2ai15InlineParamPackE
 0x00000071004dd654,U,000172,uking::ai::NPCRunaway::findLinkedNpcActor
 0x00000071004dd700,U,000268,uking::ai::NPCRunaway::changeToStandby
-0x00000071004dd80c,U,000588,uking::ai::NPCRunaway::trackNoticedEnemiesMaxRank
+0x00000071004dd80c,U,000588,uking::ai::NPCRunaway::addNewEnemyLinks
 0x00000071004dda58,U,003872,_ZN5uking2ai10NPCRunaway5calc_Ev
 0x00000071004de978,U,000252,uking::ai::NPCRunaway::findEnemyThreat
 0x00000071004dea74,U,000300,uking::ai::NPCRunaway::changeToFleeChild
@@ -30318,7 +30318,7 @@ Address,Quality,Size,Name
 0x00000071004df760,W,000040,_ZN5uking2ai15NPCScheduleMove6leave_Ev
 0x00000071004df788,O,000004,_ZN5uking2ai15NPCScheduleMove11loadParams_Ev
 0x00000071004df78c,U,000096,uking::ai::NPCScheduleMove::setEmotionASKeyStrings
-0x00000071004df7ec,U,000396,uking::ai::NPCScheduleMove::setAwarenessMode
+0x00000071004df7ec,U,000396,uking::ai::NPCScheduleMove::setReactionType
 0x00000071004df978,U,000148,uking::ai::NPCScheduleMove::setPostureASKeyString
 0x00000071004dfa0c,U,000132,uking::ai::NPCScheduleMove::changeStandingOrCrouchingForm
 0x00000071004dfa90,U,000268,uking::ai::NPCScheduleMove::findDoorWithinOpenDistance
@@ -30585,7 +30585,7 @@ Address,Quality,Size,Name
 0x00000071004ef5f8,W,000120,_ZN5uking2ai23OctarockServiceHideWait6enter_EPN4ksys3act2ai15InlineParamPackE
 0x00000071004ef670,U,000228,uking::ai::OctarockServiceHideWait::changeToStandby
 0x00000071004ef754,U,000916,_ZN5uking2ai23OctarockServiceHideWait5calc_Ev
-0x00000071004efae8,U,000636,uking::ai::OctarockServiceHideWait::getTargetAwarenessPos
+0x00000071004efae8,U,000636,uking::ai::OctarockServiceHideWait::findAwarenessSourcePos
 0x00000071004efd64,W,000180,_ZN5uking2ai23OctarockServiceHideWait6leave_Ev
 0x00000071004efe18,O,000212,_ZN5uking2ai23OctarockServiceHideWait11loadParams_Ev
 0x00000071004efeec,O,000288,_ZNK5uking2ai23OctarockServiceHideWait27checkDerivedRuntimeTypeInfoEPKN4sead15RuntimeTypeInfo9InterfaceE
@@ -30715,7 +30715,7 @@ Address,Quality,Size,Name
 0x00000071004f4020,W,000052,_ZN5uking2ai11OutOfScreen6enter_EPN4ksys3act2ai15InlineParamPackE
 0x00000071004f4054,U,000212,uking::ai::OutOfScreen::changeToMove
 0x00000071004f4128,U,000328,_ZN5uking2ai11OutOfScreen5calc_Ev
-0x00000071004f4270,U,000564,uking::ai::OutOfScreen::findPosOutsideCameraView
+0x00000071004f4270,U,000564,uking::ai::OutOfScreen::calcTargetPos
 0x00000071004f44a4,W,000024,_ZN5uking2ai11OutOfScreen6leave_Ev
 0x00000071004f44bc,O,000128,_ZN5uking2ai11OutOfScreen11loadParams_Ev
 0x00000071004f453c,O,000288,_ZNK5uking2ai11OutOfScreen27checkDerivedRuntimeTypeInfoEPKN4sead15RuntimeTypeInfo9InterfaceE
@@ -31173,7 +31173,7 @@ Address,Quality,Size,Name
 0x00000071005079ac,O,000008,_ZNK5uking2ai24PriestBossActorEnemyRoot27checkDerivedRuntimeTypeInfoEPKN4sead15RuntimeTypeInfo9InterfaceE
 0x00000071005079b4,O,000092,_ZNK5uking2ai24PriestBossActorEnemyRoot18getRuntimeTypeInfoEv
 0x0000007100507a10,U,000008,uking::ai::PriestBossActorEnemyRoot::shouldSkipPhaseStart
-0x0000007100507a18,U,000008,uking::ai::PriestBossActorEnemyRoot::isPhaseEndForced
+0x0000007100507a18,U,000008,uking::ai::PriestBossActorEnemyRoot::shouldSkipPhaseEnd
 0x0000007100507a20,U,000008,uking::ai::PriestBossActorEnemyRoot::shouldUpdateSupportBonesEnabled
 0x0000007100507a28,U,000052,uking::ai::MessageSenderPriestBossPhaseEndState::dtorDelete
 0x0000007100507a5c,U,000008,uking::ai::MessageSenderPriestBossPhaseEndState::getUserData
@@ -31202,8 +31202,8 @@ Address,Quality,Size,Name
 0x000000710050844c,U,000012,uking::ai::PriestBossActorGiantRoot::getWaitWeight
 0x0000007100508458,U,000008,uking::ai::PriestBossActorGiantRoot::getTeleportWeight
 0x0000007100508460,U,000232,uking::ai::PriestBossActorGiantRoot::getIronBallThrowWeight
-0x0000007100508548,U,000288,uking::ai::PriestBossActorGiantRoot::getBigEarthEscapeWeight
-0x0000007100508668,U,000392,uking::ai::PriestBossActorGiantRoot::canReachTargetOnNavMesh
+0x0000007100508548,U,000288,uking::ai::PriestBossActorGiantRoot::getBigEarthReleaseWeight
+0x0000007100508668,U,000392,uking::ai::PriestBossActorGiantRoot::hasNavMeshLineOfSightToTarget
 0x00000071005087f0,U,000232,uking::ai::PriestBossActorGiantRoot::getEyeBeamWeight
 0x00000071005088d8,U,000008,uking::ai::PriestBossActorGiantRoot::getCloneThrowWeight
 0x00000071005088e0,U,000268,uking::ai::PriestBossActorGiantRoot::getTerrainRotateWeight
@@ -31254,7 +31254,7 @@ Address,Quality,Size,Name
 0x000000710050bb0c,U,000180,uking::ai::PriestBossActorNormalMode::startInitialAction
 0x000000710050bbc0,U,000524,uking::ai::PriestBossActorNormalMode::startActionForSecondPhase
 0x000000710050bdcc,U,000204,uking::ai::PriestBossActorNormalMode::startActionForFourthPhase
-0x000000710050be98,U,000364,uking::ai::PriestBossActorNormalMode::updateAttackSelection
+0x000000710050be98,U,000364,uking::ai::PriestBossActorNormalMode::updateWait
 0x000000710050c004,U,000432,uking::ai::PriestBossActorNormalMode::updateMoveTeleportOrBackOff
 0x000000710050c1b4,W,002332,_ZN5uking2ai25PriestBossActorNormalMode5init_EPN4sead4HeapE
 0x000000710050cad0,W,000108,_ZN5uking2ai25PriestBossActorNormalMode6enter_EPN4ksys3act2ai15InlineParamPackE
@@ -31532,7 +31532,7 @@ Address,Quality,Size,Name
 0x00000071005175a4,O,000036,_ZN5uking2ai24PriestBossFastWarpAttackD0Ev
 0x00000071005175c8,U,000472,uking::ai::PriestBossFastWarpAttack::updateMoveDstPos
 0x00000071005177a0,U,000228,uking::ai::PriestBossFastWarpAttack::changeToMoveStart
-0x0000007100517884,U,000340,uking::ai::PriestBossFastWarpAttack::changeToSlowMove
+0x0000007100517884,U,000340,uking::ai::PriestBossFastWarpAttack::changeToSlowTimeMove
 0x00000071005179d8,U,000008,uking::ai::PriestBossFastWarpAttack::shouldStartMove
 0x00000071005179e0,O,000004,_ZN5uking2ai24PriestBossFastWarpAttack5init_EPN4sead4HeapE
 0x00000071005179e4,W,000136,_ZN5uking2ai24PriestBossFastWarpAttack6enter_EPN4ksys3act2ai15InlineParamPackE
@@ -31584,7 +31584,7 @@ Address,Quality,Size,Name
 0x00000071005190c0,U,000212,uking::ai::PriestBossGiantDownSeq::ctor
 0x0000007100519194,W,000100,_ZN5uking2ai22PriestBossGiantDownSeqD1Ev
 0x00000071005191f8,W,000108,_ZN5uking2ai22PriestBossGiantDownSeqD0Ev
-0x0000007100519264,U,000192,uking::ai::PriestBossGiantDownSeq::replyRoomRotateDone
+0x0000007100519264,U,000192,uking::ai::PriestBossGiantDownSeq::notifyRoomRotateReset
 0x0000007100519324,O,000004,_ZN5uking2ai22PriestBossGiantDownSeq5init_EPN4sead4HeapE
 0x0000007100519328,W,000484,_ZN5uking2ai22PriestBossGiantDownSeq6enter_EPN4ksys3act2ai15InlineParamPackE
 0x000000710051950c,U,000592,_ZN5uking2ai22PriestBossGiantDownSeq5calc_Ev
@@ -31610,7 +31610,7 @@ Address,Quality,Size,Name
 0x000000710051a978,U,000180,uking::ai::PriestBossGiantEnemyRoot::updatePhaseStart
 0x000000710051aa2c,U,000116,uking::ai::PriestBossGiantEnemyRoot::updatePhaseEnd
 0x000000710051aaa0,U,000124,uking::ai::PriestBossGiantEnemyRoot::shouldSkipPhaseStart
-0x000000710051ab1c,U,000052,uking::ai::PriestBossGiantEnemyRoot::isPhaseEndForced
+0x000000710051ab1c,U,000052,uking::ai::PriestBossGiantEnemyRoot::shouldSkipPhaseEnd
 0x000000710051ab50,U,000112,uking::ai::PriestBossGiantEnemyRoot::updateLockOnAttClient
 0x000000710051abc0,W,000060,_ZN5uking2ai24PriestBossGiantEnemyRoot5init_EPN4sead4HeapE
 0x000000710051abfc,W,000316,_ZN5uking2ai24PriestBossGiantEnemyRoot6enter_EPN4ksys3act2ai15InlineParamPackE
@@ -32052,7 +32052,7 @@ Address,Quality,Size,Name
 0x000000710052ecec,U,000572,uking::ai::PriestBossShadowCloneThrow::throwNextClone
 0x000000710052ef28,U,000440,uking::ai::PriestBossShadowCloneThrow::areAllClonesInactive
 0x000000710052f0e0,U,000044,uking::ai::PriestBossShadowCloneThrow::isThrowASEventTriggered
-0x000000710052f10c,U,000380,uking::ai::PriestBossShadowCloneThrow::calcThrowPos
+0x000000710052f10c,U,000380,uking::ai::PriestBossShadowCloneThrow::calcClonePos
 0x000000710052f288,U,000576,uking::ai::PriestBossShadowCloneThrow::updateUnthrownClonePositions
 0x000000710052f4c8,O,000288,_ZNK5uking2ai26PriestBossShadowCloneThrow27checkDerivedRuntimeTypeInfoEPKN4sead15RuntimeTypeInfo9InterfaceE
 0x000000710052f5e8,O,000092,_ZNK5uking2ai26PriestBossShadowCloneThrow18getRuntimeTypeInfoEv
@@ -32687,7 +32687,7 @@ Address,Quality,Size,Name
 0x0000007100547438,W,000172,_ZN5uking2ai28RemainsWaterBulletController6enter_EPN4ksys3act2ai15InlineParamPackE
 0x00000071005474e4,U,000696,uking::ai::RemainsWaterBulletController::updatePlayerState
 0x000000710054779c,U,000300,uking::ai::RemainsWaterBulletController::startChanceTime
-0x00000071005478c8,U,000296,uking::ai::RemainsWaterBulletController::endChanceTime
+0x00000071005478c8,U,000296,uking::ai::RemainsWaterBulletController::changeToPreFireStandby
 0x00000071005479f0,U,000816,_ZN5uking2ai28RemainsWaterBulletController5calc_Ev
 0x0000007100547d20,U,000724,uking::ai::RemainsWaterBulletController::requestDeleteBullets
 0x0000007100547ff4,U,000556,uking::ai::RemainsWaterBulletController::requestCreateBullets
@@ -32983,7 +32983,7 @@ Address,Quality,Size,Name
 0x000000710055626c,W,000064,_ZN5uking2ai17SandfallWithSoundD1Ev
 0x00000071005562ac,W,000072,_ZN5uking2ai17SandfallWithSoundD0Ev
 0x00000071005562f4,W,000124,_ZN5uking2ai17SandfallWithSound5init_EPN4sead4HeapE
-0x0000007100556370,U,000212,uking::ai::SandfallWithSound::updateSoundPosOnTerrain
+0x0000007100556370,U,000212,uking::ai::SandfallWithSound::updateSoundPositions
 0x0000007100556444,O,000004,_ZN5uking2ai17SandfallWithSound6enter_EPN4ksys3act2ai15InlineParamPackE
 0x0000007100556448,U,000036,_ZN5uking2ai17SandfallWithSound5calc_Ev
 0x000000710055646c,U,000360,uking::ai::SandfallWithSound::updateSandfallAndBasinSounds
@@ -33042,7 +33042,7 @@ Address,Quality,Size,Name
 0x0000007100558ab8,U,001028,_ZN5uking2ai24SandwormCircleMoveTarget5calc_Ev
 0x0000007100558ebc,U,000468,uking::ai::SandwormCircleMoveTarget::updateCircleRadius
 0x0000007100559090,U,001036,uking::ai::SandwormCircleMoveTarget::updateCircleAngle
-0x000000710055949c,U,000956,uking::ai::SandwormCircleMoveTarget::calcCircleTargetPos
+0x000000710055949c,U,000956,uking::ai::SandwormCircleMoveTarget::calcMoveAwayTargetPos
 0x0000007100559858,O,000004,_ZN5uking2ai24SandwormCircleMoveTarget6leave_Ev
 0x000000710055985c,O,000248,_ZN5uking2ai24SandwormCircleMoveTarget11loadParams_Ev
 0x0000007100559954,U,000728,uking::ai::SandwormCircleMoveTarget::chooseCircleDirection
@@ -33775,7 +33775,7 @@ Address,Quality,Size,Name
 0x0000007100571730,U,000204,uking::ai::SiteBossArrowRainAttack::changeToChildDeviceShoot
 0x00000071005717fc,U,000004,uking::ai::SiteBossArrowRainAttack::changeToShootArrow
 0x0000007100571800,U,000180,uking::ai::SiteBossArrowRainAttack::onAllArrowsShotMaybe
-0x00000071005718b4,U,000004,uking::ai::SiteBossArrowRainAttack::canContinueShooting
+0x00000071005718b4,U,000004,uking::ai::SiteBossArrowRainAttack::canFinishShot
 0x00000071005718b8,U,000048,uking::ai::SiteBossArrowRainAttack::getTargetPos
 0x00000071005718e8,U,000004,uking::ai::SiteBossArrowRainAttack::isAllArrowsShot
 0x00000071005718ec,O,000132,_ZNK5uking2ai23SiteBossArrowRainAttack27checkDerivedRuntimeTypeInfoEPKN4sead15RuntimeTypeInfo9InterfaceE
@@ -34012,7 +34012,7 @@ Address,Quality,Size,Name
 0x000000710057f42c,U,000008,_ZNK5uking2ai28SiteBossShootNormalArrowRoot12isChangeableEv
 0x000000710057f434,U,000008,uking::ai::SiteBossPierceBulletAttack::isHoldTimeOver
 0x000000710057f43c,U,000004,uking::ai::SiteBossShootNormalArrowRoot::onAllArrowsShot
-0x000000710057f440,U,000008,uking::ai::SiteBossShootNormalArrowRoot::canContinueShooting
+0x000000710057f440,U,000008,uking::ai::SiteBossShootNormalArrowRoot::canFinishShot
 0x000000710057f448,O,000372,_ZN5uking2ai26SiteBossPierceBulletAttack33checkDerivedRuntimeTypeInfoStaticEPKN4sead15RuntimeTypeInfo9InterfaceE
 0x000000710057f5bc,U,000052,uking::ai::SiteBossReaction::ctor
 0x000000710057f5f0,W,000020,_ZN5uking2ai16SiteBossReactionD1Ev
@@ -34063,9 +34063,9 @@ Address,Quality,Size,Name
 0x0000007100582aa0,U,000384,uking::ai::SiteBossReflectArrowRoot::changeToShootArrow
 0x0000007100582c20,U,000564,uking::ai::SiteBossReflectArrowRoot::selectTargetChildDeviceAndGetPos
 0x0000007100582e54,U,000060,uking::ai::SiteBossReflectArrowRoot::getTargetPos
-0x0000007100582e90,U,000100,uking::ai::SiteBossReflectArrowRoot::getShootTargetPos
+0x0000007100582e90,U,000100,uking::ai::SiteBossReflectArrowRoot::getKeepDistanceTargetPos
 0x0000007100582ef4,U,000056,uking::ai::SiteBossReflectArrowRoot::isAllArrowsShot
-0x0000007100582f2c,U,000008,uking::ai::SiteBossReflectArrowRoot::canContinueShooting
+0x0000007100582f2c,U,000008,uking::ai::SiteBossReflectArrowRoot::canFinishShot
 0x0000007100582f34,U,000012,uking::ai::SiteBossReflectArrowRoot::m51
 0x0000007100582f40,U,000172,_ZN5uking2ai24SiteBossReflectArrowRoot14handleMessage_ERKN4ksys7MessageE
 0x0000007100582fec,O,000008,_ZNK5uking2ai24SiteBossReflectArrowRoot27checkDerivedRuntimeTypeInfoEPKN4sead15RuntimeTypeInfo9InterfaceE
@@ -34124,7 +34124,7 @@ Address,Quality,Size,Name
 0x0000007100588218,U,000024,uking::ai::SiteBossShootNormalArrowRoot::isAllArrowsShot
 0x0000007100588230,U,000012,uking::ai::SiteBossShootNormalArrowRoot::m51
 0x000000710058823c,U,004920,uking::ai::SiteBossShootNormalArrowRoot::updateArmAimRotations
-0x0000007100589574,U,000012,uking::ai::SiteBossShootNormalArrowRoot::getShootTargetPos
+0x0000007100589574,U,000012,uking::ai::SiteBossShootNormalArrowRoot::getKeepDistanceTargetPos
 0x0000007100589580,O,000288,_ZNK5uking2ai28SiteBossShootNormalArrowRoot27checkDerivedRuntimeTypeInfoEPKN4sead15RuntimeTypeInfo9InterfaceE
 0x00000071005896a0,O,000092,_ZNK5uking2ai28SiteBossShootNormalArrowRoot18getRuntimeTypeInfoEv
 0x00000071005896fc,U,000024,uking::ai::SiteBossShootNormalArrowRoot::isHoldTimeOver
@@ -34216,7 +34216,7 @@ Address,Quality,Size,Name
 0x000000710059388c,U,001112,uking::ai::SiteBossSwordApproachRoot::clampMoveTargetBySphereCast
 0x0000007100593ce4,U,000016,uking::ai::SiteBossSwordApproachRoot::changeToMoveStart
 0x0000007100593cf4,U,000552,uking::ai::SiteBossSwordApproachRoot::changeToMove
-0x0000007100593f1c,U,000472,uking::ai::SiteBossSwordApproachRoot::changeToSlowMove
+0x0000007100593f1c,U,000472,uking::ai::SiteBossSwordApproachRoot::changeToSlowTimeMove
 0x00000071005940f4,U,000080,uking::ai::SiteBossSwordApproachRoot::shouldStartMove
 0x0000007100594144,U,000176,_ZNK5uking2ai25SiteBossSwordApproachRoot10isFinishedEv
 0x00000071005941f4,U,000176,_ZNK5uking2ai25SiteBossSwordApproachRoot8isFailedEv
@@ -34231,7 +34231,7 @@ Address,Quality,Size,Name
 0x0000007100594d78,W,001124,_ZN5uking2ai23SiteBossSwordAttackRoot6enter_EPN4ksys3act2ai15InlineParamPackE
 0x00000071005951dc,U,001016,uking::ai::SiteBossSwordAttackRoot::selectAttack
 0x00000071005955d4,U,000404,uking::ai::SiteBossSwordAttackRoot::changeToRangedAttack
-0x0000007100595768,U,000160,uking::ai::SiteBossSwordAttackRoot::changeToShieldThrustAtTargetOrPlayer
+0x0000007100595768,U,000160,uking::ai::SiteBossSwordAttackRoot::changeToShieldThrustAtPlayer
 0x0000007100595808,U,000644,uking::ai::SiteBossSwordAttackRoot::changeToMeleeAttackByHp
 0x0000007100595a8c,U,001760,_ZN5uking2ai23SiteBossSwordAttackRoot5calc_Ev
 0x000000710059616c,U,000252,uking::ai::SiteBossSwordAttackRoot::createMissingElectricBallParts
@@ -34450,7 +34450,7 @@ Address,Quality,Size,Name
 0x000000710059e654,W,000316,_ZN5uking2ai19StalEnemyNoHeadWait6enter_EPN4ksys3act2ai15InlineParamPackE
 0x000000710059e790,U,000288,uking::ai::StalEnemyNoHeadWait::changeToSurvivorPresent
 0x000000710059e8b0,U,001216,_ZN5uking2ai19StalEnemyNoHeadWait5calc_Ev
-0x000000710059ed70,U,000252,uking::ai::StalEnemyNoHeadWait::updateSurvivorPresentChild
+0x000000710059ed70,U,000252,uking::ai::StalEnemyNoHeadWait::updateRebootTimer
 0x000000710059ee6c,O,000004,_ZN5uking2ai19StalEnemyNoHeadWait6leave_Ev
 0x000000710059ee70,O,000276,_ZN5uking2ai19StalEnemyNoHeadWait11loadParams_Ev
 0x000000710059ef84,O,000288,_ZNK5uking2ai19StalEnemyNoHeadWait27checkDerivedRuntimeTypeInfoEPKN4sead15RuntimeTypeInfo9InterfaceE
@@ -34650,7 +34650,7 @@ Address,Quality,Size,Name
 0x00000071005a9890,U,000008,_ZNK5uking2ai5Stole12isChangeableEv
 0x00000071005a9898,U,000004,uking::ai::Stole::m34
 0x00000071005a989c,U,000088,uking::ai::StoneBall_BRoot::ctor
-0x00000071005a98f4,U,000576,uking::ai::StoneBall_BRoot::scaleKnockbackByAttackType
+0x00000071005a98f4,U,000576,uking::ai::StoneBall_BRoot::modifyHitImpulse
 0x00000071005a9b34,O,000004,_ZN5uking2ai15StoneBall_BRootD1Ev
 0x00000071005a9b38,O,000036,_ZN5uking2ai15StoneBall_BRootD0Ev
 0x00000071005a9b5c,W,000176,_ZN5uking2ai15StoneBall_BRoot5init_EPN4sead4HeapE
@@ -36221,7 +36221,7 @@ Address,Quality,Size,Name
 0x00000071005dc4f4,U,000044,uking::ai::isCarriedStatePutMaybe
 0x00000071005dc520,U,000044,uking::ai::isCarriedStateThrowMaybe
 0x00000071005dc54c,U,000048,uking::ai::getCarriedThrowVelocityMaybe
-0x00000071005dc57c,U,000048,uking::ai::getCarriedMtx
+0x00000071005dc57c,U,000048,uking::ai::getCarriedRelativeMtx
 0x00000071005dc5ac,U,000048,uking::ai::getCarriedBoneName
 0x00000071005dc5dc,U,000040,uking::ai::resetCarriedState
 0x00000071005dc604,U,000060,uking::ai::setCarriedActorHolder
@@ -36258,7 +36258,7 @@ Address,Quality,Size,Name
 0x00000071005df024,U,000588,uking::ai::isGrabTargetUngrabbable
 0x00000071005df270,U,000628,uking::ai::calcAnchorOffsetTargetPos
 0x00000071005df4e4,U,000392,uking::ai::calcFixedAngleLaunchVelocity
-0x00000071005df66c,U,000436,uking::ai::calcJumpVelocityToPos
+0x00000071005df66c,U,000436,uking::ai::calcJumpHorizontalVelocity
 0x00000071005df820,U,000704,uking::ai::calcFloatVerticalSpeed
 0x00000071005dfae0,U,000260,uking::ai::setupAndWakeCreatedActor
 0x00000071005dfbe4,U,000604,uking::ai::canBackSwiftAttack
@@ -36273,7 +36273,7 @@ Address,Quality,Size,Name
 0x00000071005e0420,U,000244,uking::ai::handleGetItemMessage
 0x00000071005e0514,U,000308,uking::ai::isOnlySoftGroundAlongYaw
 0x00000071005e0648,U,000320,uking::ai::isOnlySoftGroundAlongDir
-0x00000071005e0788,U,000380,uking::ai::findFlatGroundOfMaterialBelow
+0x00000071005e0788,U,000380,uking::ai::findSoilOrSandBelow
 0x00000071005e0904,U,000424,uking::ai::isTargetStandingAboveEnemy
 0x00000071005e0aac,U,000516,uking::ai::isTargetPlayerAimingAtEnemyMaybe
 0x00000071005e0cb0,U,000696,uking::ai::isTargetPlayerAimingAt
@@ -36908,7 +36908,7 @@ Address,Quality,Size,Name
 0x00000071005f8970,U,000008,uking::ai::WithoutWeaponArrow::getAtAttr
 0x00000071005f8978,U,000304,uking::ai::WithoutWeaponArrow::processAttackInfoHits
 0x00000071005f8aa8,U,000080,uking::ai::WithoutWeaponArrow::explode
-0x00000071005f8af8,U,000256,uking::ai::WithoutWeaponArrow::onHit
+0x00000071005f8af8,U,000256,uking::ai::WithoutWeaponArrow::stick
 0x00000071005f8bf8,U,000048,uking::ai::WithoutWeaponArrow::shouldExplode
 0x00000071005f8c28,U,000008,uking::ai::WithoutWeaponArrow::shouldStick
 0x00000071005f8c30,U,000028,uking::ai::WithoutWeaponArrow::deleteOrSleep
@@ -47366,7 +47366,7 @@ Address,Quality,Size,Name
 0x0000007100750740,U,000280,uking::action::CameraChase::ctor
 0x0000007100750858,U,001752,uking::action::CameraChase::enterImpl_
 0x0000007100750f30,U,000284,uking::action::CameraChase::updateClampedParams
-0x000000710075104c,U,000580,uking::action::CameraChase::resetCameraHistoryToRadius
+0x000000710075104c,U,000580,uking::action::CameraChase::resetCameraStates
 0x0000007100751290,U,000732,uking::action::CameraChase::initAtMoveOffset
 0x000000710075156c,U,000240,uking::action::CameraChase::updateConnectRate
 0x000000710075165c,U,000180,uking::action::CameraChase::initOrbitByMode
@@ -47751,14 +47751,14 @@ Address,Quality,Size,Name
 0x0000007100767f64,W,000052,_ZN5uking6action21CameraEventPolarCoordD0Ev
 0x0000007100767f98,U,000004,uking::action::CameraEventPolarCoord::initParams
 0x0000007100767f9c,U,000008,uking::action::CameraEventPolarCoord::canStart
-0x0000007100767fa4,U,000004,uking::action::CameraEventPolarCoord::updateTargetActors
+0x0000007100767fa4,U,000004,uking::action::CameraEventPolarCoord::updateTargetActorMtxs
 0x0000007100767fa8,U,000004,uking::action::CameraEventPolarCoord::applyReviseModeMaybe
-0x0000007100767fac,U,000008,uking::action::CameraEventPolarCoord::getLatitude
-0x0000007100767fb4,U,000008,uking::action::CameraEventPolarCoord::getLongitude
-0x0000007100767fbc,U,000008,uking::action::CameraEventPolarCoord::getRadius
-0x0000007100767fc4,U,000012,uking::action::CameraEventPolarCoord::getFovy
-0x0000007100767fd0,U,000004,uking::action::CameraEventPolarCoord::getAtPos
-0x0000007100767fd4,U,000004,uking::action::CameraEventPolarCoord::calcActorDir
+0x0000007100767fac,U,000008,uking::action::CameraEventPolarCoord::getGoalLatitude
+0x0000007100767fb4,U,000008,uking::action::CameraEventPolarCoord::getGoalLongitude
+0x0000007100767fbc,U,000008,uking::action::CameraEventPolarCoord::getGoalRadius
+0x0000007100767fc4,U,000012,uking::action::CameraEventPolarCoord::getGoalFovy
+0x0000007100767fd0,U,000004,uking::action::CameraEventPolarCoord::getGoalAtPos
+0x0000007100767fd4,U,000004,uking::action::CameraEventPolarCoord::calcActorPolarCoord
 0x0000007100767fd8,U,000008,uking::action::CameraEventPolarCoord::isInstant
 0x0000007100767fe0,U,000008,uking::action::CameraEventPolarCoord::getRemainingRate
 0x0000007100767fe8,U,000024,uking::action::CameraEventPolarCoord::dtor
@@ -47767,8 +47767,8 @@ Address,Quality,Size,Name
 0x00000071007680e0,U,000212,uking::action::CameraEventPolarCoordPlayer::initParams
 0x00000071007681b4,U,000084,uking::action::CameraEventPolarCoordPlayer::canStart
 0x0000007100768208,U,000336,uking::action::CameraEventPolarCoordPlayer::updateTargetLinks
-0x0000007100768358,U,000056,uking::action::CameraEventPolarCoordPlayer::updateTargetActors
-0x0000007100768390,U,000164,uking::action::CameraEventPolarCoordPlayer::calcActorDir
+0x0000007100768358,U,000056,uking::action::CameraEventPolarCoordPlayer::updateTargetActorMtxs
+0x0000007100768390,U,000164,uking::action::CameraEventPolarCoordPlayer::calcActorPolarCoord
 0x0000007100768434,U,000064,uking::action::CameraEventPolarCoordPlayer::getIgnoreCollisionActorLink
 0x0000007100768474,U,000332,uking::action::CameraEventPolarCoordPlayer::resolveTargetLink
 0x00000071007685c0,U,000232,uking::action::CameraEventPolarCoordPlayer::updateTargetActorMtx
@@ -47793,13 +47793,13 @@ Address,Quality,Size,Name
 0x0000007100768d08,U,000144,uking::action::CameraEventPolarCoordPlayerRel::ctor
 0x0000007100768d98,U,000808,uking::action::CameraEventPolarCoordPlayerRel::loadEventParamsImpl_
 0x00000071007690c0,U,000276,uking::action::CameraEventPolarCoordPlayerRel::initParams
-0x00000071007691d4,U,000040,uking::action::CameraEventPolarCoordPlayerRel::updateTargetActors
+0x00000071007691d4,U,000040,uking::action::CameraEventPolarCoordPlayerRel::updateTargetActorMtxs
 0x00000071007691fc,U,000088,uking::action::CameraEventPolarCoordPlayerRel::applyReviseModeMaybe
-0x0000007100769254,U,000012,uking::action::CameraEventPolarCoordPlayerRel::getLatitude
-0x0000007100769260,U,000116,uking::action::CameraEventPolarCoordPlayerRel::getLongitude
-0x00000071007692d4,U,000012,uking::action::CameraEventPolarCoordPlayerRel::getRadius
-0x00000071007692e0,U,000076,uking::action::CameraEventPolarCoordPlayerRel::getFovy
-0x000000710076932c,U,000416,uking::action::CameraEventPolarCoordPlayerRel::getAtPos
+0x0000007100769254,U,000012,uking::action::CameraEventPolarCoordPlayerRel::getGoalLatitude
+0x0000007100769260,U,000116,uking::action::CameraEventPolarCoordPlayerRel::getGoalLongitude
+0x00000071007692d4,U,000012,uking::action::CameraEventPolarCoordPlayerRel::getGoalRadius
+0x00000071007692e0,U,000076,uking::action::CameraEventPolarCoordPlayerRel::getGoalFovy
+0x000000710076932c,U,000416,uking::action::CameraEventPolarCoordPlayerRel::getGoalAtPos
 0x00000071007694cc,U,000028,uking::action::CameraEventPolarCoordPlayerRel::getFirstActorPos
 0x00000071007694e8,U,000028,uking::action::CameraEventPolarCoordPlayerRel::getSecondActorPos
 0x0000007100769504,U,000020,uking::action::CameraEventPolarCoordPlayerRel::isInstant
@@ -47964,7 +47964,7 @@ Address,Quality,Size,Name
 0x000000710077154c,U,000312,uking::action::CameraHorse::calcLngFromHorseFacing
 0x0000007100771684,U,000212,uking::action::CameraHorse::calcCameraLngWithStickRotation
 0x0000007100771758,U,000620,uking::action::CameraHorse::calcHorseLngFromLinkedActor
-0x00000071007719c4,U,000464,uking::action::CameraHorse::rayCastGroundFromHorseTarget
+0x00000071007719c4,U,000464,uking::action::CameraHorse::rayCastToTargetOffset
 0x0000007100771b94,U,000156,
 0x0000007100771c30,U,000376,uking::action::CameraHorse::calcSideOffset
 0x0000007100771da8,U,000300,uking::action::CameraHorse::calcOffsetY
@@ -48031,7 +48031,7 @@ Address,Quality,Size,Name
 0x00000071007744a8,U,001092,uking::action::CameraLockOnAimingAt::updateSmoothedLockOnCameraOffset
 0x00000071007748ec,U,000268,uking::action::CameraLockOnAimingAt::updateRiddenActorOrPlayerPos
 0x00000071007749f8,U,000252,
-0x0000007100774af4,U,000448,uking::action::CameraLockOnAimingAt::calcAtPos
+0x0000007100774af4,U,000448,uking::action::CameraLockOnAimingAt::calcTargetAtPos
 0x0000007100774cb4,U,000312,
 0x0000007100774dec,U,000532,uking::action::CameraLockOnAimingAt::updateInputAnglesFromStickAndGyro
 0x0000007100775000,U,000464,uking::action::CameraLockOnAimingAt::initFromCurrentCamera
@@ -48085,7 +48085,7 @@ Address,Quality,Size,Name
 0x0000007100776b40,U,000220,uking::action::CameraMotorcycle::enterImpl_
 0x0000007100776c1c,U,002232,uking::action::CameraMotorcycle::calcImpl_
 0x00000071007774d4,U,000432,uking::action::CameraMotorcycle::updateSpeedRate
-0x0000007100777684,U,000396,uking::action::CameraMotorcycle::resetMotorcycleAndCameraMtx
+0x0000007100777684,U,000396,uking::action::CameraMotorcycle::resetMatrices
 0x0000007100777810,U,000352,
 0x0000007100777970,U,000844,uking::action::CameraMotorcycle::updateSpringSoftRate
 0x0000007100777cbc,U,004552,uking::action::CameraMotorcycle::updateSmoothedMotorcycleAndFollowMtx
@@ -48113,14 +48113,14 @@ Address,Quality,Size,Name
 0x000000710077b570,U,000620,uking::action::CameraMotorcycleLockOnEmpty::enterImpl_
 0x000000710077b7dc,U,000256,uking::action::CameraMotorcycleLockOnEmpty::updateSpeedRate
 0x000000710077b8dc,U,001212,uking::action::CameraMotorcycleLockOnEmpty::calcImpl_
-0x000000710077bd98,U,000320,uking::action::CameraMotorcycleLockOnEmpty::resetMotorcycleMtx
+0x000000710077bd98,U,000320,uking::action::CameraMotorcycleLockOnEmpty::resetSmoothedMotorcycleMtx
 0x000000710077bed8,U,002252,uking::action::CameraMotorcycleLockOnEmpty::updateSmoothedMotorcycleMtx
 0x000000710077c7a4,U,000260,uking::action::CameraMotorcycleLockOnEmpty::updateTargetCameraParams
 0x000000710077c8a8,U,000356,uking::action::CameraMotorcycleLockOnEmpty::initInterpolationFromCurrentCamera
 0x000000710077ca0c,U,000604,uking::action::CameraMotorcycleLockOnEmpty::updateYawFollow
 0x000000710077cc68,U,000040,uking::action::CameraMotorcycleLockOnEmpty::leaveImpl_
 0x000000710077cc90,U,000276,uking::action::CameraMotorcycleLockOnEmpty::updateTargetLatitude
-0x000000710077cda4,U,000496,uking::action::CameraMotorcycleLockOnEmpty::updateTargetPos
+0x000000710077cda4,U,000496,uking::action::CameraMotorcycleLockOnEmpty::updateTargetAt
 0x000000710077cf94,U,000688,uking::action::CameraMotorcycleLockOnEmpty::loadParamsImpl_
 0x000000710077d244,O,000008,_ZNK5uking6action27CameraMotorcycleLockOnEmpty27checkDerivedRuntimeTypeInfoEPKN4sead15RuntimeTypeInfo9InterfaceE
 0x000000710077d24c,O,000092,_ZNK5uking6action27CameraMotorcycleLockOnEmpty18getRuntimeTypeInfoEv
@@ -48204,7 +48204,7 @@ Address,Quality,Size,Name
 0x0000007100786214,U,000660,uking::action::CameraTarget::loadParamsImpl_
 0x00000071007864a8,U,000540,uking::action::CameraTarget::updateAutoRotation
 0x00000071007866c4,U,000364,uking::action::CameraTarget::calcAutoLngOffsetTarget
-0x0000007100786830,U,000324,uking::action::CameraTarget::calcTargetLat
+0x0000007100786830,U,000324,uking::action::CameraTarget::calcCameraLat
 0x0000007100786974,U,000208,
 0x0000007100786a44,U,000636,uking::action::CameraTarget::calcFitViewCameraPos
 0x0000007100786cc0,U,000016,uking::action::CameraTarget::hasValidCandidate
@@ -50728,7 +50728,7 @@ Address,Quality,Size,Name
 0x00000071007fe714,U,000260,_ZN5uking6action18PlayerLookAtObject8oneShot_Ev
 0x00000071007fe818,U,000052,uking::action::PlayerLookAtObject::initLookAtParams
 0x00000071007fe84c,U,000204,uking::action::PlayerLookAtObject::applyLookAt
-0x00000071007fe918,U,000084,uking::action::PlayerLookAtObject::applyLookAtToLinkedProc
+0x00000071007fe918,U,000084,uking::action::PlayerLookAtObject::lookAtAttentionTarget
 0x00000071007fe96c,O,000004,_ZN5uking6action18PlayerLookAtObject11loadParams_Ev
 0x00000071007fe970,O,000216,_ZNK5uking6action18PlayerLookAtObject27checkDerivedRuntimeTypeInfoEPKN4sead15RuntimeTypeInfo9InterfaceE
 0x00000071007fea48,O,000092,_ZNK5uking6action18PlayerLookAtObject18getRuntimeTypeInfoEv
@@ -51716,7 +51716,7 @@ Address,Quality,Size,Name
 0x000000710084560c,U,002184,_ZN5uking2ai10PlayerSwim5calc_Ev
 0x0000007100845e94,U,001840,uking::ai::PlayerSwim::tryChangeToClimb
 0x00000071008465c4,U,000640,uking::ai::PlayerSwim::tryChangeToLadder
-0x0000007100846844,U,000356,uking::ai::PlayerSwim::handlePickUpDoCommand
+0x0000007100846844,U,000356,uking::ai::PlayerSwim::handleDoCommand
 0x00000071008469a8,W,000796,_ZN5uking2ai10PlayerSwim6leave_Ev
 0x0000007100846cc4,U,000236,_ZNK5uking2ai10PlayerSwim12isChangeableEv
 0x0000007100846db0,O,000128,_ZN5uking2ai10PlayerSwim11loadParams_Ev
