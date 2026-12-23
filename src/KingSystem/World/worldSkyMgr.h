@@ -133,7 +133,7 @@ public:
     JobType getType() const override { return JobType::Sky; }
 
     void reset();
-    void onTimeUpdate();
+    void onTimeSet();
 
 private:
     friend class Manager;

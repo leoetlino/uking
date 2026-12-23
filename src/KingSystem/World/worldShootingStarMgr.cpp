@@ -76,7 +76,7 @@ void ShootingStarMgr::calc_() {
                     if (hour == mFallHour && mFallMinute < tm->getMinute())
                         mNeedSpawnStar = true;
                 } else if (Manager::instance() != nullptr) {
-                    if (isScheduledTime())
+                    if (isOutsideShootingStarHours())
                         initSchedule();
                 }
             }
@@ -89,7 +89,7 @@ void ShootingStarMgr::calc_() {
     }
 }
 
-bool ShootingStarMgr::isScheduledTime() {
+bool ShootingStarMgr::isOutsideShootingStarHours() {
     bool result = false;
     if (Manager::instance() != nullptr) {
         auto* tm = Manager::instance()->getTimeMgr();
@@ -110,7 +110,7 @@ void ShootingStarMgr::resetStarPosition() {
         gdt::Manager::instance()->setVec3f(sead::Vector3f::zero, "ShootingStarPosition");
 }
 
-void ShootingStarMgr::spawnStar() {
+void ShootingStarMgr::respawnFallenStar() {
     if (gdt::Manager::instance() == nullptr)
         return;
 

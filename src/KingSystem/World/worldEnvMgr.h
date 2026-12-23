@@ -178,13 +178,13 @@ public:
     JobType getType() const override { return JobType::Env; }
 
     void reset();
-    void resetForStageUnload();
+    void resetForcedBloodMoonState();
 
-    bool isBloodMoonNight() const;
+    bool isBloodMoonDay() const;
     bool isInBloodMoonTimeRange() const;
     float getConcentrationBM() const;
     void activateForcedBloodMoon();
-    void setBloodMoonProhibition(bool prohibited);
+    void setForcedBloodMoonProhibition(bool prohibited);
     bool isLoadingScreenOpened() const;
 
     bool returnFalse() const;
@@ -231,17 +231,17 @@ private:
     void initDungeonFog();
 
     void updateTimeDivision();
-    void updateBloodMoon();
-    void updateBloodMoonFlags();
+    void updateEnvAttributeTransition();
+    void updateBloodMoonConcentration();
     void updateForcedBloodMoon();
 
     EnvPaletteStatic mEnvPaletteStatic;
     u32 mPrevSkyEnvTimeDivision = 0;
     u32 mSkyEnvTimeDivision = 0;
     float mEnvTimeTransition = 0.0;
-    u32 mBloodMoonEndState = 0;
-    u32 mBloodMoonStartState = 0;
-    float mBloodMoonProgress = 0.0;
+    u32 mPrevEnvAttributeState = 0;
+    u32 mEnvAttributeState = 0;
+    float mEnvAttributeTransition = 0.0;
     int mPreviousPaletteSet = 0;
     int mActivePaletteSet = 0;
     float mPaletteSetTransition = 0.0;
@@ -313,7 +313,7 @@ private:
     bool mFogFagUse;
     bool _6b60a;
     bool _6b60b;
-    bool mBloodMoonProhibited;
+    bool mForcedBloodMoonProhibited;
     bool mDeactivateForcedBloodMoon;
     bool _6b60e;
     bool _6b60f;

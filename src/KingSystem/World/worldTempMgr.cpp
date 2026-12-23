@@ -95,7 +95,7 @@ float TempMgr::calcTemperature() {
     float night_temp = Manager::instance()->calcTempNight(mPlayerElevation);
 
     // Lerp between day and night temperature: 0.0 is day. 1.0 is night
-    float current_day_time = Manager::instance()->getTimeMgr()->getTemperatureMultiplier();
+    float current_day_time = Manager::instance()->getTimeMgr()->getNightRatio();
     float temperature = sead::lerp(day_temp, night_temp, current_day_time);
 
     // If the temperature is set, we should just return it blindly

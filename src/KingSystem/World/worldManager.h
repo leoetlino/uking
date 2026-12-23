@@ -95,7 +95,7 @@ class Manager : public sead::hostio::Node {
     virtual ~Manager();
 
 public:
-    WeatherType getWeatherType() const;
+    WeatherType getWeatherTypeOverride() const;
     void setWeatherType(u32 weather_type, bool x, bool y, bool for_demo);
     void setWeatherType(const sead::SafeString& weather_type, bool x, bool y, bool for_demo);
     static const char* getWeatherTypeString(u32 type);
@@ -133,11 +133,11 @@ public:
 
     void unload();
     void init(sead::Heap* heap);
-    void resetForStageUnload();
+    void resetAfterGameDataReload();
     void loadWorldInfoRes();
     void onStageInit(game::StageType stage_type, bool is_demo, bool is_main_field);
     void updateRemainsType();
-    void updateGraphicsMap(game::StageType type);
+    void updateRenderMode(game::StageType type);
 
     void initBeforeStageGen();
     void unload2();
@@ -305,7 +305,7 @@ private:
     int mWindChangeFinalTimer = 0;
     float mWindSpeedAocField = 0.75;
     WorldInfoLoadStatus mWorldInfoLoadStatus = WorldInfoLoadStatus::NotLoaded;
-    WeatherType mWeatherType = WeatherType::Invalid;
+    WeatherType mWeatherTypeOverride = WeatherType::Invalid;
     u8 mDirectionalLightTimer = 0;
     bool mEnableAutoWind = true;
     bool mMapEdgeWindEnabled = false;
