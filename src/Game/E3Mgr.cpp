@@ -130,9 +130,9 @@ void E3Mgr::setEmptyStr() {
     mStr = sead::SafeStringBase<char>::cEmptyString;
 }
 
-void E3Mgr::setIsRidDemo(bool a2) {
+void E3Mgr::setRidDemoInfoOverlayPending(bool pending) {
     if (isRidDemo()) {
-        mIsRidDemo2 = a2;
+        mRidDemoInfoOverlayPending = pending;
     }
 }
 
@@ -162,7 +162,7 @@ void E3Mgr::_auto3() {
     _6e = 0;
     _6f = 0;
     mIsRidDemo = false;
-    mIsRidDemo2 = false;
+    mRidDemoInfoOverlayPending = false;
 
     if (!isRidDemo() || !_6c) {
         mTick1.setNow();

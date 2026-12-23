@@ -81,14 +81,14 @@ private:
     };
 
     void cookFail(CookItem& cook_item);
-    void cookFailForMissingConfig(CookItem& cook_item, const sead::SafeString& actor_name);
+    void cookFailWithActorName(CookItem& cook_item, const sead::SafeString& actor_name);
     void cookCalcCritBoost(const IngredientArray& ingredients, CookItem& cook_item,
                            const BoostArg* boost_arg) const;
     void cookHandleMonsterExtract(const IngredientArray& ingredients, CookItem& cook_item) const;
     void cookHandleCrit(const IngredientArray& ingredients, CookItem& cook_item) const;
     void cookCalcSpiceBoost(const IngredientArray& ingredients, CookItem& cook_item) const;
     void cookCalcItemPrice(const IngredientArray& ingredients, CookItem& cook_item) const;
-    void cookCalcIngredientsBoost(const IngredientArray& ingredients, CookItem& cook_item) const;
+    void cookCalcIngredientsEffect(const IngredientArray& ingredients, CookItem& cook_item) const;
     void cookCalcRecipeBoost(const al::ByamlIter& recipe_iter, CookItem& cook_item) const;
 
     void cookAdjustItem(CookItem& cook_item) const;
@@ -118,9 +118,9 @@ public:
 
     bool cook(const CookArg& arg, CookItem& cook_item, const BoostArg& boost_arg);
 
-    void resetArgCookData(CookArg& arg,
-                          const sead::Buffer<sead::FixedSafeString<64>>& ingredient_names,
-                          int num_ingredients, CookItem& cook_item) const;
+    void prepareCookArg(CookArg& arg,
+                        const sead::Buffer<sead::FixedSafeString<64>>& ingredient_names,
+                        int num_ingredients, CookItem& cook_item) const;
 
     void
     prepareCookArg(CookArg& arg,

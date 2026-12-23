@@ -31,7 +31,7 @@ public:
     void setCamera(ksys::act::Actor* camera);
 
     void loadCaptureParam();
-    const char* getCapturedActorName() const;
+    const char* getActorCaptureUser() const;
 
 private:
     ksys::act::Actor* mActor{};

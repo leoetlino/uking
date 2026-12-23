@@ -65,11 +65,11 @@ public:
     explicit AutoPlacementRayCast(bool set)
         : mDelegate{this, &AutoPlacementRayCast::sub_7100650C28}, _8944(set) {}
 
-    bool invoke();
+    bool configure();
     void stepRaycast();
     void sub_7100650C28(ksys::phys::RigidBody*);
-    const char* getCurrentGroundMat() const;
-    const char* getCurrentWaterSubMat() const;
+    const char* getMaterialName() const;
+    const char* getSubMaterialName() const;
 
 private:
     friend class AutoPlacement;
@@ -129,8 +129,7 @@ public:
     u32 sub_710064CD80(u32, u32);
     void reset(bool force);
 
-    bool hasNearbyPlacedActorWithNameInGroup(const sead::SafeString& name,
-                                             const sead::Vector3f& distance);
+    bool hasNearbyGroupWithActorName(const sead::SafeString& name, const sead::Vector3f& distance);
 
     void setSpawnInfo(const sead::SafeString& name, s32 count);
     void sub_710064DA54();
@@ -141,7 +140,7 @@ public:
     void sub_710064F744(u8 a1, u8 a2);
     void incrementGroup();
     bool sub_7100650144(PlacementGroup* grp, bool check_exposure);
-    s32 placeGroup(AutoPlacementFlowRes* res);
+    s32 reevaluateCurrentGroup(AutoPlacementFlowRes* res);
     s32 sub_7100650908();
     void stepAllRaycasts();
 

@@ -12,7 +12,7 @@ class SceneLoadProgress {
 public:
     void init();
     void reset();
-    void updateFadeScreen();
+    void updateGauge();
     void setProgress(float value);
     float getGaugeValue() const;
     void setIsActive();

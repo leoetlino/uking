@@ -21,7 +21,7 @@ void reportKorok(const sead::Vector3f& position) {
     PlayReport report("korok"_str, 7,
                       ksys::ProductReporterMgr::instance()->getReporter()->getHeap());
 
-    report.addMapType();
+    report.addHardModeAndMapType();
     report.add("Id"_str, u32(id));
 
     report.addPlayTimes();
@@ -42,7 +42,7 @@ void reportDungeon(const sead::SafeString& name, const sead::SafeString& event) 
     PlayReport report("dungeon"_str, 6,
                       ksys::ProductReporterMgr::instance()->getReporter()->getHeap());
 
-    report.addMapType();
+    report.addHardModeAndMapType();
 
     report.add("Name"_str, name);
     report.add("Event"_str, event);
@@ -244,7 +244,7 @@ void reportGetItem(const sead::Vector3f& pos, const sead::SafeString& item_name)
     ksys::ProductReporter::getSomeBool();
     PlayReport report("getitem"_str, 7,
                       ksys::ProductReporterMgr::instance()->getReporter()->getHeap());
-    report.addMapType();
+    report.addHardModeAndMapType();
 
     auto name = static_cast<int>(sead::HashCRC32::calcStringHash(item_name));
 
@@ -276,7 +276,7 @@ void reportQuestStep(const ksys::qst::Quest* quest, int step_index) {
         PlayReport report("challenge"_str, 7,
                           ksys::ProductReporterMgr::instance()->getReporter()->getHeap());
 
-        report.addMapType();
+        report.addHardModeAndMapType();
         report.add("Id"_str, quest_id);
         report.add("Name"_str, name);
         report.add("Step"_str, step_index);
@@ -294,7 +294,7 @@ void reportQuestStep(const ksys::qst::Quest* quest, int step_index) {
 PlayReport::PlayReport(const sead::FixedSafeString<32>& event_id, s32 num_entries, sead::Heap* heap)
     : ksys::PlayReport(event_id, num_entries, heap) {}
 
-void PlayReport::addMapType() {
+void PlayReport::addHardModeAndMapType() {
     if (!ksys::gdt::Manager::instance())
         return;
 

@@ -82,9 +82,9 @@ public:
     void postCalc();
     void resetAll();
     void reset(s32 slot_idx);
-    bool areAllWeaponActorsReady() const;
+    bool areAllEquipmentActorsReady() const;
     bool isEquipmentProcReady(s32 slot_idx) const;
-    ksys::act::Actor* tryGetEquipmentActor(s32 slot_idx);
+    ksys::act::Actor* takeEquipmentActor(s32 slot_idx);
 
     void requestCreateWeapon(s32 slot_idx, const sead::SafeString& name, int value,
                              const act::WeaponModifierInfo* modifier,
@@ -105,7 +105,7 @@ public:
     static bool needsArmorHeadB(const sead::SafeString& armor_head_name,
                                 const sead::SafeString& armor_upper_name);
     static bool isArmorHeadMantleType2(const sead::SafeString& armor_head_name);
-    static bool isArmorUpperNotUseMantleType0(const sead::SafeString& armor_upper_name);
+    static bool doesArmorUpperUseMantle(const sead::SafeString& armor_upper_name);
 
 private:
     enum class EntryStatus : s32 { Idle = 0, Loading = 1, Ready = 2 };
