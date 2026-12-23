@@ -84,17 +84,17 @@ void PlayerInfo::recoverLife() {
     setLifeForPlayerActor(getMaxLifeFromPlayerActor());
 }
 
-void PlayerInfo::setStaminaCurrentMax(f32 max_stamina) {
-    setFlag_StaminaCurrentMax(max_stamina);
-    mStaminaCurrentMax = max_stamina;
+void PlayerInfo::setStamina(f32 stamina) {
+    setFlag_StaminaCurrentMax(stamina);
+    mStamina = stamina;
 }
 
-f32 PlayerInfo::getStaminaCurrentMax() const {
-    return mStaminaCurrentMax;
+f32 PlayerInfo::getStamina() const {
+    return mStamina;
 }
 
-void PlayerInfo::updateStaminaCurrentMaxFromGameData() {
-    mStaminaCurrentMax = getFlag_StaminaCurrentMax();
+void PlayerInfo::updateStaminaFromGameData() {
+    mStamina = getFlag_StaminaCurrentMax();
 }
 
 void PlayerInfo::setStaminaMax(f32 max_stamina) {
