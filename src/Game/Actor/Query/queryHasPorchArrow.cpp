@@ -9,10 +9,12 @@ HasPorchArrow::HasPorchArrow(const InitArg& arg) : ksys::act::ai::Query(arg) {}
 HasPorchArrow::~HasPorchArrow() = default;
 
 int HasPorchArrow::doQuery() {
-    s32 arrow_cnt =
-        ksys::game::getItemValue("NormalArrow") + ksys::game::getItemValue("FireArrow") +
-        ksys::game::getItemValue("IceArrow") + ksys::game::getItemValue("ElectricArrow") +
-        ksys::game::getItemValue("BombArrow_A") + ksys::game::getItemValue("AncientArrow");
+    s32 arrow_cnt = ksys::game::getInventoryItemCount("NormalArrow") +
+                    ksys::game::getInventoryItemCount("FireArrow") +
+                    ksys::game::getInventoryItemCount("IceArrow") +
+                    ksys::game::getInventoryItemCount("ElectricArrow") +
+                    ksys::game::getInventoryItemCount("BombArrow_A") +
+                    ksys::game::getInventoryItemCount("AncientArrow");
     return arrow_cnt < *mCheckNum;
 }
 

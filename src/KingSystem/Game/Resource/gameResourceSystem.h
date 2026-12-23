@@ -21,22 +21,22 @@ public:
     bool init(const InitArg& arg);
 
     void calc();
-    void pauseCompaction();
-    void resumeCompaction();
+    void pauseTex1Load();
+    void resumeTex1Load();
 
 private:
     res::CompactionMgr* mCompactionMgr = nullptr;
-    bool mPauseCompaction = false;
+    bool mPauseTex1Load = false;
 };
 
-class ScopedCompactionPauser {
+class ScopedTex1LoadPauser {
 public:
-    ScopedCompactionPauser() { ResourceSystem::instance()->pauseCompaction(); }
-    ~ScopedCompactionPauser() { ResourceSystem::instance()->resumeCompaction(); }
-    ScopedCompactionPauser(const ScopedCompactionPauser&) = delete;
-    ScopedCompactionPauser(ScopedCompactionPauser&&) = delete;
-    auto operator=(const ScopedCompactionPauser&) = delete;
-    auto operator=(ScopedCompactionPauser&&) = delete;
+    ScopedTex1LoadPauser() { ResourceSystem::instance()->pauseTex1Load(); }
+    ~ScopedTex1LoadPauser() { ResourceSystem::instance()->resumeTex1Load(); }
+    ScopedTex1LoadPauser(const ScopedTex1LoadPauser&) = delete;
+    ScopedTex1LoadPauser(ScopedTex1LoadPauser&&) = delete;
+    auto operator=(const ScopedTex1LoadPauser&) = delete;
+    auto operator=(ScopedTex1LoadPauser&&) = delete;
 };
 
 }  // namespace ksys::game

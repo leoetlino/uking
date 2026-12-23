@@ -4,10 +4,10 @@
 
 namespace ksys::game {
 
-int getPorchNum(const sead::SafeString& name);
-int getItemValue(const sead::SafeString& name);
-void initRupeeCounter();
-bool isRupeeCounterActive();
+int getRealArrowCount(const sead::SafeString& name);
+int getInventoryItemCount(const sead::SafeString& name);
+void requestRupeeCount();
+bool isAddingRupee();
 
 }  // namespace ksys::game
 

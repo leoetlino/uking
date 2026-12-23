@@ -66,13 +66,13 @@ bool hasOneTagAtLeast(frm::BaseProcLink* link, const sead::SafeString& tags);
 bool hasOneTagAtLeast(const act::ActorLinkConstDataAccess& accessor, const sead::SafeString& tags);
 
 bool shouldSkipSpawnIfNotRaining(act::PreActor* obj);
-bool shouldSkipSpawnGodForestOffActor(act::PreActor* obj);
+bool shouldDeleteGodForestOffActor(act::PreActor* obj);
 bool shouldSkipSpawnGodForestActor(act::PreActor* obj);
 bool shouldSkipSpawnFairy(act::PreActor* obj);
 bool shouldSkipSpawnFairy(const sead::SafeString& actor);
 
 /// Must be called before using any of the "should skip" functions above.
-void initSpawnConditionGameDataFlags();
+void initSpawnAndStasisFlagHandles();
 
 bool hasAnyRevivalTag(const sead::SafeString& actor);
 
@@ -107,8 +107,8 @@ bool isEnemyProfile(frm::BaseProcLink* link);
 
 bool isGuardianProfile(frm::BaseProcLink* link);
 
-bool isLargeEnemy(const act::ActorLinkConstDataAccess& accessor);
-bool isLargeEnemy(act::Actor* actor);
+bool isBossProfile(const act::ActorLinkConstDataAccess& accessor);
+bool isBossProfile(act::Actor* actor);
 
 bool isGanonBeast(const act::ActorLinkConstDataAccess& accessor);
 bool isGanonBeast(frm::BaseProcLink* link);

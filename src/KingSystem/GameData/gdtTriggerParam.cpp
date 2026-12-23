@@ -1635,8 +1635,8 @@ int TriggerParam::resetFlagsAccordingToPolicy(sead::BitFlag32 policy, int skip) 
         game::getRevivalGridPosition(act::System::instance()->getPlayerPos(), &col1, &row1, &col2,
                                      &row2);
         for (int i = 0; i < 6; ++i)
-            arrows[i] =
-                ksys::game::getPorchNum(game::arrowTypeToString(static_cast<game::ArrowType>(i)));
+            arrows[i] = ksys::game::getRealArrowCount(
+                game::arrowTypeToString(static_cast<game::ArrowType>(i)));
     }
     sead::Buffer<int> arrow_counts(arrows);
 
