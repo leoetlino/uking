@@ -115,7 +115,7 @@ void Querys::onPreDelete() const {
 
 Query* Querys::getQuery(const sead::SafeString& name) const {
     for (auto* query : mClasses) {
-        if (name == query->getName())
+        if (name == query->getClassName())
             return query;
     }
     return nullptr;

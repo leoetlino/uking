@@ -9,7 +9,7 @@ GeneralChoice2::GeneralChoice2(const InitArg& arg) : ksys::act::ai::Query(arg) {
 GeneralChoice2::~GeneralChoice2() = default;
 
 int GeneralChoice2::doQuery() {
-    s32 idx = ksys::game::getSelectedChoiceIdx(2, getName());
+    s32 idx = ksys::game::getSelectedChoiceIdx(2, getClassName());
     if (idx < 0)
         return 0;
 

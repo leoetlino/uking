@@ -35,7 +35,7 @@ bool Query::init(sead::Heap* heap) {
     return false;
 }
 
-const char* Query::getName() const {
+const char* Query::getClassName() const {
     if (mDefIdx == -1)
         return nullptr;
 

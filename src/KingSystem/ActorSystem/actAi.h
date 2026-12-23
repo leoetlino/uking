@@ -27,8 +27,7 @@ public:
     bool gatherParamsFromChildren(sead::Heap* heap);
 
     void changeAS(const char* as_name, bool b, int x, int y);
-    // TODO: figure out what this actually does and rename
-    bool checkAS(int x, int y);
+    bool isFinishedAS(int x, int y);
 
     /// @returns whether there was a pending child change.
     bool handlePendingChildChange();

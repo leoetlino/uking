@@ -31,7 +31,7 @@ Address,Quality,Size,Name
 0x0000007100000894,U,000008,ksys::act::Actor::m46
 0x000000710000089c,U,000008,ksys::act::Actor::removeExtraPhysicsFromWorld
 0x00000071000008a4,U,000156,uking::act::ActorOption::getAttackerActor
-0x0000007100000940,U,000008,ksys::act::Actor::isAlreadyHitOrLinkedActorBody
+0x0000007100000940,U,000008,ksys::act::Actor::isAlreadyHitByOrLinkedToBody
 0x0000007100000948,U,000008,ksys::act::Actor::receivesStasisDamage
 0x0000007100000950,U,000004,ksys::act::Actor::getBodyCenterPos
 0x0000007100000954,U,000012,ksys::act::Actor::isInStasis
@@ -73,8 +73,8 @@ Address,Quality,Size,Name
 0x0000007100000a44,U,000008,ksys::act::Actor::getIPlayer
 0x0000007100000a4c,U,000008,ksys::act::Actor::getRideInfo
 0x0000007100000a54,U,000008,ksys::act::Actor::getRidableUnit
-0x0000007100000a5c,U,000008,ksys::act::Actor::getRidableUnchecked
-0x0000007100000a64,U,000008,ksys::act::Actor::getRiderLink
+0x0000007100000a5c,U,000008,ksys::act::Actor::getAnimalUnit
+0x0000007100000a64,U,000008,ksys::act::Actor::getRidable
 0x0000007100000a6c,U,000008,uking::act::DynamicActor::getDieInfo
 0x0000007100000a74,U,000008,ksys::act::Actor::getLifeRecoverInfo
 0x0000007100000a7c,U,000008,ksys::act::Actor::isAttackCalcDelegatedToParent
@@ -351,7 +351,7 @@ Address,Quality,Size,Name
 0x00000071000086d8,U,000108,uking::act::CombatActor::preCalc
 0x0000007100008744,U,000472,uking::act::CombatActor::postSensorCalc
 0x000000710000891c,U,000468,uking::act::CombatActor::updateWeaponsDamage
-0x0000007100008af0,U,000288,uking::act::CombatActor::isAlreadyHitOrLinkedActorBody
+0x0000007100008af0,U,000288,uking::act::CombatActor::isAlreadyHitByOrLinkedToBody
 0x0000007100008c10,U,000008,uking::act::CombatActor::getArrowName
 0x0000007100008c18,U,000060,uking::act::CombatActor::setIgnoreChemicalElements
 0x0000007100008c54,U,000068,uking::act::CombatActor::clearElementState
@@ -531,8 +531,8 @@ Address,Quality,Size,Name
 0x0000007100015054,U,000996,uking::act::Enemy::createInitialWeapons
 0x0000007100015438,U,000072,uking::act::Enemy::setWeaponProcLink
 0x0000007100015480,U,000140,uking::act::Enemy::getRidableUnit
-0x000000710001550c,U,000152,uking::act::Enemy::getRiderLink
-0x00000071000155a4,U,000008,uking::act::Enemy::getRidableUnchecked
+0x000000710001550c,U,000152,uking::act::Enemy::getRidable
+0x00000071000155a4,U,000008,uking::act::Enemy::getAnimalUnit
 0x00000071000155ac,U,001876,uking::act::Enemy::enterCalcSetup
 0x0000007100015d00,U,000420,uking::act::Enemy::onEnterCalcInit
 0x0000007100015ea4,U,000060,uking::act::Enemy::getLifeRecoverInfo
@@ -574,7 +574,7 @@ Address,Quality,Size,Name
 0x0000007100019a9c,U,000444,uking::act::Enemy::addSearchedWeaponLink
 0x0000007100019c58,U,000224,uking::act::Enemy::removeSearchedWeapon
 0x0000007100019d38,U,000232,uking::act::Enemy::removeSearchedWeaponLink
-0x0000007100019e20,U,000652,uking::act::Enemy::isAlreadyHitOrLinkedActorBody
+0x0000007100019e20,U,000652,uking::act::Enemy::isAlreadyHitByOrLinkedToBody
 0x000000710001a0ac,U,000064,uking::act::Enemy::getAttackerActor
 0x000000710001a0ec,U,000280,uking::act::Enemy::canStartBurn
 0x000000710001a204,U,000172,uking::act::Enemy::isSegmentAwayFromPosAndThreats
@@ -2396,7 +2396,7 @@ Address,Quality,Size,Name
 0x000000710007fd08,U,000008,uking::act::Motorcycle::checkDerivedRuntimeTypeInfo
 0x000000710007fd10,U,000092,uking::act::Motorcycle::getRuntimeTypeInfo
 0x000000710007fd6c,U,000008,uking::act::Motorcycle::getNavMeshCharacter
-0x000000710007fd74,U,000008,uking::act::Motorcycle::getRiderLink
+0x000000710007fd74,U,000008,uking::act::Motorcycle::getRidable
 0x000000710007fd7c,U,000008,uking::act::Motorcycle::getWarpEffectValue
 0x000000710007fd84,O,000064,_ZN4sead10FileHandleD0Ev
 0x000000710007fdc4,U,000140,
@@ -73327,7 +73327,7 @@ Address,Quality,Size,Name
 0x0000007100d0f180,U,000148,_ZNK4ksys3act24ActorLinkConstDataAccess20hasFadeoutDeleteTypeEv
 0x0000007100d0f214,U,000140,_ZNK4ksys3act24ActorLinkConstDataAccess15getActorEffectsEv
 0x0000007100d0f2a0,U,000152,_ZNK4ksys3act24ActorLinkConstDataAccess14getRidableUnitEv
-0x0000007100d0f338,U,000152,ksys::act::ActorLinkConstDataAccess::getRiderLink
+0x0000007100d0f338,U,000152,ksys::act::ActorLinkConstDataAccess::getRidable
 0x0000007100d0f3d0,U,000140,_ZNK4ksys3act24ActorLinkConstDataAccess11getScheduleEv
 0x0000007100d0f45c,O,000144,_ZNK4ksys3act24ActorLinkConstDataAccess13getGParamListEv
 0x0000007100d0f4ec,O,000144,_ZNK4ksys3act24ActorLinkConstDataAccess11getShopDataEv
@@ -73396,9 +73396,9 @@ Address,Quality,Size,Name
 0x0000007100d123a0,U,000672,ksys::act::ActorLinkConstDataAccess::isOnPassableNavMesh
 0x0000007100d12640,U,000280,ksys::act::ActorLinkConstDataAccess::addChemicalElementPairLinks
 0x0000007100d12758,U,000308,ksys::act::ActorLinkConstDataAccess::addChemicalElementPairLink
-0x0000007100d1288c,U,000184,ksys::act::ActorLinkConstDataAccess::searchModelHandleByName
+0x0000007100d1288c,U,000184,ksys::act::ActorLinkConstDataAccess::searchBone
 0x0000007100d12944,U,001312,ksys::act::ActorLinkConstDataAccess::getBoneWorldMtxByName
-0x0000007100d12e64,U,000164,_ZNK4ksys3act24ActorLinkConstDataAccess13isRidingMaybeEv
+0x0000007100d12e64,U,000164,_ZNK4ksys3act24ActorLinkConstDataAccess8isRidingEv
 0x0000007100d12f08,U,000196,ksys::act::ActorLinkConstDataAccess::isChemicalElementNoHit
 0x0000007100d12fcc,U,000180,ksys::act::ActorLinkConstDataAccess::canMainChemicalApplyElectricElementTo
 0x0000007100d13080,U,000168,ksys::act::ActorLinkConstDataAccess::getMainChemicalElectricVoltage
@@ -73838,7 +73838,7 @@ Address,Quality,Size,Name
 0x0000007100d2e2d8,O,000628,_ZN4ksys3act8InfoData4initEPhPN4sead4HeapES5_
 0x0000007100d2e54c,O,000820,_ZNK4ksys3act8InfoData12getModelInfoEPKcRNS1_9ModelInfoE
 0x0000007100d2e880,O,000208,_ZNK4ksys3act8InfoData12getActorIterEPN2al9ByamlIterEPKcb
-0x0000007100d2e950,O,000348,_ZNK4ksys3act8InfoData10logFailureERKN4sead14SafeStringBaseIcEE
+0x0000007100d2e950,O,000348,_ZNK4ksys3act8InfoData16shouldLogFailureERKN4sead14SafeStringBaseIcEE
 0x0000007100d2eaac,O,001484,_ZNK4ksys3act8InfoData13getRecipeInfoEPKcRNS1_10RecipeInfoE
 0x0000007100d2f078,O,000056,_ZN4ksys3act8InfoData11getIntByKeyERKN2al9ByamlIterEPKcib
 0x0000007100d2f0b0,O,000084,_ZN4ksys3act8InfoData14getStringByKeyERKN2al9ByamlIterEPKcRKN4sead14SafeStringBaseIcEEb
@@ -73887,7 +73887,7 @@ Address,Quality,Size,Name
 0x0000007100d30fd0,O,000408,_ZNK4ksys3act8InfoData21InvalidLifeConditions22containsCurrentWeatherERKN4sead7Vector3IfEE
 0x0000007100d31168,O,000712,_ZNK4ksys3act8InfoData13getModelFlagsEPKc
 0x0000007100d31430,O,000328,_ZNK4ksys3act8InfoData19getVariationMatAnimEPKcPS3_Pf
-0x0000007100d31578,O,000168,_ZNK4ksys3act8InfoData7getNameEPN2al9ByamlIterEPPKci
+0x0000007100d31578,O,000168,_ZNK4ksys3act8InfoData19getActorIterByIndexEPN2al9ByamlIterEPPKci
 0x0000007100d31620,O,000428,_ZN4ksys5world8TimeType5text_Ei
 0x0000007100d317cc,O,000048,_ZN4ksys3act2ai11DemoGetItemC1ERKNS1_10ActionBase7InitArgE
 0x0000007100d317fc,O,000020,_ZN4ksys3act2ai11DemoGetItemD1Ev
@@ -74067,7 +74067,7 @@ Address,Quality,Size,Name
 0x0000007100d36d64,O,000288,_ZNK4ksys3act2ai20XLinkEventKillAction27checkDerivedRuntimeTypeInfoEPKN4sead15RuntimeTypeInfo9InterfaceE
 0x0000007100d36e84,O,000092,_ZNK4ksys3act2ai20XLinkEventKillAction18getRuntimeTypeInfoEv
 0x0000007100d36ee0,U,000176,ksys::act::getStopTimerPos
-0x0000007100d36f90,U,000016,ksys::act::getStopTimerSoundPos
+0x0000007100d36f90,U,000016,ksys::act::getStopTimerPos_0
 0x0000007100d36fa0,U,000320,ksys::act::getStopTimerMtx
 0x0000007100d370e0,O,001284,_ZN4ksys3act16LazyTraverseListC1EPN4sead4HeapE
 0x0000007100d375e4,O,000076,_ZN4ksys3act16LazyTraverseListD1Ev
@@ -74527,7 +74527,7 @@ Address,Quality,Size,Name
 0x0000007100d5a1b4,O,000140,_ZNK4sead15RuntimeTypeInfo6DeriveINS_15SharcArchiveResEE9isDerivedEPKNS0_9InterfaceE
 0x0000007100d5a240,O,000072,_ZN4ksys3act2ai5QueryC1ERKNS2_7InitArgE
 0x0000007100d5a288,O,000304,_ZN4ksys3act2ai5Query4initEPN4sead4HeapE
-0x0000007100d5a3b8,O,000064,_ZNK4ksys3act2ai5Query7getNameEv
+0x0000007100d5a3b8,O,000064,_ZNK4ksys3act2ai5Query12getClassNameEv
 0x0000007100d5a3f8,O,000056,_ZNK4ksys3act2ai5Query14getStaticParamEPPKfRKN4sead14SafeStringBaseIcEE
 0x0000007100d5a430,O,000108,_ZNK4ksys3act2ai5Query15getDynamicParamEPN4sead14SafeStringBaseIcEERKS5_
 0x0000007100d5a49c,O,000084,_ZNK4ksys3act2ai5Query15getDynamicParamEPPiRKN4sead14SafeStringBaseIcEE
@@ -74647,7 +74647,7 @@ Address,Quality,Size,Name
 0x0000007100d5d954,U,000024,ksys::act::System::handleActorCreateFailure
 0x0000007100d5d96c,U,000620,_ZN4ksys3act6System17updatePlayerStateEv
 0x0000007100d5dbd8,U,000104,ksys::act::System::isPlayerAimingBowTowardsTurnActorBowChargeActor
-0x0000007100d5dc40,U,000124,ksys::act::System::isPlacementMgrDynamicHeapOom
+0x0000007100d5dc40,U,000124,ksys::act::System::isPlacementMgrDynamicHeapLow
 0x0000007100d5dcbc,U,000028,ksys::act::System::submitAutoPlacementMgrPreCalcTask
 0x0000007100d5dcd8,U,000020,ksys::act::System::waitForAutoPlacementMgrTask
 0x0000007100d5dcec,U,001256,ksys::act::needToFreezeSceneForActorCreate
@@ -74676,8 +74676,8 @@ Address,Quality,Size,Name
 0x0000007100d5f508,U,000444,ksys::act::VillagerMgr::registerActor
 0x0000007100d5f6c4,U,000328,ksys::act::VillagerMgr::unregisterActor
 0x0000007100d5f80c,U,000152,ksys::act::VillagerMgr::cancelGroundSnapAndWakeUp
-0x0000007100d5f8a4,U,000296,ksys::act::VillagerMgr::finishGroundSnapAndWakeUp
-0x0000007100d5f9cc,U,001400,ksys::act::VillagerMgr::moveToScheduleAnchor
+0x0000007100d5f8a4,U,000296,ksys::act::VillagerMgr::wakeUpActor
+0x0000007100d5f9cc,U,001400,ksys::act::VillagerMgr::moveToScheduledPos
 0x0000007100d5ff44,U,001012,ksys::act::VillagerMgr::shouldSleep
 0x0000007100d60338,U,000960,ksys::act::VillagerMgr::shouldWakeUp
 0x0000007100d606f8,U,000396,ksys::act::VillagerMgr::shouldSleepOnRegister
@@ -79248,8 +79248,8 @@ Address,Quality,Size,Name
 0x0000007100e6c464,U,000320,ksys::game::HorseBase::releaseEatTarget
 0x0000007100e6c5a4,U,000256,_ZN4ksys4game9HorseBase16releaseEatTargetERKNS_3act24ActorLinkConstDataAccessEj
 0x0000007100e6c6a4,U,000008,ksys::game::HorseBase::getRidableUnit
-0x0000007100e6c6ac,U,000008,ksys::game::HorseBase::getRidableUnchecked
-0x0000007100e6c6b4,U,000020,ksys::game::HorseBase::getRiderLink
+0x0000007100e6c6ac,U,000008,ksys::game::HorseBase::getAnimalUnit
+0x0000007100e6c6b4,U,000020,ksys::game::HorseBase::getRidable
 0x0000007100e6c6c8,U,000620,ksys::game::HorseBase::setMtx
 0x0000007100e6c934,U,000316,ksys::game::HorseBase::updateNavMeshCharacter
 0x0000007100e6ca70,U,000232,ksys::game::HorseBase::updateAttentionPos
@@ -91248,8 +91248,8 @@ Address,Quality,Size,Name
 0x0000007101159878,U,000004,nullsub_4587
 0x000000710115987c,U,000004,nullsub_4588
 0x0000007101159880,U,000020,ksys::as::ASBlendRatio::ctor
-0x0000007101159894,U,000008,ksys::as::ASBlendRatio::offUpdate
-0x000000710115989c,U,000096,ksys::as::ASBlendRatio::setMorphFrame
+0x0000007101159894,U,000008,ksys::as::ASBlendRatio::clearUpdated
+0x000000710115989c,U,000096,ksys::as::ASBlendRatio::startMorph
 0x00000071011598fc,U,000164,ksys::as::ASBlendRatio::calc
 0x00000071011599a0,U,000016,ksys::as::ASListCreateArg::ctor
 0x00000071011599b0,U,000372,ksys::as::ASList::ctor
@@ -91344,9 +91344,9 @@ Address,Quality,Size,Name
 0x000000710115fbc8,U,000472,ksys::as::ASList::anySlotMatches
 0x000000710115fda0,U,000896,ksys::as::ASList::collectASEventsOnAllSlots
 0x0000007101160120,U,002384,ksys::as::ASList::updateActiveASHoldEvents
-0x0000007101160a70,U,001124,ksys::as::ASList::collectElementsWithExtensionParam
+0x0000007101160a70,U,001124,ksys::as::ASList::collectElementsWithASEvent
 0x0000007101160ed4,U,000060,ksys::as::ASList::enableBlendBoneWeightCallback
-0x0000007101160f10,U,000104,ksys::as::ASList::applyBlenderBoneWeightToSlots
+0x0000007101160f10,U,000104,ksys::as::ASList::applyBlenderBoneWeight
 0x0000007101160f78,U,000016,
 0x0000007101160f88,U,000276,ksys::as::ASList::findFirstSkeltalAnimKey
 0x000000710116109c,U,000292,ksys::as::ASList::findFirstVisibilityAnimKey
@@ -91369,7 +91369,7 @@ Address,Quality,Size,Name
 0x0000007101161cd8,U,000032,ksys::as::ASSlot::getASName
 0x0000007101161cf8,U,000124,ksys::as::ASSlot::setFrameByRatio
 0x0000007101161d74,U,000364,ksys::as::ASSlot::updateFade
-0x0000007101161ee0,U,000252,ksys::as::ASSlot::applyMorph
+0x0000007101161ee0,U,000252,ksys::as::ASSlot::startMorph
 0x0000007101161fdc,U,000632,ksys::as::ASSlot::sendASPathToEditor
 0x0000007101162254,U,000196,ksys::as::ASSlot::reset
 0x0000007101162318,U,000196,ksys::as::ASSlot::stopExtraAS
@@ -91545,7 +91545,7 @@ Address,Quality,Size,Name
 0x0000007101168248,O,006612,_ZN4ksys3act13ActorParamMgr4initEPN4sead4HeapES4_
 0x0000007101169c1c,O,000248,_ZN4sead9SafeArrayIN4ksys3res14ResourceBinderELi28EED2Ev
 0x0000007101169d14,O,000008,_ZNK4ksys3act13ActorParamMgr9checkPathERKN4sead14SafeStringBaseIcEE
-0x0000007101169d1c,O,000316,_ZN4ksys3act13ActorParamMgr10allocParamEPKcPb
+0x0000007101169d1c,O,000316,_ZN4ksys3act13ActorParamMgr15getOrAllocParamEPKcPb
 0x0000007101169e58,m,000620,_ZNK4ksys3act13ActorParamMgr8getParamEPKcPPNS0_10ActorParamE
 0x000000710116a0c4,O,000404,_ZN4ksys3act13ActorParamMgr9loadParamEPKcPNS_3res14ResourceBinderEPvj
 0x000000710116a258,O,000492,_ZN4ksys3act13ActorParamMgr9loadFilesEPNS0_10ActorParamEPN4sead4HeapEPNS_3res14ResourceBinderEPvj
@@ -92557,13 +92557,13 @@ Address,Quality,Size,Name
 0x00000071011c7444,U,000092,ksys::act::Actor::setVelocityOnEnterCalc
 0x00000071011c74a0,U,000308,ksys::act::Actor::syncAnimFrameWithPlacementModel
 0x00000071011c75d4,U,000100,
-0x00000071011c7638,U,000440,ksys::act::Actor::updateAnimationAndPhysicsPose
+0x00000071011c7638,U,000440,ksys::act::Actor::updateAnimation
 0x00000071011c77f0,U,000344,ksys::act::Actor::updateAlwaysXlinkEffect
 0x00000071011c7948,U,000072,ksys::act::Actor::initEventFlowActorSlot
 0x00000071011c7990,U,000016,ksys::act::Actor::isNotStable
 0x00000071011c79a0,U,000152,ksys::act::Actor::updateStableSignal
 0x00000071011c7a38,O,000096,_ZN4ksys3act5Actor7setFlagENS1_9ActorFlagEb
-0x00000071011c7a98,U,000012,ksys::act::Actor::hasUMii
+0x00000071011c7a98,U,000012,ksys::act::Actor::usesUMiiModel
 0x00000071011c7aa4,U,000540,ksys::act::Actor::onEnterSleep_
 0x00000071011c7cc0,U,000004,ksys::act::Actor::onDeleteRequested_
 0x00000071011c7cc4,U,000004,ksys::act::Actor::onPreFadeoutDelete
@@ -92616,7 +92616,7 @@ Address,Quality,Size,Name
 0x00000071011cbde0,U,000144,ksys::act::Actor::fadeOutSleep
 0x00000071011cbe70,U,000148,ksys::act::Actor::cancelFadeOutSleep
 0x00000071011cbf04,U,000208,ksys::act::Actor::fadeoutDeleteOrDelete
-0x00000071011cbfd4,U,000612,ksys::act::Actor::updatePreActorDistanceFlags
+0x00000071011cbfd4,U,000612,ksys::act::Actor::updateRespawnBlock
 0x00000071011cc238,U,000156,ksys::act::Actor::deleteIfDeleteType2
 0x00000071011cc2d4,U,000392,ksys::act::Actor::finishFadeoutDelete
 0x00000071011cc45c,U,000176,ksys::act::Actor::recordDeathAndEmitSignals
@@ -92632,7 +92632,7 @@ Address,Quality,Size,Name
 0x00000071011ccb38,U,000152,ksys::act::Actor::applyModelOpacityIfDirty
 0x00000071011ccbd0,U,000152,ksys::act::Actor::applyModelOpacityIfDirty_0
 0x00000071011ccc68,U,000432,ksys::act::Actor::tryDeleteByPreActorLink
-0x00000071011cce18,U,000216,ksys::act::Actor::emitSignalsOnDeleteForAreaOrTag
+0x00000071011cce18,U,000216,ksys::act::Actor::clearAreaOrTagSignals
 0x00000071011ccef0,U,001200,ksys::act::Actor::unloadIfNeeded
 0x00000071011cd3a0,U,001804,ksys::act::Actor::shouldUnloadBecauseOfDistance
 0x00000071011cdaac,U,000512,ksys::act::Actor::handleAttentionChange
@@ -92698,7 +92698,7 @@ Address,Quality,Size,Name
 0x00000071011d6c14,U,000016,ksys::act::Actor::actorPhysicsSetFlag2
 0x00000071011d6c24,U,000044,_ZN4ksys3act5Actor9onAiEnterEPKcS3_
 0x00000071011d6c50,U,000108,ksys::act::Actor::emitDeadUpLifeZeroAndSetRevival
-0x00000071011d6cbc,U,000460,ksys::act::Actor::emitDisappearEffect
+0x00000071011d6cbc,U,000460,ksys::act::Actor::emitDieEffect
 0x00000071011d6e88,U,000560,ksys::act::Actor::emitChemicalTransformOrBurnedOut
 0x00000071011d70b8,U,000132,ksys::act::Actor::killWithDropsAndEffects
 0x00000071011d713c,U,000020,ksys::act::Actor::isWaitRevivalForUsed
@@ -92730,7 +92730,7 @@ Address,Quality,Size,Name
 0x00000071011d8260,U,001108,ksys::act::ImpulseBaseProcLink::fillFromContact
 0x00000071011d86b4,U,000024,ksys::act::Actor::getPhysicsMtx
 0x00000071011d86cc,U,000076,ksys::act::Actor::getMass
-0x00000071011d8718,U,000700,ksys::act::Actor::applyHitImpulse
+0x00000071011d8718,U,000700,ksys::act::Actor::applyImpulseImpl
 0x00000071011d89d4,U,000036,ksys::act::Actor::getDepthInWater
 0x00000071011d89f8,U,000024,ksys::act::Actor::getBoneController
 0x00000071011d8a10,U,000036,ksys::act::Actor::getBoneControlSpine
@@ -92858,7 +92858,7 @@ Address,Quality,Size,Name
 0x00000071011de420,O,000156,_ZN4ksys3act2ai2Ai4calcEv
 0x00000071011de4bc,O,000076,_ZN4ksys3act2ai2Ai24handlePendingChildChangeEv
 0x00000071011de508,U,000276,ksys::act::ai::Ai::changeAS
-0x00000071011de61c,U,000024,ksys::act::ai::Ai::checkAS
+0x00000071011de61c,U,000024,ksys::act::ai::Ai::isFinishedAS
 0x00000071011de634,O,000040,_ZNK4ksys3act2ai2Ai21hasPendingChildChangeEv
 0x00000071011de65c,O,000344,_ZNK4ksys3act2ai2Ai11getChildIdxERKN4sead14SafeStringBaseIcEE
 0x00000071011de7b4,O,000440,_ZN4ksys3act2ai2Ai11changeChildEjPNS1_15InlineParamPackE
@@ -94589,8 +94589,8 @@ Address,Quality,Size,Name
 0x000000710124474c,U,000564,ksys::act::ClusteredRenderer::releaseClusterEffects
 0x0000007101244980,U,000728,ksys::act::ClusteredRenderer::unloadClusterResources
 0x0000007101244c58,U,000592,ksys::act::ClusteredRenderer::shiftClusterGrid
-0x0000007101244ea8,U,001220,ksys::act::ClusteredRenderer::loadX
-0x000000710124536c,U,003384,ksys::act::ClusteredRenderer::loadX_0
+0x0000007101244ea8,U,001220,ksys::act::ClusteredRenderer::requestLoadCluster
+0x000000710124536c,U,003384,ksys::act::ClusteredRenderer::parseCluster
 0x00000071012460a4,U,003864,ksys::act::ClusteredRenderer::loadClusterModels
 0x0000007101246fbc,U,001164,ksys::act::ClusteredRenderer::loadThreadStep
 0x0000007101247448,U,000084,ksys::act::ClusteredRenderer::requestDraw
@@ -94666,13 +94666,13 @@ Address,Quality,Size,Name
 0x00000071012540ac,U,000636,ksys::act::LODMgr::applyLodStateToActor
 0x0000007101254328,U,000108,ksys::act::LODMgr::requestDrawModels
 0x0000007101254394,U,000432,ksys::act::LODMgr::calcActorLodBoundsAndDistSq
-0x0000007101254544,U,000496,ksys::act::LODMgr::calcLodStateVisibility
+0x0000007101254544,U,000496,ksys::act::LODMgr::calcLodLevel
 0x0000007101254734,U,000552,ksys::act::LODMgr::updateCalcSkipFlag
 0x000000710125495c,U,000036,ksys::act::LODMgr::recordSystemTick
 0x0000007101254980,U,000004,ksys::act::LODMgr::postCalc
 0x0000007101254984,U,001012,ksys::act::LODMgr::updateLoadDistanceMultipliers
 0x0000007101254d78,U,000076,
-0x0000007101254dc4,U,000892,ksys::act::LODMgr::overrideDrawDist
+0x0000007101254dc4,U,000892,ksys::act::LODMgr::overrideActorDistances
 0x0000007101255140,U,000904,ksys::act::LODMgr::getLoadDistanceMultiplier
 0x00000071012554c8,U,000440,ksys::act::LODMgr::drawScene
 0x0000007101255680,U,000072,sinit_actLodMgr
@@ -94738,7 +94738,7 @@ Address,Quality,Size,Name
 0x0000007101258abc,U,000012,
 0x0000007101258ac8,U,000340,ksys::as::ASInstance::init
 0x0000007101258c1c,U,000044,ksys::as::ASInstance::selectWorkBuffer
-0x0000007101258c48,U,000056,ksys::as::ASInstance::rewindWorkBuffer
+0x0000007101258c48,U,000056,ksys::as::ASInstance::selectPrevWorkBuffer
 0x0000007101258c80,U,000064,ksys::as::ASInstance::advanceWorkSlot
 0x0000007101258cc0,U,000020,ksys::as::ASInstance::getResource
 0x0000007101258cd4,U,000072,ksys::as::ASInstance::getElementWork
@@ -94751,7 +94751,7 @@ Address,Quality,Size,Name
 0x0000007101258e14,U,000012,
 0x0000007101258e20,U,000012,
 0x0000007101258e2c,U,000012,ksys::as::ASInstance::getModel
-0x0000007101258e38,U,000276,ksys::as::ASInstance::setPlayRequest
+0x0000007101258e38,U,000276,ksys::as::ASInstance::setupAS
 0x0000007101258f4c,U,000368,ksys::as::ASInstance::resetFrameState
 0x00000071012590bc,U,000384,ksys::as::ASInstance::clearPerFrameEventStates
 0x000000710125923c,U,000056,ksys::as::ASInstance::clearASNames

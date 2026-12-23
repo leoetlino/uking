@@ -35,7 +35,7 @@ public:
     virtual ~Query() = default;
 
     bool init(sead::Heap* heap);
-    const char* getName() const;
+    const char* getClassName() const;
 
     bool getStaticParam(const f32** value, const sead::SafeString& param) const;
 
