@@ -100,7 +100,7 @@ bool ResourceBinder::isSuccess() const {
     if (isBusy())
         return false;
 
-    if (!mUnit || !mUnit->isParseOk())
+    if (!mUnit || !mUnit->isReady())
         return false;
 
     return true;
@@ -411,7 +411,7 @@ void ResourceBinder::resetUnitFlag20000IfSuccess() {
     if (isBusy())
         return;
 
-    if (!mUnit || !mUnit->isParseOk())
+    if (!mUnit || !mUnit->isReady())
         return;
 
     if (unit)

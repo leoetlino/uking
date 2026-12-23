@@ -104,7 +104,7 @@ public:
     bool isStatus1() const;
     bool needsParse() const;
     bool isStatus9_12_15() const;
-    bool isParseOk() const;
+    bool isReady() const;
     bool isStatusFlag8000Set() const;
     bool isLinkedToResourceMgrTask() const;
     size_t getHeapSize() const;
@@ -184,7 +184,7 @@ private:
         _80000 = 0x80000,
     };
 
-    void adjustHeapAndArena();
+    void requestHeapAdjust();
 
     void doLoad();
     void doRetryLoad();

@@ -168,9 +168,8 @@ public:
     bool canUseSdCard() const;
     bool isHostPath(const sead::SafeString& path) const;
 
-    bool dropSFromExtensionIfNeeded(const sead::SafeString& path,
-                                    sead::BufferedSafeString& new_path, s32 dot_idx,
-                                    const sead::SafeString& extension) const;
+    bool shouldLoadCompressed(const sead::SafeString& path, sead::BufferedSafeString& new_path,
+                              s32 dot_idx, const sead::SafeString& extension) const;
 
     void unloadSeadResource(sead::Resource* resource);
 
