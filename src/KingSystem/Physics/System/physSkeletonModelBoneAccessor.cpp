@@ -316,7 +316,7 @@ void SkeletonModelBoneAccessor::copyHavokPoseToModel(EnableScale enable_scale) c
 
         hkTransform hk_transform;
         const_cast<hkQsTransformf&>(hk_bones[bone_idx]).fastRenormalize();
-        hk_bones[bone_idx].copyToTransform(hk_transform);
+        hk_bones[bone_idx].copyToTransformNoScale(hk_transform);
 
         sead::Vector3f scale = toVec3(hk_bones[bone_idx].getScale());
         sead::Matrix34f transform;

@@ -104025,7 +104025,7 @@ Address,Quality,Size,Name
 0x000000710158f4a8,L,000092,
 0x000000710158f504,L,001264,_ZN25hkMatrixDecompositionImplIfE15decomposeMatrixERK10hkMatrix4fRNS0_13DecompositionE
 0x000000710158f9f4,L,000064,hkQsTransformf::setFromTransformNoScale
-0x000000710158fa34,L,000052,hkQsTransformf::copyToTransform
+0x000000710158fa34,L,000052,hkQsTransformf::copyToTransformNoScale
 0x000000710158fa68,L,000080,
 0x000000710158fab8,L,000152,
 0x000000710158fb50,L,000144,hkQsTransformf::isOk
