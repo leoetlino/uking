@@ -47,9 +47,9 @@ public:
     resetLifeToBeforeSwordPull();     // requires HeartDisplayMgr (0x25D6578) and PlayerBase vtable
     void saveLifeInfoForSwordPull();  // requires PlayerBase vtable
     void recoverLife();
-    void setStaminaCurrentMax(f32 max_stamina);
-    f32 getStaminaCurrentMax() const;
-    void updateStaminaCurrentMaxFromGameData();
+    void setStamina(f32 stamina);
+    f32 getStamina() const;
+    void updateStaminaFromGameData();
     void setStaminaMax(f32 max_stamina);
     f32 getStaminaMax() const;
     void updateStaminaMaxFromGameData();
@@ -109,7 +109,7 @@ private:
     sead::Vector3f mPlayerPos{0, 0, 0};
     sead::Vector3f mPlayerPosForPostCalc{0, 0, 0};
     f32 mMaxHeartValue = 0;
-    f32 mStaminaCurrentMax = 1000;  // 1000 = 1 wheel
+    f32 mStamina = 1000;  // 1000 = 1 wheel
     f32 mStaminaMax = 1000;
     f32 mLifeBeforeSwordPull = 0;
     f32 mExtraLifeBeforeSwordPull = 0;

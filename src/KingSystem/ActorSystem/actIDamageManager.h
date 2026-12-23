@@ -40,7 +40,7 @@ public:
 
     virtual u32 getDamage() = 0;
     virtual s32 getField48() = 0;
-    virtual s32 getMinDmg() = 0;
+    virtual s32 getMinShieldDmg() = 0;
     virtual s32 getField50() = 0;
     virtual s32 getField54() = 0;
     virtual bool checkDamageFlags() = 0;

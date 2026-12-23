@@ -142,7 +142,7 @@ void DamageManagerBase::preDelete1() {
 }
 
 bool DamageManagerBase::canTakeDamage() {
-    u32 damageTypeMaybe = getDamageFromTypeIndex(getField50());
+    u32 damageTypeMaybe = getDamageReactionColumn(getField50());
     if (!DamageInfoMgr::instance()) {
         return false;
     }
@@ -173,11 +173,11 @@ void DamageManagerBase::getForcedDamage(u32* a2, u32* a3, u32* a4, u32* a5, u32*
     *a4 = forced_damage->mMinShieldDmg;
 }
 
-bool DamageManagerBase::addDamage(s64, s32 damage, s32 df48, s32 minDmg, s32 f50, s32 f54,
+bool DamageManagerBase::addDamage(s64, s32 damage, s32 df48, s32 minShieldDmg, s32 f50, s32 f54,
                                   s32 f40) {
     mDamage += damage;
     mField_48 += df48;
-    mMinDmg += minDmg;
+    mMinShieldDmg += minShieldDmg;
 
     if (mField_54 >= f54) {
         return false;
@@ -190,7 +190,7 @@ bool DamageManagerBase::addDamage(s64, s32 damage, s32 df48, s32 minDmg, s32 f50
     return true;
 }
 
-s32 DamageManagerBase::getDamageFromTypeIndex(s32 damageTypeMaybe) {
+s32 DamageManagerBase::getDamageReactionColumn(s32 damageTypeMaybe) {
     if (damageTypeMaybe == 3) {
         return 2;
     }

@@ -65,7 +65,7 @@ public:
 
     u32 getDamage() override;
     s32 getField48() override { return mField_48; }
-    s32 getMinDmg() override { return mMinDmg; }
+    s32 getMinShieldDmg() override { return mMinShieldDmg; }
     s32 getField50() override { return mField_50; }
     s32 getField54() override { return mField_54; }
     bool checkDamageFlags() override { return false; }
@@ -116,14 +116,15 @@ public:
     virtual s32 getAttackDirType() { return 0; }
     virtual s32 getAttackInfoFlagFC() { return 0; }
     virtual s32 isReactionEffectDisabled() { return 0; }
-    virtual void applyAttackInfoStateChangeDamage() {}
+    virtual void applyAttackGuardedReaction() {}
     virtual bool canTakeDamage();
     virtual void applyRequestedDamage() {}
     virtual void getForcedDamage(u32* a2, u32* a3, u32* a4, u32* a5, u32* a6);
-    virtual bool addDamage(s64 a2, s32 damage, s32 df48, s32 minDmg, s32 f50, s32 f54, s32 f40);
+    virtual bool addDamage(s64 a2, s32 damage, s32 df48, s32 minShieldDmg, s32 f50, s32 f54,
+                           s32 f40);
     virtual void onApplyDamage() {}
 
-    virtual s32 getDamageFromTypeIndex(s32 damageTypeMaybe);
+    virtual s32 getDamageReactionColumn(s32 damageTypeMaybe);
 
     void clearCallbacksAndResetDamage();
     void resetDamageInfo();
@@ -137,7 +138,7 @@ private:
     s32 mField_40 = 0;
     s32 mDamage = 0;
     s32 mField_48 = 0;
-    s32 mMinDmg = 0;
+    s32 mMinShieldDmg = 0;
     s32 mField_50 = -1;
     s32 mField_54 = -1;
     s32 mDamageCause = 0;
