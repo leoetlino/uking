@@ -57,12 +57,12 @@ bool Awareness::init(const Awareness::InitArg& arg, sead::Heap* heap) {
     if (!mInstances.instances.isBufferReady())
         return false;
 
-    mLinks2.buffer.allocBufferAssert(arg.num_links2_max, heap);
-    if (!mLinks2.buffer.isBufferReady())
+    mSources.buffer.allocBufferAssert(arg.num_sources_max, heap);
+    if (!mSources.buffer.isBufferReady())
         return false;
 
-    mLinks.buffer.allocBufferAssert(arg.num_links_max, heap);
-    if (!mLinks.buffer.isBufferReady())
+    mNoiseSources.buffer.allocBufferAssert(arg.num_noise_sources_max, heap);
+    if (!mNoiseSources.buffer.isBufferReady())
         return false;
 
     return true;
@@ -179,8 +179,8 @@ bool Awareness::loadSystemData() {
 bool Awareness::initBeforeStageGen() {
     mInstances.count = 0;
     mInstances.ticks = 0;
-    mLinks2.count = 0;
-    mLinks.count = 0;
+    mSources.count = 0;
+    mNoiseSources.count = 0;
     mDeferredJobQueue.clearJobs();
     setPaused(false);
     return true;
@@ -226,16 +226,16 @@ void Awareness::calc() {
     }
 
     mDeferredJobQueue.calc();
-    mLinks2.calc();
-    mLinks.calc();
+    mSources.calc();
+    mNoiseSources.calc();
     resetFlag(Flag::_0);
 }
 
-void Awareness::Links2::calc() {
+void Awareness::Sources::calc() {
     count = 0;
 }
 
-void Awareness::Links::calc() {
+void Awareness::NoiseSources::calc() {
     count = 0;
 }
 
