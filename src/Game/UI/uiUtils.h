@@ -18,8 +18,8 @@ struct WeaponStats {
     /// Attack power (for offensive weapons) or guard power (for shields).
     int power{};
     act::WeaponModifierInfo modifier{};
-    /// Bow modifier value ("add value") or 0 for weapons that are not bows.
-    int bow_add_value{};
+    /// Number of arrows fired by one shot, or 0 for weapons that are not bows.
+    int bow_arrow_num_per_shot{};
 };
 
 bool isMasterSwordItem(const PouchItem& item);
@@ -27,7 +27,7 @@ bool isMasterSwordItem(const PouchItem& item);
 int getItemHitPointRecover(const sead::SafeString& name);
 
 void getWeaponStats(const PouchItem& item, WeaponStats* stats);
-int getBowActorInfoAddValue(const sead::SafeString& name);
+int getBowArrowNumPerShot(const sead::SafeString& name);
 
 int getWeaponInventoryLife(const sead::SafeString& name);
 bool isMasterSwordActorName(const sead::SafeString& name);

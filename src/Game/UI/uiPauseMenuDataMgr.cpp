@@ -219,8 +219,8 @@ int getWeaponPowerSortValue(const PouchItem* item, ksys::act::InfoData* data) {
     WeaponStats stats;
     getWeaponStats(*item, &stats);
     int value = stats.power;
-    if (item->getType() == PouchItemType::Bow && stats.bow_add_value > 1)
-        value *= stats.bow_add_value;
+    if (item->getType() == PouchItemType::Bow && stats.bow_arrow_num_per_shot > 1)
+        value *= stats.bow_arrow_num_per_shot;
     return value;
 }
 
@@ -229,7 +229,7 @@ int getWeaponPowerSortValue(const PouchItem* item, ksys::act::InfoData* data) {
 // NOLINTNEXTLINE(misc-use-internal-linkage)
 int pouchItemSortPredicate(const PouchItem* lhs, const PouchItem* rhs);
 // NOLINTNEXTLINE(misc-use-internal-linkage)
-int pouchItemSortPredicateForArrow(const PouchItem* lhs, const PouchItem* rhs);
+int pouchItemSortPredicateByType(const PouchItem* lhs, const PouchItem* rhs);
 
 PauseMenuDataMgr::PauseMenuDataMgr() {
     mListHeads.fill(nullptr);
@@ -822,7 +822,7 @@ void PauseMenuDataMgr::updateAfterAddingItem(bool only_sort) {
 
     mCategoryToSort = PouchCategory::Invalid;
     auto& items = getItems();
-    items.sort(pouchItemSortPredicateForArrow);
+    items.sort(pouchItemSortPredicateByType);
     if (!only_sort) {
         updateInventoryInfo(items);
         updateListHeads();
@@ -1752,7 +1752,7 @@ bool PauseMenuDataMgr::checkAddOrRemoveItem(const sead::SafeString& name, int co
     return !cannotGetItem(name, count);
 }
 
-int PauseMenuDataMgr::getFreeSlotCount() const {
+int PauseMenuDataMgr::getFreeSlotCountExceptWeaponsAndFood() const {
     const auto lock = sead::makeScopedLock(mCritSection);
 
     const s32 num_items = getItems().size();
@@ -2284,7 +2284,7 @@ int pouchItemSortPredicate(const PouchItem* lhs, const PouchItem* rhs) {
     return (*fn)(lhs, rhs, info_data);
 }
 
-int pouchItemSortPredicateForArrow(const PouchItem* lhs, const PouchItem* rhs) {
+int pouchItemSortPredicateByType(const PouchItem* lhs, const PouchItem* rhs) {
     if (!lhs || !rhs)
         return 0;
 
@@ -2543,7 +2543,7 @@ bool PauseMenuDataMgr::getFromShop(const sead::SafeString& name, int value,
     return true;
 }
 
-int PauseMenuDataMgr::countArmorDye() const {
+int PauseMenuDataMgr::countDyeableArmor() const {
     int count = 0;
     using namespace ksys::act;
     for (const auto& item : getItems()) {
@@ -2567,7 +2567,7 @@ int PauseMenuDataMgr::countAlreadyDyedArmor() const {
     return count;
 }
 
-int PauseMenuDataMgr::getNextHeldItemIndex() const {
+int PauseMenuDataMgr::getHeldItemCount() const {
     for (int i = 0; i < mHeldItems.size(); ++i) {
         if (mHeldItems[i].item == nullptr)
             return i;
@@ -2786,7 +2786,7 @@ void PauseMenuDataMgr::resetEquippedItemArray() {
     mEquippedWeapons.fill({});
 }
 
-bool PauseMenuDataMgr::isOverCategoryLimit(PouchItemType type) const {
+bool PauseMenuDataMgr::isCategoryLimitReached(PouchItemType type) const {
     const auto count = countItems(type);
     switch (type) {
     case PouchItemType::Sword:
