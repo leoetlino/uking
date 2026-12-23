@@ -81,7 +81,7 @@ Address,Quality,Size,Name
 0x0000007100000a84,U,000008,ksys::act::Actor::isDamageCalcDelegatedToParent
 0x0000007100000a8c,U,000008,ksys::act::Actor::isAttackActive
 0x0000007100000a94,U,000008,ksys::act::Actor::getLinkedWeapon
-0x0000007100000a9c,U,000008,ksys::act::Actor::isHeldByEnemy
+0x0000007100000a9c,U,000008,ksys::act::Actor::isParentEnemy
 0x0000007100000aa4,U,000004,ksys::act::Actor::beforeModelMatrixUpdate
 0x0000007100000aa8,U,000008,ksys::act::Actor::calcBoneControl
 0x0000007100000ab0,U,000004,ksys::act::Actor::fixupLinkedActorArray
@@ -319,7 +319,7 @@ Address,Quality,Size,Name
 0x0000007100007168,U,000212,uking::act::CombatActor::hasAnyWeaponAtkHitInfo
 0x000000710000723c,U,000212,uking::act::CombatActor::isAnyWeaponAttackGuarded
 0x0000007100007310,U,000212,uking::act::CombatActor::isAnyWeaponAttackJustGuarded
-0x00000071000073e4,U,000356,uking::act::CombatActor::isEquippedWeaponPreparedMaybe
+0x00000071000073e4,U,000356,uking::act::CombatActor::isEquippedWeaponPrepared
 0x0000007100007548,U,000084,uking::act::CombatActor::isGuard
 0x000000710000759c,U,000536,uking::act::CombatActor::hasShieldInWeaponSlots
 0x00000071000077b4,U,000060,uking::act::CombatActor::isGuardJust
@@ -19899,7 +19899,7 @@ Address,Quality,Size,Name
 0x00000071002ecd4c,U,000116,uking::act::Weapon::masterSwordReturnToForest
 0x00000071002ecdc0,U,000268,
 0x00000071002ececc,U,000340,uking::act::Weapon::getArrowCount
-0x00000071002ed020,U,000188,uking::act::Weapon::getEnemyHeldScale
+0x00000071002ed020,U,000188,uking::act::Weapon::getEnemyEquipScale
 0x00000071002ed0dc,U,000072,uking::act::Weapon::getShieldSurfingFriction
 0x00000071002ed124,U,000336,uking::act::WeaponShockWave::wakeUpActorAndSetAtk
 0x00000071002ed274,U,000068,
@@ -20001,7 +20001,7 @@ Address,Quality,Size,Name
 0x00000071002f1aa4,U,000012,uking::act::Weapon::getDieInfo
 0x00000071002f1ab0,U,000012,uking::act::Weapon::isAttackCalcDelegatedToParent
 0x00000071002f1abc,U,000076,uking::act::Weapon::isDamageCalcDelegatedToParent
-0x00000071002f1b08,U,000008,uking::act::Weapon::isHeldByEnemy
+0x00000071002f1b08,U,000008,uking::act::Weapon::isParentEnemy
 0x00000071002f1b10,U,000160,ksys::game::WeaponBase::getParentActorFromLink
 0x00000071002f1bb0,U,000008,ksys::game::WeaponBase::hasParentActor_
 0x00000071002f1bb8,U,000012,ksys::game::WeaponBase::hasParentActor
@@ -20009,7 +20009,7 @@ Address,Quality,Size,Name
 0x00000071002f1bcc,U,000008,ksys::game::WeaponBase::isParentEqual
 0x00000071002f1bd4,U,000008,uking::act::Weapon::isParentPlayer
 0x00000071002f1bdc,U,000008,uking::act::Weapon::isParentNpc
-0x00000071002f1be4,U,000008,ksys::game::WeaponBase::hasOptionalWeaponMaybe
+0x00000071002f1be4,U,000008,ksys::game::WeaponBase::hasOptionalWeapon
 0x00000071002f1bec,U,000012,uking::act::Weapon::m183
 0x00000071002f1bf8,U,000016,uking::act::Weapon::m184
 0x00000071002f1c08,U,000016,ksys::game::WeaponBase::isEquipRequested
@@ -36120,7 +36120,7 @@ Address,Quality,Size,Name
 0x00000071005d7f4c,U,000432,uking::ai::startWeaponAttackWithDirMaybe
 0x00000071005d80fc,U,000276,uking::ai::requestEquippedWeaponShootArrow
 0x00000071005d8210,U,000276,uking::ai::requestEquippedWeaponShootSkyArrow
-0x00000071005d8324,U,000164,uking::ai::isEquippedWeaponPreparedMaybe
+0x00000071005d8324,U,000164,uking::ai::isEquippedWeaponPrepared
 0x00000071005d83c8,U,000032,
 0x00000071005d83e8,U,000300,uking::ai::getEquippedWeaponByIdx
 0x00000071005d8514,U,000180,uking::ai::isEquippedWeaponArrowNocked
@@ -36195,9 +36195,9 @@ Address,Quality,Size,Name
 0x00000071005db558,U,000060,uking::ai::setBoneControlOffsetAngleUD
 0x00000071005db594,U,000044,
 0x00000071005db5c0,U,000272,uking::ai::drawWeapon
-0x00000071005db6d0,U,000276,uking::ai::holsterWeapon
-0x00000071005db7e4,U,000288,uking::ai::isWeaponHolsteredMaybe
-0x00000071005db904,U,000104,uking::ai::isEquippedWeaponDrawnMaybe
+0x00000071005db6d0,U,000276,uking::ai::sheatheWeapon
+0x00000071005db7e4,U,000288,uking::ai::isWeaponSheathed
+0x00000071005db904,U,000104,uking::ai::isEquippedWeaponDrawn
 0x00000071005db96c,U,000500,uking::ai::findShieldSlotIndex
 0x00000071005dbb60,U,000308,uking::ai::getEquippedWeaponTypeBySlot
 0x00000071005dbc94,U,000392,uking::ai::startThrownPhysics
@@ -81396,15 +81396,15 @@ Address,Quality,Size,Name
 0x0000007100ef345c,U,000368,ksys::game::WeaponBase::updateHiddenFromHolder
 0x0000007100ef35cc,U,000132,ksys::game::WeaponBase::preCalcPaused
 0x0000007100ef3650,U,000020,ksys::game::WeaponBase::postCalc
-0x0000007100ef3664,U,000664,ksys::game::WeaponBase::updateExtraActor
+0x0000007100ef3664,U,000664,ksys::game::WeaponBase::updateOptionalWeapon
 0x0000007100ef38fc,U,000320,ksys::game::WeaponBase::forwardEventBindingRequest
 0x0000007100ef3a3c,U,000020,ksys::game::WeaponBase::getJobPauseState_
 0x0000007100ef3a50,U,000112,ksys::game::WeaponBase::getScaleFromHolderParams
 0x0000007100ef3ac0,U,000188,ksys::game::WeaponBase::getPodName
 0x0000007100ef3b7c,U,000056,ksys::game::WeaponBase::getQuiverName
-0x0000007100ef3bb4,U,000156,ksys::game::WeaponBase::getOptionalWeaponMaybe
-0x0000007100ef3c50,U,000152,ksys::game::WeaponBase::getOptionalWeaponProcMaybe
-0x0000007100ef3ce8,U,000056,ksys::game::WeaponBase::getAttachNodeNameMaybe
+0x0000007100ef3bb4,U,000156,ksys::game::WeaponBase::getOptionalWeapon
+0x0000007100ef3c50,U,000152,ksys::game::WeaponBase::getOptionalWeaponProc
+0x0000007100ef3ce8,U,000056,ksys::game::WeaponBase::getEquipNodeName
 0x0000007100ef3d20,U,001640,ksys::game::WeaponBase::getEquipRotOffset
 0x0000007100ef4388,U,000020,ksys::game::WeaponBase::hasCanPullGiantObjectTag
 0x0000007100ef439c,U,001728,ksys::game::WeaponBase::getEquipTransOffset
@@ -81433,7 +81433,7 @@ Address,Quality,Size,Name
 0x0000007100ef8668,U,000008,ksys::game::WeaponBase::onThrowEnd
 0x0000007100ef8670,U,000216,ksys::game::WeaponBase::getAttackerActor
 0x0000007100ef8748,U,002512,ksys::game::WeaponBase::fixupLinkedActorArray
-0x0000007100ef9118,U,000152,_ZNK4ksys4game10WeaponBase19areExtraActorsReadyEv
+0x0000007100ef9118,U,000152,_ZNK4ksys4game10WeaponBase21isOptionalWeaponReadyEv
 0x0000007100ef91b0,U,000056,ksys::game::WeaponBase::setJobsPausedByHolder
 0x0000007100ef91e8,U,000092,ksys::game::WeaponBase::isSwordOrSpear
 0x0000007100ef9244,U,000144,ksys::game::WeaponBase::isSmallSword
@@ -81481,7 +81481,7 @@ Address,Quality,Size,Name
 0x0000007100efb798,U,000252,ksys::game::WeaponBase::areJobsPausedByHolder
 0x0000007100efb894,U,000288,ksys::game::WeaponBase::checkDerivedRuntimeTypeInfo
 0x0000007100efb9b4,U,000092,ksys::game::WeaponBase::getRuntimeTypeInfo
-0x0000007100efba10,U,000008,ksys::game::WeaponBase::isHeldByEnemy
+0x0000007100efba10,U,000008,ksys::game::WeaponBase::isParentEnemy
 0x0000007100efba18,U,000008,ksys::game::WeaponBase::isSheathed
 0x0000007100efba20,U,000008,ksys::game::WeaponBase::isParentPlayerGrabHold
 0x0000007100efba28,U,000008,ksys::game::WeaponBase::shouldUseSquatPlayerHoldOffset
@@ -81511,7 +81511,7 @@ Address,Quality,Size,Name
 0x0000007100efbad4,U,000008,ksys::game::WeaponBase::getThrowRigidBody
 0x0000007100efbadc,U,000008,ksys::game::WeaponBase::hasNockedArrow
 0x0000007100efbae4,U,000008,ksys::game::WeaponBase::getArrowCount
-0x0000007100efbaec,U,000036,ksys::game::WeaponBase::getEnemyHeldScale
+0x0000007100efbaec,U,000036,ksys::game::WeaponBase::getEnemyEquipScale
 0x0000007100efbb10,U,000008,ksys::game::WeaponBase::m225
 0x0000007100efbb18,U,000008,ksys::game::WeaponBase::m226
 0x0000007100efbb20,U,000008,ksys::game::WeaponBase::hasHoldOffsetChanged
