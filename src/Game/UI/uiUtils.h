@@ -29,7 +29,7 @@ int getItemHitPointRecover(const sead::SafeString& name);
 void getWeaponStats(const PouchItem& item, WeaponStats* stats);
 int getBowArrowNumPerShot(const sead::SafeString& name);
 
-int getWeaponInventoryLife(const sead::SafeString& name);
+int getWeaponInitialLife(const sead::SafeString& name);
 bool isMasterSwordActorName(const sead::SafeString& name);
 
 void setShowCheckPoint(s32 icon_type, const sead::SafeString& counter_name);
