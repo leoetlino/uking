@@ -94658,10 +94658,10 @@ Address,Quality,Size,Name
 0x0000007101251b08,U,000228,ksys::act::LODMgr::getCameraPosAhead
 0x0000007101251bec,U,003292,ksys::act::LODMgr::calc
 0x00000071012528c8,U,002212,ksys::act::LODMgr::collectLodStatesAndUpdateJobSkipping
-0x000000710125316c,U,001660,ksys::act::LODMgr::calc_x
-0x00000071012537e8,U,000260,ksys::act::LODMgr::calc_x_0
+0x000000710125316c,U,001660,ksys::act::LODMgr::calcEntries
+0x00000071012537e8,U,000260,ksys::act::LODMgr::calcRescue
 0x00000071012538ec,U,000564,ksys::act::LODMgr::NearLodStateList::flagNearest
-0x0000007101253b20,U,000476,ksys::act::LODMgr::calc_x_1
+0x0000007101253b20,U,000476,ksys::act::LODMgr::calcChildren
 0x0000007101253cfc,U,000944,ksys::act::LODMgr::printDebugInfo
 0x00000071012540ac,U,000636,ksys::act::LODMgr::applyLodStateToActor
 0x0000007101254328,U,000108,ksys::act::LODMgr::requestDrawModels
