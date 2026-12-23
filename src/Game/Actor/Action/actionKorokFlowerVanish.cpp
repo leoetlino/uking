@@ -19,9 +19,9 @@ void KorokFlowerVanish::enter_(ksys::act::ai::InlineParamPack* params) {
     auto* main_body = mActor->getMainBody();
     auto* tgt_body = mActor->getTgtBody();
     if (main_body != nullptr && tgt_body != nullptr) {
-        main_body->setContactAll();
+        main_body->setContactNone();
         main_body->setFlag200();
-        tgt_body->setContactAll();
+        tgt_body->setContactNone();
         tgt_body->setFlag200();
     }
 }

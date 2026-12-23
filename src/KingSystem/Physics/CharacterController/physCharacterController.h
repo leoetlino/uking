@@ -13,8 +13,8 @@ public:
     };
 
     void addRigidBodyToWorld();
-    void setContactNone();
-    void enableContactLayer(ContactLayer);
+    void setContactAll();
+    void disableContactLayer(ContactLayer);
 };
 
 }  // namespace ksys::phys

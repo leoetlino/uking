@@ -44,7 +44,7 @@ void RagdollRigidBody::init(sead::Heap* heap) {
 
 u32 RagdollRigidBody::getCollisionMasks(RigidBody::CollisionMasks* masks, const u32* shape_key,
                                         const sead::Vector3f& contact_point) {
-    masks->ignored_layers = ~mContactMask;
+    masks->enabled_layers = ~mContactMask;
     masks->collision_filter_info = getCollisionFilterInfo();
     MaterialMaskData data;
     data.material = Material::Ragdoll;
@@ -52,22 +52,22 @@ u32 RagdollRigidBody::getCollisionMasks(RigidBody::CollisionMasks* masks, const 
     return 0;
 }
 
-void RagdollRigidBody::enableContactLayer(ContactLayer layer, bool alt_mask) {
+void RagdollRigidBody::disableContactLayer(ContactLayer layer, bool alt_mask) {
     (!alt_mask ? mContactMask1 : mContactMask2) |= 1 << getLayerBit(layer);
     updateContactMask();
 }
 
-void RagdollRigidBody::disableContactLayer(ContactLayer layer, bool alt_mask) {
+void RagdollRigidBody::enableContactLayer(ContactLayer layer, bool alt_mask) {
     (!alt_mask ? mContactMask1 : mContactMask2) &= ~(1 << getLayerBit(layer));
     updateContactMask();
 }
 
-void RagdollRigidBody::setContactAll(bool alt_mask) {
+void RagdollRigidBody::setContactNone(bool alt_mask) {
     (!alt_mask ? mContactMask1 : mContactMask2) = ~0;
     updateContactMask();
 }
 
-void RagdollRigidBody::setContactNone(bool alt_mask) {
+void RagdollRigidBody::setContactAll(bool alt_mask) {
     (!alt_mask ? mContactMask1 : mContactMask2) = 0;
     updateContactMask();
 }

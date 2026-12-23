@@ -74,7 +74,7 @@ const Shape* CompoundShapeRigidBody::getShape_() const {
 
 u32 CompoundShapeRigidBody::getCollisionMasks(RigidBody::CollisionMasks* masks, const u32* unk,
                                               const sead::Vector3f& contact_point) {
-    masks->ignored_layers = ~mContactMask;
+    masks->enabled_layers = ~mContactMask;
     masks->collision_filter_info = getCollisionFilterInfo();
     masks->material_mask = getMaterialMask(unk != nullptr ? int(*unk) : 0).getRawData();
     return 0;

@@ -21,28 +21,28 @@ namespace ksys::phys {
 
 using ContactFlag = RigidBodyMotionEntity::ContactFlag;
 
-static bool shouldProcessEntityContact(sead::BitFlag32 ignored_layers_a,
-                                       sead::BitFlag32 ignored_layers_b, ContactLayer layer_a,
+static bool shouldDisableEntityContact(sead::BitFlag32 enabled_layers_a,
+                                       sead::BitFlag32 enabled_layers_b, ContactLayer layer_a,
                                        ContactLayer layer_b) {
     auto* filter = System::instance()->getGroupFilter(ContactLayerType::Entity);
     return filter->shouldContactNeverBeIgnored(layer_a, layer_b) ||
-           ignored_layers_a.isOffBit(layer_b) || ignored_layers_b.isOffBit(layer_a);
+           enabled_layers_a.isOffBit(layer_b) || enabled_layers_b.isOffBit(layer_a);
 }
 
-static bool shouldProcessEntityContact(u32 ignored_layers_a, u32 ignored_layers_b,
+static bool shouldDisableEntityContact(u32 enabled_layers_a, u32 enabled_layers_b,
                                        ContactLayer layer_a, ContactLayer layer_b) {
-    return shouldProcessEntityContact(sead::BitFlag32(ignored_layers_a),
-                                      sead::BitFlag32(ignored_layers_b), layer_a, layer_b);
+    return shouldDisableEntityContact(sead::BitFlag32(enabled_layers_a),
+                                      sead::BitFlag32(enabled_layers_b), layer_a, layer_b);
 }
 
-static bool shouldProcessEntityContact(const RigidBody* body_a, const RigidBody* body_b) {
-    const auto ignored_layers_a = body_a->getIgnoredLayers();
-    const auto ignored_layers_b = body_b->getIgnoredLayers();
+static bool shouldDisableEntityContact(const RigidBody* body_a, const RigidBody* body_b) {
+    const auto enabled_layers_a = body_a->getEnabledLayers();
+    const auto enabled_layers_b = body_b->getEnabledLayers();
 
     const auto layer_a = body_a->getContactLayer();
     const auto layer_b = body_b->getContactLayer();
 
-    return shouldProcessEntityContact(ignored_layers_a, ignored_layers_b, layer_a, layer_b);
+    return shouldDisableEntityContact(enabled_layers_a, enabled_layers_b, layer_a, layer_b);
 }
 
 // TODO: rename
@@ -79,15 +79,15 @@ void EntityWorldContactListener::collisionAddedCallback(const hkpCollisionEvent&
 
     handleCollisionAdded(event, body_a, body_b);
 
-    const auto ignored_layers_a = body_a->getIgnoredLayers();
-    const auto ignored_layers_b = body_b->getIgnoredLayers();
+    const auto enabled_layers_a = body_a->getEnabledLayers();
+    const auto enabled_layers_b = body_b->getEnabledLayers();
 
     const auto layer_a = body_a->getContactLayer();
     const auto layer_b = body_b->getContactLayer();
 
-    bool should_process =
-        shouldProcessEntityContact(ignored_layers_a, ignored_layers_b, layer_a, layer_b);
-    if (!should_process) {
+    bool should_disable =
+        shouldDisableEntityContact(enabled_layers_a, enabled_layers_b, layer_a, layer_b);
+    if (!should_disable) {
         setMagneMassScalingForContactIfNeeded(event, body_a, body_b);
         setImpulseScalingForTerrainContact(event, body_a, body_b);
     }
@@ -100,7 +100,7 @@ void EntityWorldContactListener::collisionAddedCallback(const hkpCollisionEvent&
         body_b->onCollisionAdded();
     }
 
-    if (!should_process && m15(body_a, body_b)) {
+    if (!should_disable && m15(body_a, body_b)) {
         mMgr->addImpulseEntry(body_a, body_b);
     }
 }
@@ -187,12 +187,12 @@ static bool unkLayerCheck(const RigidBody* body_a, const RigidBody* body_b, Cont
     return false;
 }
 
-bool EntityWorldContactListener::contactPointCallbackImpl(u32 ignored_layers_a,
-                                                          u32 ignored_layers_b, RigidBody* body_a,
+bool EntityWorldContactListener::contactPointCallbackImpl(u32 enabled_layers_a,
+                                                          u32 enabled_layers_b, RigidBody* body_a,
                                                           RigidBody* body_b, ContactLayer layer_a,
                                                           ContactLayer layer_b,
                                                           const hkpContactPointEvent& event) {
-    if (shouldProcessEntityContact(ignored_layers_a, ignored_layers_b, layer_a, layer_b) ||
+    if (shouldDisableEntityContact(enabled_layers_a, enabled_layers_b, layer_a, layer_b) ||
         (_91 && unkLayerCheck(body_a, body_b, layer_a, layer_b))) {
         disableContact(event);
 
@@ -503,7 +503,7 @@ bool EntityWorldContactListener::regularContactPointCallback(const hkpContactPoi
                 removeViscousSurfaceModifier(event);
             }
         } else if (field90 && needsMagneMassScaling(event, body_a, body_b) &&
-                   !shouldProcessEntityContact(body_a, body_b)) {
+                   !shouldDisableEntityContact(body_a, body_b)) {
             updateMotionAccessorFlagsForMagneMassScaling(body_a, body_b);
             setMagneMassScalingForContact(event, body_a, body_b);
         }

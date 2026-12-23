@@ -78,12 +78,12 @@ void ContactListener::contactPointCallback(const hkpContactPointEvent& event) {
     if (event.m_contactPoint->getPosition().getInt24W() == hkpCharacterRigidBody::m_magicNumber) {
         const auto layer_a = body_a->getContactLayer();
         const auto layer_b = body_b->getContactLayer();
-        const u32 ignored_layers_a = ~body_a->getContactMask();
-        const u32 ignored_layers_b = ~body_b->getContactMask();
+        const u32 enabled_layers_a = ~body_a->getContactMask();
+        const u32 enabled_layers_b = ~body_b->getContactMask();
 
         static_cast<void>(System::instance()->getGroupFilter(mLayerType));
 
-        contactPointCallbackImpl(ignored_layers_a, ignored_layers_b, body_a, body_b, layer_a,
+        contactPointCallbackImpl(enabled_layers_a, enabled_layers_b, body_a, body_b, layer_a,
                                  layer_b, event);
 
     } else if (event.m_type == hkpContactPointEvent::TYPE_MANIFOLD) {
@@ -109,7 +109,7 @@ bool ContactListener::manifoldContactPointCallback(const hkpContactPointEvent& e
     const auto layer_a = filter->getCollisionFilterInfoLayer(masks_a.collision_filter_info);
     const auto layer_b = filter->getCollisionFilterInfoLayer(masks_b.collision_filter_info);
 
-    if (!contactPointCallbackImpl(masks_a.ignored_layers, masks_b.ignored_layers, body_a, body_b,
+    if (!contactPointCallbackImpl(masks_a.enabled_layers, masks_b.enabled_layers, body_a, body_b,
                                   layer_a, layer_b, event)) {
         return false;
     }
@@ -178,7 +178,7 @@ bool ContactListener::regularContactPointCallback(const hkpContactPointEvent& ev
     const auto i = layer_a - int(mLayerBase);
     const auto j = layer_b - int(mLayerBase);
 
-    const bool result = contactPointCallbackImpl(masks_a.ignored_layers, masks_b.ignored_layers,
+    const bool result = contactPointCallbackImpl(masks_a.enabled_layers, masks_b.enabled_layers,
                                                  body_a, body_b, layer_a, layer_b, event);
     if (result)
         m11(event, masks_a, masks_b, body_a, body_b);
@@ -483,7 +483,7 @@ void ContactListener::unregisterCollisionWithBody(RigidBody* body) {
     }
 }
 
-bool ContactListener::contactPointCallbackImpl(u32 ignored_layers_a, u32 ignored_layers_b,
+bool ContactListener::contactPointCallbackImpl(u32 enabled_layers_a, u32 enabled_layers_b,
                                                RigidBody* body_a, RigidBody* body_b,
                                                ContactLayer layer_a, ContactLayer layer_b,
                                                const hkpContactPointEvent& event) {

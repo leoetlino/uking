@@ -53,9 +53,9 @@ struct RigidBodyCollisionMasks {
     u32 material_mask;
     /// EntityCollisionFilterInfo or ReceiverMask.
     u32 collision_filter_info;
-    /// Contact layers we do not collide with.
+    /// Contact layers we collide with.
     /// One bit per ContactLayer -- layers are relative to the layer base value.
-    u32 ignored_layers;
+    u32 enabled_layers;
 };
 
 class RigidBody : public sead::IDisposer, public RigidBase {
@@ -221,13 +221,13 @@ public:
 
     void updateCollidableQualityType(bool high_quality);
 
-    void enableContactLayer(ContactLayer layer);
     void disableContactLayer(ContactLayer layer);
+    void enableContactLayer(ContactLayer layer);
     void setContactMask(u32);
-    void setContactAll();
     void setContactNone();
+    void setContactAll();
     sead::BitFlag32 getContactMask() const { return mContactMask; }
-    sead::BitFlag32 getIgnoredLayers() const { return ~getContactMask(); }
+    sead::BitFlag32 getEnabledLayers() const { return ~getContactMask(); }
 
     void enableGroundCollision(bool enabled);
     bool isGroundCollisionEnabled() const;
@@ -622,6 +622,7 @@ protected:
     sead::CriticalSection mCS;
     sead::TypedBitFlag<Flag, sead::Atomic<u32>> mFlags{};
     sead::TypedBitFlag<MotionFlag, sead::Atomic<u32>> mMotionFlags{};
+    /// Contacts with layers whose bit is set are disabled.
     sead::BitFlag32 mContactMask{};
     hkpRigidBody* mHkBody;
     UserTag* mUserTag = nullptr;

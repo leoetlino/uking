@@ -111,14 +111,6 @@ void RigidBodySet::setTransform(const sead::Matrix34f& mtx) {
         body.setTransform(mtx);
 }
 
-void RigidBodySet::enableContactLayer(ContactLayer layer) {
-    const auto type = getContactLayerType(layer);
-    for (auto& body : mRigidBodies) {
-        if (body.getLayerType() == type)
-            body.enableContactLayer(layer);
-    }
-}
-
 void RigidBodySet::disableContactLayer(ContactLayer layer) {
     const auto type = getContactLayerType(layer);
     for (auto& body : mRigidBodies) {
@@ -127,9 +119,17 @@ void RigidBodySet::disableContactLayer(ContactLayer layer) {
     }
 }
 
-void RigidBodySet::disableAllContactLayers() {
+void RigidBodySet::enableContactLayer(ContactLayer layer) {
+    const auto type = getContactLayerType(layer);
+    for (auto& body : mRigidBodies) {
+        if (body.getLayerType() == type)
+            body.enableContactLayer(layer);
+    }
+}
+
+void RigidBodySet::enableAllContactLayers() {
     for (auto& body : mRigidBodies)
-        body.setContactNone();
+        body.setContactAll();
 }
 
 void RigidBodySet::setScaleAndUpdateImmediately(float scale) {

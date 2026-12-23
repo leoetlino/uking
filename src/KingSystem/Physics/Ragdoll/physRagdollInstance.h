@@ -84,12 +84,12 @@ public:
     // 0x0000007101221424
     void setBoneAnimationWeight(int index, float value);
     void setContactPointInfo(ContactPointInfo* info);
-    void enableContactLayer(ContactLayer layer);
     void disableContactLayer(ContactLayer layer);
-    void setContactAll();
+    void enableContactLayer(ContactLayer layer);
     void setContactNone();
-    void setContactAll(int bone_index);
+    void setContactAll();
     void setContactNone(int bone_index);
+    void setContactAll(int bone_index);
 
     enum class WorldState {
         AddedToWorld = 0,
