@@ -92727,7 +92727,7 @@ Address,Quality,Size,Name
 0x00000071011d8048,U,000224,ksys::act::Actor::removePhysicsFromWorld
 0x00000071011d8128,U,000296,ksys::act::Actor::onMaxPositionExceeded
 0x00000071011d8250,U,000016,ksys::act::Actor::updateImpulseInfo
-0x00000071011d8260,U,001108,ksys::act::ImpulseBaseProcLink::fillFromContact
+0x00000071011d8260,U,001108,ksys::act::ImpulseDamageInfo::fillFromContact
 0x00000071011d86b4,U,000024,ksys::act::Actor::getPhysicsMtx
 0x00000071011d86cc,U,000076,ksys::act::Actor::getMass
 0x00000071011d8718,U,000700,ksys::act::Actor::applyImpulseImpl

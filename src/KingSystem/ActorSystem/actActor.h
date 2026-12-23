@@ -82,7 +82,7 @@ class Actor;
 class ActorCreator;
 class ActorParam;
 class Chemical;
-class ImpulseBaseProcLink;
+class ImpulseDamageInfo;
 class IDamageManager;
 class ModelBindInfo;
 class PreActor;
@@ -460,7 +460,7 @@ protected:
     /* 0x6f8 */ float _6f8 = 0.0;
     /* 0x6fc */ int _6fc = 0;
     /* 0x700 */ int _700 = 0;
-    /* 0x708 */ ImpulseBaseProcLink* mImpulseBaseProcLink = nullptr;
+    /* 0x708 */ ImpulseDamageInfo* mImpulseDamageInfo = nullptr;
     /* 0x710 */ sead::TypedBitFlag<StasisFlag> mStasisFlags;  // TODO: probably need to rename this
     /* 0x714 */ float mLodLoadDistanceMultiplier = 1.0;
     /* 0x718 */ float _718 = 0.0;
