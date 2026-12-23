@@ -96,18 +96,18 @@ public:
     void release(PreActor* obj, bool a1);
     bool allocLinksToSelf(s32 num_links, sead::Heap* heap);
 
-    bool addTargetLinkAndReadParams(PreActor* src, PreActorLink* link, PreActor* dest);
+    bool addLinkToSelf(PreActor* src, PreActorLink* link, PreActor* dest);
     void spawnGenGroupActors(PreActor* obj);
-    bool checkCreateLinkRevival() const;
-    bool checkDeleteLinkRevival() const;
+    bool isCreateLinkSrcOff() const;
+    bool isDeleteLinkSrcOn() const;
 
     PreActorLink* findLinkWithType(MapLinkDefType t);
     PreActorLink* findLinkWithType_0(MapLinkDefType t);
 
     void setGenGroup(PreActorLinkGroup* group);
 
-    bool checkCreateOrDeleteLinkRevival() const {
-        return checkDeleteLinkRevival() || checkCreateLinkRevival();
+    bool isCreateLinkSrcOffOrDeleteLinkSrcOn() const {
+        return isDeleteLinkSrcOn() || isCreateLinkSrcOff();
     }
 
     PreActor* mCreateLinkSrcPreActor = nullptr;

@@ -55,7 +55,7 @@ public:
         RevivalUnderGodTimeOrNoneForUsed = 22,
         EnableRemainsScene = 23,
         _24 = 24,
-        EnemyOrNpc_DisableFlashback = 25,
+        DisabledInFlashback = 25,
         ObjTree = 26,
         LimitYDiff = 27,
         IsGrassCut = 28,

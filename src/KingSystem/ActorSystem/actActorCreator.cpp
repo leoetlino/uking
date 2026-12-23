@@ -196,7 +196,7 @@ void ActorCreator::addScale(frm::ActorInstParamPack& pack, const sead::Vector3f&
     pack.getBuffer().add(scale, key);
 }
 
-bool ActorCreator::isAITreeParam(const frm::ActorInstParamPack::Entry& entry) {
+bool ActorCreator::isAITreeParamMarker(const frm::ActorInstParamPack::Entry& entry) {
     return sead::SafeString("=AT") == entry.key;
 }
 

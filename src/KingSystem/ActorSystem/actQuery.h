@@ -68,7 +68,7 @@ protected:
     template <typename T>
     bool getDynamicParamImpl(T** value, const sead::SafeString& param, AIDefParamType type,
                              T* default_value) const {
-        *value = static_cast<T*>(mParamPack.getAITreeVariablePointer(param, type));
+        *value = static_cast<T*>(mParamPack.getVariablePointer(param, type));
         if (*value)
             return true;
         *value = default_value;

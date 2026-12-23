@@ -166,9 +166,9 @@ public:
     void setFlag(ActorFlag flag, bool on);
     bool fadeoutDelete(DeleteType type, DeleteReason reason, bool* ok = nullptr);
 
-    void setProperties(int x, const sead::Matrix34f& mtx, const sead::Vector3f& vel,
-                       const sead::Vector3f& ang_vel, const sead::Vector3f& scale,
-                       bool is_life_infinite, int i, int life) const;
+    void wakeUpWithProperties(int x, const sead::Matrix34f& mtx, const sead::Vector3f& vel,
+                              const sead::Vector3f& ang_vel, const sead::Vector3f& scale,
+                              bool is_life_infinite, int i, int life) const;
 
     // FIXME: figure out return types, parameters and names
     virtual s32 getMaxLife();
@@ -250,7 +250,7 @@ public:
     virtual void m106();
     virtual void forceJobPushes();
     virtual void initMaterialAnim();
-    virtual void getMaxASSlotCount();
+    virtual void getMaxSkeletalAnimCount();
     virtual void getCameraAlphaHideShallow();
     virtual void getCameraAlphaHideShallowInstant();
     virtual void getCameraAlphaHideDeep();
@@ -258,7 +258,7 @@ public:
     virtual void updateAS();
     virtual void adjustAnimPose();
     virtual void updateASKeys();
-    virtual void forwardEventJoinRequest();
+    virtual void forwardEventBindingRequest();
     virtual void setStoppedByEvent();
     virtual void getIkController();
     virtual void playAS();
@@ -282,7 +282,7 @@ public:
     virtual void isDamageCalcDelegatedToParent();
     virtual void getModelOpacity();
     virtual void isAttackActive();
-    virtual void getHeldWeapon();
+    virtual void getLinkedWeapon();
     virtual void isHeldByEnemy();
     virtual void connectActorEditorNode();
     virtual void disconnectActorEditorNode();

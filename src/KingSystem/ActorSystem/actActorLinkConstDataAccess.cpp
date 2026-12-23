@@ -196,23 +196,24 @@ bool ActorLinkConstDataAccess::wakeUp(frm::BaseProc::SleepWakeReason reason) con
     return true;
 }
 
-bool ActorLinkConstDataAccess::setProperties(int x, const sead::Matrix34f& mtx,
-                                             const sead::Vector3f& vel,
-                                             const sead::Vector3f& ang_vel,
-                                             const sead::Vector3f& scale, bool is_life_infinite,
-                                             int i, int life) const {
+bool ActorLinkConstDataAccess::wakeUpWithProperties(int x, const sead::Matrix34f& mtx,
+                                                    const sead::Vector3f& vel,
+                                                    const sead::Vector3f& ang_vel,
+                                                    const sead::Vector3f& scale,
+                                                    bool is_life_infinite, int i, int life) const {
     auto* actor = getActor();
     if (!actor)
         return false;
-    actor->setProperties(x, mtx, vel, ang_vel, scale, is_life_infinite, i, life);
+    actor->wakeUpWithProperties(x, mtx, vel, ang_vel, scale, is_life_infinite, i, life);
     return true;
 }
 
-bool ActorLinkConstDataAccess::setProperties(const sead::Matrix34f& mtx, const sead::Vector3f& vel,
-                                             const sead::Vector3f& ang_vel,
-                                             const sead::Vector3f& scale, bool is_life_infinite,
-                                             int i, int life) const {
-    return setProperties(0, mtx, vel, ang_vel, scale, is_life_infinite, i, life);
+bool ActorLinkConstDataAccess::wakeUpWithProperties(const sead::Matrix34f& mtx,
+                                                    const sead::Vector3f& vel,
+                                                    const sead::Vector3f& ang_vel,
+                                                    const sead::Vector3f& scale,
+                                                    bool is_life_infinite, int i, int life) const {
+    return wakeUpWithProperties(0, mtx, vel, ang_vel, scale, is_life_infinite, i, life);
 }
 
 bool ActorLinkConstDataAccess::isStateSleep() const {
@@ -258,7 +259,7 @@ const sead::SafeString& ActorLinkConstDataAccess::getAttackSpHitTag() const {
     return actor->getParam()->getRes().mGParamList->getAttack()->mSpHitTag.ref();
 }
 
-const sead::SafeString& ActorLinkConstDataAccess::getAttackWeakHitTag() const {
+const sead::SafeString& ActorLinkConstDataAccess::getAttackSpWeakHitActor() const {
     auto* actor = getActor();
     if (!actor)
         return sead::SafeString::cEmptyString;

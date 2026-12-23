@@ -21,9 +21,6 @@ enum class RootAiFlag {
     _8 = 8,
 };
 
-// TODO: rename
-enum class RootAiFlag2 {};
-
 class RootAi : public Ai, public IRootAi {
     SEAD_RTTI_OVERRIDE(RootAi, Ai)
 public:
@@ -104,7 +101,7 @@ private:
     sead::Atomic<f32> _168 = 1.0;
     // RootAiFlag
     sead::BitFlag16 _16c;
-    // RootAiFlag2
+    // RootAiFlag (saved at the end of the last calc)
     sead::BitFlag16 _16e;
     ParamPack mMapUnitParams;
     ParamPack mAiTreeParams;

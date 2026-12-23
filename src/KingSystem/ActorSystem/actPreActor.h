@@ -113,10 +113,10 @@ public:
     bool isNoWorkOrAnchor() const;
     bool isMapConstPassive() const;
     bool isMapConstPassive(const PreActorMgr* pa) const;
-    bool isEnemyOrNpc(const PreActorMgr* pa) const;
+    bool isDisabledInFlashback(const PreActorMgr* pa) const;
     bool isRevivalGameDataFlagOn() const;
     bool checkPreActorInfoFlag(const PreActorMgr* pa, PreActorInfo::Flag flag) const;
-    bool checkTraverseFlags() const;
+    bool isDeadOrRemoved() const;
     bool checkRevivalFlag(PreActorInfo::Flag bit) const;
 
     void setRevivalFlagValueIf(PreActorInfo::Flag bit, bool value);
@@ -164,11 +164,11 @@ public:
 
     void* getRails() const;
     void* getRails_0() const;
-    bool setupTargetLinks(PreActor* src, PreActorLink* link, sead::Heap* heap);
+    bool addLinkToSelf(PreActor* src, PreActorLink* link, sead::Heap* heap);
     bool allocLinkData(sead::Heap* heap);
-    void incrementLinkNum();
-    void decrementLinkNum();
-    bool checkCreateOrDeleteLinkRevival() const;
+    void incrementNumLinksToSelf();
+    void decrementNumLinksToSelf();
+    bool isCreateLinkSrcOffOrDeleteLinkSrcOn() const;
 
     bool shouldSkipSpawn() const;
     bool shouldSkipSpawn_(bool x) const;

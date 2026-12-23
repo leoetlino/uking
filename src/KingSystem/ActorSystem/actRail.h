@@ -61,7 +61,7 @@ public:
 
     sead::Vector3f calcTranslate(float progress) const;
     void calcTranslate(sead::Vector3f* pos_out, float progress) const;
-    void calcTranslateRotate(sead::Vector3f* pos_out, sead::Vector3f* rot_out,
+    void calcTranslateAndDir(sead::Vector3f* pos_out, sead::Vector3f* dir_out,
                              float progress) const;
     bool isClosed() const;
     bool isBezier() const;
@@ -138,13 +138,13 @@ public:
 
     bool parse(map::MubinIter* iter, sead::Heap* heap) override;
 
-    Rail* getJunctionRail() const;
+    Rail* getRail() const;
     /// Returns a null-terminated array.
     RailPoint** getJunctionPoints() const;
     void parseJunctions(PlacementRailMgr* placement_rail_mgr, s32 idx, u32 hash, sead::Heap* heap);
 
 protected:
-    Rail* mJunctionRail;
+    Rail* mRail;
     RailPoint** mJunctionPoints;
 };
 

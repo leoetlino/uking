@@ -22,7 +22,7 @@ public:
     bool reenter(ActionBase* other, const sead::SafeString& context) override;
     void postLeave() override { changeChildIdx(InvalidIdx); }
     ActionBase* getChild(s32 idx) const override { return mChildren[idx]; }
-    virtual void getNames(sead::BufferedSafeString* out) const;
+    virtual void appendPreviousPath(sead::BufferedSafeString* out) const;
 
     bool gatherParamsFromChildren(sead::Heap* heap);
 

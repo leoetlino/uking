@@ -45,7 +45,7 @@ void ActorEditorNode::onAiEnter() {
 
     sead::FixedSafeString<0x200> ai_path;
     if (mRootAi)
-        mRootAi->getCurrentName(&ai_path, nullptr);
+        mRootAi->appendCurrentPath(&ai_path, nullptr);
 
     sead::FixedSafeString<0x300> message;
     message.format("[AIPath][FromPick][Actor:%s:%u][AIPath:%s]", mActorName.cstr(), mActorId,

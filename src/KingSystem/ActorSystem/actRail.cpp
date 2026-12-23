@@ -104,12 +104,12 @@ const sead::Vector3f& Rail::getControlPoint(s32 rail_idx, s32 pt_idx) const {
 
 sead::Vector3f Rail::calcTranslate(float progress) const {
     sead::Vector3f pos;
-    calcTranslateRotate(&pos, nullptr, progress);
+    calcTranslateAndDir(&pos, nullptr, progress);
     return pos;
 }
 
 void Rail::calcTranslate(sead::Vector3f* pos_out, float progress) const {
-    calcTranslateRotate(pos_out, nullptr, progress);
+    calcTranslateAndDir(pos_out, nullptr, progress);
 }
 
 bool Rail::isClosed() const {
@@ -196,8 +196,8 @@ RailConnectablePoint::~RailConnectablePoint() {
         util::safeDeleteArray(mJunctionPoints);
 }
 
-Rail* RailConnectablePoint::getJunctionRail() const {
-    return mJunctionRail;
+Rail* RailConnectablePoint::getRail() const {
+    return mRail;
 }
 
 RailPoint** RailConnectablePoint::getJunctionPoints() const {

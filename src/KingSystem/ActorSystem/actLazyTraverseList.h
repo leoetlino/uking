@@ -13,7 +13,7 @@ public:
     explicit LazyTraverseList(sead::Heap* heap);
     ~LazyTraverseList();
     void updateFlags();
-    bool wereFlagsUpdated();
+    bool updateChangedFlags();
 
     bool empty() const { return !mHasEntries; }
 

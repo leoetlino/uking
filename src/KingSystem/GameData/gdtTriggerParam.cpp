@@ -1815,7 +1815,7 @@ bool TriggerParam::shouldSkipRevivingShopItem(bool* is_shop_item, u32 flag_hash,
                 return false;
 
             sead::Vector3f pos;
-            if (!act::System::instance()->getAutoPlacementActorPos(dealer, &pos))
+            if (!act::System::instance()->getRoadNpcPos(dealer, &pos))
                 return false;
 
             col = sead::Mathi::clamp((int(pos.x) + 5000) / 1000, 0, 9);

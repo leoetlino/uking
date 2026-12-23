@@ -101,8 +101,8 @@ bool ParamPack::load(const Actor& actor, const ParamNameTypePairs& pairs, s32 co
     return load(actor, def, heap, AIDefInstParamKind::Dynamic);
 }
 
-void* ParamPack::getAITreeVariablePointer(const sead::SafeString& key, AIDefParamType type,
-                                          bool x) const {
+void* ParamPack::getVariablePointer(const sead::SafeString& key, AIDefParamType type,
+                                    bool x) const {
     return getVariable<void>(key, type, x);
 }
 
@@ -264,7 +264,7 @@ bool ParamPack::setString(const sead::SafeString& value, const sead::SafeString&
     return true;
 }
 
-bool ParamPack::getActor(frm::BaseProc* proc, const sead::SafeString& key) const {
+bool ParamPack::setActor(frm::BaseProc* proc, const sead::SafeString& key) const {
     auto* link = getVariable<frm::BaseProcLink>(key, AIDefParamType::BaseProcLink);
     if (!link)
         return false;
@@ -405,7 +405,7 @@ void InlineParamPack::addPointer(void* value, const sead::SafeString& key, AIDef
     param.type = type;
 }
 
-void InlineParamPack::acquireActor(frm::BaseProc* proc, const sead::SafeString& key, s32 idx) {
+void InlineParamPack::addActor(frm::BaseProc* proc, const sead::SafeString& key, s32 idx) {
     auto& param = getParam(idx);
     param.key = key.cstr();
     param.baseProcLink.acquire(proc, false);

@@ -343,7 +343,7 @@ bool PlacementMap::loadStaticMap_(bool load) {
     return true;
 }
 
-void PlacementMap::unload() {
+void PlacementMap::unloadDynamicMap() {
     sead::ReadWriteLock* rw_lock = &mPa->mLock;
     rw_lock->writeLock();
     mPa->resetGroup(mDynamicGroupIdx);

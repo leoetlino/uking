@@ -20,8 +20,8 @@ public:
     bool isChangeable() const override;
     bool handleMessage_(const Message& message) override;
     bool handleAck_(const MessageAck& message) override;
-    void getCurrentName(sead::BufferedSafeString* name, ActionBase* last) const override;
-    void getNames(sead::BufferedSafeString* out) const override;
+    void appendCurrentPath(sead::BufferedSafeString* path, ActionBase* last) const override;
+    void appendPreviousPath(sead::BufferedSafeString* out) const override;
 };
 
 }  // namespace ksys::act::ai

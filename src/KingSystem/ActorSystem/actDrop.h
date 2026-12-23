@@ -59,7 +59,7 @@ private:
     KSYS_CHECK_SIZE_NX150(Table, 0x108);
 
     bool parse_(u8* data, size_t size, sead::Heap* heap) override;
-    void parseItems_(s32& table_idx);
+    void initItems_(s32& table_idx);
 
     agl::utl::ParameterObj mObj;
     agl::utl::Parameter<s32> mTableNum;
