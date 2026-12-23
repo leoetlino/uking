@@ -25,8 +25,8 @@ public:
     struct InitArg {
         int num_instances_max;
         // TODO: rename
-        int num_links_max;
-        int num_links2_max;
+        int num_noise_sources_max;
+        int num_sources_max;
     };
 
     bool init(const InitArg& arg, sead::Heap* heap);
@@ -99,35 +99,31 @@ private:
         sead::CriticalSection critical_section;
     };
 
-    // FIXME: rename
-    struct Link {
+    struct NoiseSource {
         frm::BaseProcLink link;
         // TODO: physics body?
         void* _10{};
     };
 
-    // FIXME: rename
-    struct Link2 {
-        Link2() { _10 = 0; }
+    struct Source {
+        Source() { _10 = 0; }
         frm::BaseProcLink link;
         u8 _10{};
         u32 _14{};
         void* _18{};
     };
 
-    // FIXME: rename
-    struct Links {
+    struct NoiseSources {
         void calc();
 
-        sead::Buffer<Link> buffer;
+        sead::Buffer<NoiseSource> buffer;
         sead::Atomic<int> count;
     };
 
-    // FIXME: rename
-    struct Links2 {
+    struct Sources {
         void calc();
 
-        sead::Buffer<Link2> buffer;
+        sead::Buffer<Source> buffer;
         sead::Atomic<int> count;
     };
 
@@ -139,8 +135,8 @@ private:
     void resetFlag(Flag flag) { mFlags.resetBit(flag); }
 
     Instances mInstances;
-    Links mLinks;
-    Links2 mLinks2;
+    NoiseSources mNoiseSources;
+    Sources mSources;
     DeferredJobQueue mDeferredJobQueue;
     sead::OrderedSet<TerrorFilter> mTerrorFilters;
     sead::OrderedSet<SensorFilter> mSensorFilters;
