@@ -13839,8 +13839,8 @@ Address,Quality,Size,Name
 0x0000007100207e98,U,000024,_ZN5uking6action21NPCTebaApproachPlayer14handleMessage_ERKN4ksys7MessageE
 0x0000007100207eb0,O,000288,_ZNK5uking6action21NPCTebaApproachPlayer27checkDerivedRuntimeTypeInfoEPKN4sead15RuntimeTypeInfo9InterfaceE
 0x0000007100207fd0,O,000092,_ZNK5uking6action21NPCTebaApproachPlayer18getRuntimeTypeInfoEv
-0x000000710020802c,U,000068,uking::action::NPCTebaApproachPlayer::AttentionBinder::dtorDelete
-0x0000007100208070,U,000008,uking::act::AttentionBinder::resetPayload
+0x000000710020802c,U,000068,uking::action::NPCTebaApproachPlayer::MessageReceiverAttention::dtorDelete
+0x0000007100208070,U,000008,uking::act::MessageReceiverAttention::resetPayload
 0x0000007100208078,U,000096,uking::action::NpcTebaFly::ctor
 0x00000071002080d8,O,000020,_ZN5uking6action10NpcTebaFlyD1Ev
 0x00000071002080ec,O,000052,_ZN5uking6action10NpcTebaFlyD0Ev
@@ -22382,7 +22382,7 @@ Address,Quality,Size,Name
 0x0000007100355818,U,000412,uking::ai::CommonPickedItem::changeToMainButtonChild
 0x00000071003559b4,W,000008,_ZN5uking2ai16CommonPickedItem6leave_Ev
 0x00000071003559bc,U,000088,uking::ai::CommonPickedItem::changeToNormalChild
-0x0000007100355a14,U,000052,uking::ai::CommonPickedItem::resetAttentionBinder
+0x0000007100355a14,U,000052,uking::ai::CommonPickedItem::resetMessageReceiverAttention
 0x0000007100355a48,U,000208,uking::ai::CommonPickedItem::updateAttClientsAndNoticeDo
 0x0000007100355b18,O,000240,_ZN5uking2ai16CommonPickedItem11loadParams_Ev
 0x0000007100355c08,U,000228,uking::ai::CommonPickedItem::updateAttClients
@@ -22390,8 +22390,8 @@ Address,Quality,Size,Name
 0x0000007100355cf4,U,000144,_ZN5uking2ai16CommonPickedItem14handleMessage_ERKN4ksys7MessageE
 0x0000007100355d84,O,000288,_ZNK5uking2ai16CommonPickedItem27checkDerivedRuntimeTypeInfoEPKN4sead15RuntimeTypeInfo9InterfaceE
 0x0000007100355ea4,O,000092,_ZNK5uking2ai16CommonPickedItem18getRuntimeTypeInfoEv
-0x0000007100355f00,U,000068,uking::act::RearmingAttentionBinder::dtorDelete
-0x0000007100355f44,U,000012,uking::act::RearmingAttentionBinder::resetPayload
+0x0000007100355f00,U,000068,uking::act::MessageReceiverAttentionRearming::dtorDelete
+0x0000007100355f44,U,000012,uking::act::MessageReceiverAttentionRearming::resetPayload
 0x0000007100355f50,U,000060,uking::ai::ConditionMoveActionSelect::ctor
 0x0000007100355f8c,O,000004,_ZN5uking2ai25ConditionMoveActionSelectD1Ev
 0x0000007100355f90,O,000036,_ZN5uking2ai25ConditionMoveActionSelectD0Ev
@@ -27051,7 +27051,7 @@ Address,Quality,Size,Name
 0x000000710042d824,O,000004,_ZN5uking2ai20GyroActivateTerminal11loadParams_Ev
 0x000000710042d828,O,000288,_ZNK5uking2ai20GyroActivateTerminal27checkDerivedRuntimeTypeInfoEPKN4sead15RuntimeTypeInfo9InterfaceE
 0x000000710042d948,O,000092,_ZNK5uking2ai20GyroActivateTerminal18getRuntimeTypeInfoEv
-0x000000710042d9a4,U,000068,uking::ai::GyroActivateTerminal::AttentionBinder::dtorDelete
+0x000000710042d9a4,U,000068,uking::ai::GyroActivateTerminal::MessageReceiverAttention::dtorDelete
 0x000000710042d9e8,M,000076,_ZN5uking2ai10HangedLampC1ERKN4ksys3act2ai10ActionBase7InitArgE
 0x000000710042da34,W,000088,_ZN5uking2ai10HangedLampD1Ev
 0x000000710042da8c,W,000096,_ZN5uking2ai10HangedLampD0Ev
@@ -30198,7 +30198,7 @@ Address,Quality,Size,Name
 0x00000071004d4f08,O,000092,_ZNK5uking2ai7NPCMove18getRuntimeTypeInfoEv
 0x00000071004d4f64,U,000052,uking::ai::MessageSenderOpenDoor::dtorDelete
 0x00000071004d4f98,U,000008,uking::ai::MessageSenderOpenDoor::getUserData
-0x00000071004d4fa0,U,000068,uking::ai::NPCMove::AttentionBinder::dtorDelete
+0x00000071004d4fa0,U,000068,uking::ai::NPCMove::MessageReceiverAttention::dtorDelete
 0x00000071004d4fe4,U,000084,uking::ai::NpcMoveToAnchor::ctor
 0x00000071004d5038,W,000020,_ZN5uking2ai15NpcMoveToAnchorD1Ev
 0x00000071004d504c,W,000052,_ZN5uking2ai15NpcMoveToAnchorD0Ev
@@ -34333,7 +34333,7 @@ Address,Quality,Size,Name
 0x000000710059a6b8,O,000004,_ZN5uking2ai12SleepBedRoot11loadParams_Ev
 0x000000710059a6bc,O,000288,_ZNK5uking2ai12SleepBedRoot27checkDerivedRuntimeTypeInfoEPKN4sead15RuntimeTypeInfo9InterfaceE
 0x000000710059a7dc,O,000092,_ZNK5uking2ai12SleepBedRoot18getRuntimeTypeInfoEv
-0x000000710059a838,U,000068,uking::ai::SleepBedRoot::AttentionBinder::dtorDelete
+0x000000710059a838,U,000068,uking::ai::SleepBedRoot::MessageReceiverAttention::dtorDelete
 0x000000710059a87c,U,000068,ksys::evt::BaseProcLinkForEvent::dtorDelete
 0x000000710059a8c0,U,000072,uking::ai::SleepNormal::ctor
 0x000000710059a908,O,000004,_ZN5uking2ai11SleepNormalD1Ev
@@ -34840,7 +34840,7 @@ Address,Quality,Size,Name
 0x00000071005afd58,U,000036,uking::ai::IsAwarenessSourceFlag1SetFilter::dtorDelete
 0x00000071005afd7c,O,000008,_ZNK5uking2ai15SunazarashiRoot27checkDerivedRuntimeTypeInfoEPKN4sead15RuntimeTypeInfo9InterfaceE
 0x00000071005afd84,O,000092,_ZNK5uking2ai15SunazarashiRoot18getRuntimeTypeInfoEv
-0x00000071005afde0,U,000068,uking::ai::SunazarashiRoot::AttentionBinder::dtorDelete
+0x00000071005afde0,U,000068,uking::ai::SunazarashiRoot::MessageReceiverAttention::dtorDelete
 0x00000071005afe24,O,000372,_ZN5uking2ai15SunazarashiRoot33checkDerivedRuntimeTypeInfoStaticEPKN4sead15RuntimeTypeInfo9InterfaceE
 0x00000071005aff98,O,000048,_ZN5uking2ai17SunazarashiTowingC1ERKN4ksys3act2ai10ActionBase7InitArgE
 0x00000071005affc8,O,000004,_ZN5uking2ai17SunazarashiTowingD1Ev
@@ -46166,9 +46166,9 @@ Address,Quality,Size,Name
 0x000000710070a548,U,000036,uking::act::MessageReceiverRepairWeapon::dtor
 0x000000710070a56c,U,000068,uking::act::MessageReceiverRepairWeapon::dtorDelete
 0x000000710070a5b0,U,000004,nullsub_2316
-0x000000710070a5b4,U,000192,uking::act::AttentionBinder::receive
-0x000000710070a674,U,000188,uking::act::AttentionBinder::receiveAnyPlayerAttentionMessage
-0x000000710070a730,U,000068,uking::act::AttentionBinder::dtorDelete
+0x000000710070a5b4,U,000192,uking::act::MessageReceiverAttention::receive
+0x000000710070a674,U,000188,uking::act::MessageReceiverAttention::receiveAnyPlayerAttentionMessage
+0x000000710070a730,U,000068,uking::act::MessageReceiverAttention::dtorDelete
 0x000000710070a774,U,000304,uking::ai::MessageReceiverDemoCall::receive
 0x000000710070a8a4,U,000036,uking::ai::MessageReceiverDemoCall::dtor
 0x000000710070a8c8,U,000068,uking::ai::MessageReceiverDemoCall::dtorDelete
@@ -46184,9 +46184,9 @@ Address,Quality,Size,Name
 0x000000710070ad64,U,000084,uking::ai::MessageReceiverFortressDance::dtor
 0x000000710070adb8,U,000092,uking::ai::MessageReceiverFortressDance::dtorDelete
 0x000000710070ae14,U,000004,nullsub_2319
-0x000000710070ae18,U,000204,uking::act::AttentionBinder::selectActionCodeFromClients
+0x000000710070ae18,U,000204,uking::act::MessageReceiverAttention::selectActionCodeFromClients
 0x000000710070aee4,U,000016,
-0x000000710070aef4,U,000264,uking::act::RearmingAttentionBinder::handleGetItem
+0x000000710070aef4,U,000264,uking::act::MessageReceiverAttentionRearming::handleGetItem
 0x000000710070affc,U,000316,uking::ai::GuardianRoot::MessageReceiver::receiveLightningStunInRadius
 0x000000710070b138,U,000232,uking::ai::MessageReceiver8000047::receive
 0x000000710070b220,U,000036,uking::ai::MessageReceiver8000047::dtor
