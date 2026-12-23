@@ -20,7 +20,7 @@ public:
 
     bool submitRequest(ContactLayerType layer_type);
     bool isRequestQueued() const;
-    bool isRequestFinished() const;
+    bool isRequestReleased() const;
 
     /// This must be called after you're finished using this RayCast.
     void release();

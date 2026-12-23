@@ -37,7 +37,7 @@ public:
     hkaPose* getPoseInternal() const;
     hkaPose* getPose() const;
 
-    void setScale(float scale);
+    void scaleReferencePose(float scale);
 
     void setBoneLocalSpace(const Indices& index, const hkQsTransformf& bone_local);
     const hkQsTransformf& getBoneLocalSpace(const Indices& index) const;
@@ -51,7 +51,7 @@ public:
 protected:
     /// Extracts the actual bone name from a complex bone name like "Link:Leg_1_R".
     /// @example Link:Leg_1_R -> Leg_1_R, Head -> Head
-    static sead::SafeString getBoneName(const sead::SafeString& name);
+    static sead::SafeString removeBoneNamePrefix(const sead::SafeString& name);
 
     hkaPose* mPose{};
     u32 mPoseDataSize{};

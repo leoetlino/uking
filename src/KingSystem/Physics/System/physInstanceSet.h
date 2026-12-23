@@ -51,7 +51,7 @@ public:
         Cloth1 = 1 << 22,
         Cloth2 = 1 << 23,
         Cloth3 = 1 << 24,
-        InDemo = 1 << 25,
+        ClothResetModeLocked = 1 << 25,
         _80000000 = 1u << 31,
     };
 
@@ -65,8 +65,8 @@ public:
 
     void setFlag2();
     void clothVisibleStuff();
-    void setInDemo();
-    void resetInDemo();
+    void lockClothResetMode();
+    void unlockClothResetMode();
     void clothVisibleStuff_0(s32 setting);
     void sub_7100FB9BAC(InstanceSet* other);
     u32 sub_7100FB9C2C() const;
@@ -79,8 +79,8 @@ public:
     void sub_7100FBB4B4();
     void* findX(const sead::SafeString& a1, const sead::SafeString& a2) const;
     RigidBody* findRigidBody(const sead::SafeString& name) const;
-    s32 findContactPointInfo(const sead::SafeString& name) const;
-    s32 findCollisionInfo(const sead::SafeString& name) const;
+    s32 findContactPointInfoIdx(const sead::SafeString& name) const;
+    s32 findCollisionInfoIdx(const sead::SafeString& name) const;
     void sub_7100FBD284(const sead::Matrix34f& mtx);
     void sub_7100FBC890(const sead::Matrix34f& mtx, bool a2, bool a3);
     s32 sub_7100FBDA2C(const sead::SafeString& name) const;

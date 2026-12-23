@@ -285,7 +285,7 @@ void RagdollInstance::setTransform(const hkQsTransformf& transform) {
     }
 }
 
-void RagdollInstance::setScale(float scale) {
+void RagdollInstance::scaleBy(float scale) {
     if (sead::Mathf::equalsEpsilon(scale, 1.0))
         return;
 
@@ -329,7 +329,7 @@ void RagdollInstance::setScale(float scale) {
     }
 
     if (mSkeletonMapper)
-        mSkeletonMapper->getSkeletonPose().setScale(scale);
+        mSkeletonMapper->getSkeletonPose().scaleReferencePose(scale);
 }
 
 void RagdollInstance::setFixedAndPreserveImpulse(Fixed fixed,
@@ -338,9 +338,9 @@ void RagdollInstance::setFixedAndPreserveImpulse(Fixed fixed,
         body->setFixedAndPreserveImpulse(fixed, mark_linear_vel_as_dirty);
 }
 
-void RagdollInstance::resetFrozenState() {
+void RagdollInstance::resetFrozenVelocities() {
     for (auto* body : mBoneRigidBodies)
-        body->resetFrozenState();
+        body->resetFrozenVelocities();
 }
 
 void RagdollInstance::setUseSystemTimeFactor(bool use) {

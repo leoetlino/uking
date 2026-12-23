@@ -49,7 +49,7 @@ public:
     const hkpShape* getHavokShape() const override;
     const hkpShape* updateHavokShape() override;
 
-    void setScale(float scale) override;
+    void scaleBy(float scale) override;
     float getScale() const { return mScale; }
 
     void setVolume(float volume);

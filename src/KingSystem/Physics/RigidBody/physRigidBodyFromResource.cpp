@@ -54,7 +54,7 @@ bool RigidBodyFromResource::isBvTreeOrStaticCompound() const {
     }
 }
 
-bool RigidBodyFromResource::isMaterial(Material material) const {
+bool RigidBodyFromResource::hasMaterial(Material material) const {
     if (isBvTreeOrStaticCompound())
         return false;
 
@@ -87,8 +87,8 @@ u32 RigidBodyFromResource::getCollisionMasks(RigidBody::CollisionMasks* masks, c
     masks->enabled_layers = ~mContactMask;
     auto* collidable = getHkBody()->getCollidable();
     if (unk != nullptr) {
-        return getCollisionFilterInfoFromCollidable(masks, &masks->collision_filter_info,
-                                                    *collidable, unk);
+        return getCollisionMasksFromCollidable(masks, &masks->collision_filter_info, *collidable,
+                                               unk);
     }
     masks->material_mask = collidable->getShape()->getUserData();
     masks->collision_filter_info = collidable->getCollisionFilterInfo();

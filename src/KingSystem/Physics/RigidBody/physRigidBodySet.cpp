@@ -17,9 +17,9 @@ void RigidBodySet::setFixedAndPreserveImpulse(Fixed fixed,
         body.setFixedAndPreserveImpulse(fixed, mark_linear_vel_as_dirty);
 }
 
-void RigidBodySet::resetFrozenState() {
+void RigidBodySet::resetFrozenVelocities() {
     for (auto& body : mRigidBodies)
-        body.resetFrozenState();
+        body.resetFrozenVelocities();
 }
 
 void RigidBodySet::setUseSystemTimeFactor(bool use) {

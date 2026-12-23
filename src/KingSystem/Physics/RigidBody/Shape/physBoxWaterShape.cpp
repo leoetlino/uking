@@ -186,7 +186,7 @@ const hkpShape* BoxWaterShape::updateHavokShape() {
     return nullptr;
 }
 
-void BoxWaterShape::setScale(float scale) {
+void BoxWaterShape::scaleBy(float scale) {
     setExtents(mExtents * scale);
     setTranslate(mTranslate * scale);
 }

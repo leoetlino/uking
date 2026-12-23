@@ -42,7 +42,7 @@ public:
 
     void processUpdates();
     void recomputeTransformMatrix();
-    void applyExtraTransforms(const sead::Matrix34f& mtx);
+    void setTransform(const sead::Matrix34f& mtx);
     void resetExtraTransformsAndApply();
 
     int getNumFieldBodyGroups() const { return mFieldBodyGroups.size(); }

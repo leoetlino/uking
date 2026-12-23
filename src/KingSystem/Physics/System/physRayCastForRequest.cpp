@@ -27,8 +27,8 @@ void RayCastForRequest::release() {
     mMgr->releaseRequest(*this);
 }
 
-bool RayCastForRequest::isRequestFinished() const {
-    return mMgr->isRequestFinished(*this);
+bool RayCastForRequest::isRequestReleased() const {
+    return mMgr->isRequestReleased(*this);
 }
 
 }  // namespace ksys::phys

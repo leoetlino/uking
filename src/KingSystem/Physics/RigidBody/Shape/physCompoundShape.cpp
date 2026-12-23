@@ -249,10 +249,10 @@ const hkpShape* CompoundShape::updateHavokShape() {
     return updated ? mHavokShape : nullptr;
 }
 
-void CompoundShape::setScale(float scale) {
+void CompoundShape::scaleBy(float scale) {
     for (int i = 0, n = mShapes.size(); i < n; ++i) {
         if (mShapes[i])
-            mShapes[i]->setScale(scale);
+            mShapes[i]->scaleBy(scale);
     }
 
     mFlags.set(Flag::NeedsHavokShapeUpdate);

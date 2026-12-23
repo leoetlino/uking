@@ -293,7 +293,7 @@ RigidBodyMotionEntity* RigidBody::getEntityMotionAccessor() const {
     return sead::DynamicCast<RigidBodyMotionEntity>(mMotionAccessor);
 }
 
-RigidBodyMotionEntity* RigidBody::getEntityMotionAccessorForSensor() const {
+RigidBodyMotionEntity* RigidBody::getEntityMotionAccessorInternal() const {
     return getEntityMotionAccessor();
 }
 
@@ -526,9 +526,9 @@ void RigidBody::setFixed(Fixed fixed, PreserveVelocities preserve_velocities) {
            preserve_velocities, PreserveMaxImpulse{false});
 }
 
-void RigidBody::resetFrozenState() {
+void RigidBody::resetFrozenVelocities() {
     if (mMotionAccessor)
-        mMotionAccessor->resetFrozenState();
+        mMotionAccessor->resetFrozenVelocities();
 }
 
 void RigidBody::updateCollidableQualityType(bool high_quality) {
@@ -1567,10 +1567,10 @@ float RigidBody::getMaxImpulse() const {
     return getEntityMotionAccessor()->getMaxImpulse();
 }
 
-void RigidBody::clearEntityMotionFlag4(bool clear) {
+void RigidBody::clearEntityMotionFlag4(bool off) {
     if (!isEntity() || !mMotionAccessor)
         return;
-    getEntityMotionAccessor()->changeFlag(RigidBodyMotionEntity::Flag::_4, !clear);
+    getEntityMotionAccessor()->changeFlag(RigidBodyMotionEntity::Flag::_4, !off);
 }
 
 bool RigidBody::isEntityMotionFlag4Off() const {
@@ -1591,10 +1591,10 @@ bool RigidBody::isEntityMotionFlag8On() const {
     return getEntityMotionAccessor()->hasFlag(RigidBodyMotionEntity::Flag::_8);
 }
 
-void RigidBody::clearEntityMotionFlag10(bool clear) {
+void RigidBody::clearEntityMotionFlag10(bool off) {
     if (!isEntity() || !mMotionAccessor)
         return;
-    getEntityMotionAccessor()->changeFlag(RigidBodyMotionEntity::Flag::_10, !clear);
+    getEntityMotionAccessor()->changeFlag(RigidBodyMotionEntity::Flag::_10, !off);
 }
 
 bool RigidBody::isEntityMotionFlag10Off() const {
@@ -1603,10 +1603,10 @@ bool RigidBody::isEntityMotionFlag10Off() const {
     return !getEntityMotionAccessor()->hasFlag(RigidBodyMotionEntity::Flag::_10);
 }
 
-void RigidBody::clearEntityMotionFlag20(bool clear) {
+void RigidBody::clearEntityMotionFlag20(bool off) {
     if (!isEntity() || !mMotionAccessor)
         return;
-    getEntityMotionAccessor()->changeFlag(RigidBodyMotionEntity::Flag::_20, !clear);
+    getEntityMotionAccessor()->changeFlag(RigidBodyMotionEntity::Flag::_20, !off);
 }
 
 bool RigidBody::isEntityMotionFlag20Off() const {

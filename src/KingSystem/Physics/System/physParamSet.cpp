@@ -118,7 +118,7 @@ bool ParamSet::doParse(act::PhysicsResource* bphysics, agl::utl::ResParameterArc
 
     if (*use_edge_rigid_body_num > 0) {
         edge_rigid_body_set = new (heap) EdgeRigidBodySetParam;
-        edge_rigid_body_set->parse(*use_edge_rigid_body_num, heap);
+        edge_rigid_body_set->init(*use_edge_rigid_body_num, heap);
         addList(edge_rigid_body_set, "EdgeRigidBody");
     }
 

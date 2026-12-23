@@ -35,7 +35,8 @@ public:
     float getTimeFactor() const;
 
     /// Both parameters are allowed to be null.
-    void getDeltaCenterOfMass(sead::Vector3f* out_delta_pos, sead::Vector3f* out_delta_angle) const;
+    void getLastStepVelocities(sead::Vector3f* out_linear_velocity,
+                               sead::Vector3f* out_angular_velocity) const;
 
 private:
     hkpRigidBody* mBody;

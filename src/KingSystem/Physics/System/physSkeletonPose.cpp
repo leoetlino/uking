@@ -59,17 +59,17 @@ hkaPose* SkeletonPose::getPose() const {
     return mPose;
 }
 
-void SkeletonPose::setScale(float scale) {
+void SkeletonPose::scaleReferencePose(float scale) {
     hkaSampleAndCombineUtils::scaleTranslations(
         scale, const_cast<hkQsTransform*>(getSkeleton()->m_referencePose.data()),
         getSkeleton()->m_bones.getSize());
 }
 
 SkeletonPose::Indices SkeletonPose::getBoneIndex(const sead::SafeString& name) const {
-    const sead::SafeString actual_name = getBoneName(name);
+    const sead::SafeString actual_name = removeBoneNamePrefix(name);
 
     for (int i = 0, n = getSkeleton()->m_bones.getSize(); i < n; ++i) {
-        if (actual_name == getBoneName(getSkeleton()->m_bones[i].m_name.cString()))
+        if (actual_name == removeBoneNamePrefix(getSkeleton()->m_bones[i].m_name.cString()))
             return {0, static_cast<s16>(i)};
     }
 
@@ -99,7 +99,7 @@ const hkQsTransformf& SkeletonPose::getBoneModelSpace(const SkeletonPose::Indice
 #ifdef MATCHING_HACK_NX_CLANG
 [[gnu::noinline]]
 #endif
-sead::SafeString SkeletonPose::getBoneName(const sead::SafeString& name) {
+sead::SafeString SkeletonPose::removeBoneNamePrefix(const sead::SafeString& name) {
     int substr_index = 0;
 
     int separator_index = name.rfindIndex(":");

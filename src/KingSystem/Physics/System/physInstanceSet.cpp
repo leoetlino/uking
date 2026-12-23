@@ -22,16 +22,16 @@ void InstanceSet::clothVisibleStuff() {
     }
 }
 
-void InstanceSet::setInDemo() {
-    mFlags.set(Flag::InDemo);
+void InstanceSet::lockClothResetMode() {
+    mFlags.set(Flag::ClothResetModeLocked);
 }
 
-void InstanceSet::resetInDemo() {
-    mFlags.reset(Flag::InDemo);
+void InstanceSet::unlockClothResetMode() {
+    mFlags.reset(Flag::ClothResetModeLocked);
 }
 
 void InstanceSet::clothVisibleStuff_0(s32 setting) {
-    if (mFlags.isOn(Flag::InDemo))
+    if (mFlags.isOn(Flag::ClothResetModeLocked))
         return;
 
     switch (setting) {
@@ -156,7 +156,7 @@ RigidBody* InstanceSet::findRigidBody(const sead::SafeString& name) const {
     return nullptr;
 }
 
-s32 InstanceSet::findContactPointInfo(const sead::SafeString& name) const {
+s32 InstanceSet::findContactPointInfoIdx(const sead::SafeString& name) const {
     s32 idx = 0;
     for (auto& info : mContactPointInfo) {
         if (name == info.getName())
@@ -166,7 +166,7 @@ s32 InstanceSet::findContactPointInfo(const sead::SafeString& name) const {
     return -1;
 }
 
-s32 InstanceSet::findCollisionInfo(const sead::SafeString& name) const {
+s32 InstanceSet::findCollisionInfoIdx(const sead::SafeString& name) const {
     s32 idx = 0;
     for (auto& info : mCollisionInfo) {
         if (name == info.getName())

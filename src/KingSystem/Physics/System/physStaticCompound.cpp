@@ -204,7 +204,7 @@ void StaticCompound::recomputeTransformMatrix() {
         mFieldBodyGroups[i].recomputeTransformMatrix();
 }
 
-void StaticCompound::applyExtraTransforms(const sead::Matrix34f& mtx) {
+void StaticCompound::setTransform(const sead::Matrix34f& mtx) {
     if (mtx == mMtx)
         return;
 

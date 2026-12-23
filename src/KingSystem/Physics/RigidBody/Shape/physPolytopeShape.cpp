@@ -144,7 +144,7 @@ const hkpShape* PolytopeShape::updateHavokShape() {
     return getHavokShapeConst();
 }
 
-void PolytopeShape::setScale(float scale) {
+void PolytopeShape::scaleBy(float scale) {
     const bool invalid_volume = mFlags.isOn(Flag::InvalidVolume);
     const float volume = mVolume;
 

@@ -96,7 +96,7 @@ protected:
     void shapeRayCastImpl(hkpWorldRayCastOutput* output, RigidBody* body);
     void phantomRayCastImpl(hkpWorldRayCastOutput* output, CollisionPhantom* phantom);
 
-    void updateStaticCompoundObjectInfo(const hkpWorldRayCastOutput& output);
+    void updateHitMaterialAndMapObject(const hkpWorldRayCastOutput& output);
 
     void fillCastInput(hkpWorldRayCastInput& input, ContactLayerType layer_type);
     void fillCastInput(hkpShapeRayCastInput& input, ContactLayerType layer_type);

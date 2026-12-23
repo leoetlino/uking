@@ -14,7 +14,7 @@ public:
     bool init(const RigidBodyInstanceParam& param, sead::Heap* heap);
 
     bool isBvTreeOrStaticCompound() const;
-    bool isMaterial(Material material) const;
+    bool hasMaterial(Material material) const;
 
     float getVolume() override;
     u32 getCollisionMasks(RigidBody::CollisionMasks* masks, const u32* unk,

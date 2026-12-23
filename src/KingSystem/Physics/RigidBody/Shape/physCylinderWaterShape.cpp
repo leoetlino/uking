@@ -168,7 +168,7 @@ const hkpShape* CylinderWaterShape::updateHavokShape() {
     return nullptr;
 }
 
-void CylinderWaterShape::setScale(float scale) {
+void CylinderWaterShape::scaleBy(float scale) {
     setRadius(getRadius() * scale);
     setHeight(getHeight() * scale);
 }

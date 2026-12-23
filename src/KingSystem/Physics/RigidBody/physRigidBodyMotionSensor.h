@@ -57,7 +57,7 @@ public:
     float getTimeFactor() override;
 
     void freeze(bool freeze, bool preserve_velocities, bool preserve_max_impulse) override;
-    void resetFrozenState() override {
+    void resetFrozenVelocities() override {
         mFrozenLinearVelocity.set(0, 0, 0);
         mFrozenAngularVelocity.set(0, 0, 0);
     }

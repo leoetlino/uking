@@ -57,7 +57,7 @@ CharacterPrismShape* CharacterPrismShape::make(const CharacterPrismShapeParam& p
 
     /*
      * Set all vertices again, but move the bottom so that it lies at y=0.
-     * This is undone if `CharacterPrismShape::setScale` is called.
+     * This is undone if `CharacterPrismShape::scaleBy` is called.
      */
 
     // Get lowest vertex
@@ -135,9 +135,9 @@ const hkpShape* CharacterPrismShape::updateHavokShape() {
     return mShape->updateHavokShape();
 }
 
-void CharacterPrismShape::setScale(float scale) {
+void CharacterPrismShape::scaleBy(float scale) {
     // `mScale` is scaled relatively by `scale`, but vertices are scaled absolutely.
-    // Using `CharacterPrismShape::setScale` more than once will put `mScale` out of sync with
+    // Using `CharacterPrismShape::scaleBy` more than once will put `mScale` out of sync with
     // the actual scale.
     mScale *= scale;
 

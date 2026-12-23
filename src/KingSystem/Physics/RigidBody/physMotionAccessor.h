@@ -55,7 +55,7 @@ public:
     virtual float getTimeFactor() = 0;
 
     virtual void freeze(bool freeze, bool preserve_velocities, bool preserve_max_impulse) = 0;
-    virtual void resetFrozenState() = 0;
+    virtual void resetFrozenVelocities() = 0;
 
     RigidBody* getBody() const { return mBody; }
     hkpRigidBody* getHkBody() const { return mBody->getHkBody(); }
