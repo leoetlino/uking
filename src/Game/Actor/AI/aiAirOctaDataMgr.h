@@ -10,7 +10,7 @@ class AirOctaDataMgr {
     SEAD_RTTI_BASE(AirOctaDataMgr)
 public:
     ksys::frm::BaseProcLink& getProc() { return mBaseProcLink; }
-    void changeOctasYheightMaybe();
+    void updateTargetHeight();
 
     struct MessageData {
         u32 unk_00;

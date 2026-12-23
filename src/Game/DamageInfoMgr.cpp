@@ -8,7 +8,7 @@ namespace uking {
 
 SEAD_SINGLETON_DISPOSER_IMPL(DamageInfoMgr)
 
-bool DamageInfoMgr::enableBoomerangRemoteBombs() {
+bool DamageInfoMgr::isBoomerangRemoteBombEnabled() {
     return false;
 }
 

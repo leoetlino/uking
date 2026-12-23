@@ -25,7 +25,7 @@ public:
     };
 
     /// Boomerang remote bombs are a scrapped feature.
-    static bool enableBoomerangRemoteBombs();
+    static bool isBoomerangRemoteBombEnabled();
     static int getShieldRideBaseFrame();
     static int getShieldRideHitBaseDamage();
     static f32 getCriticalAttackRatio();

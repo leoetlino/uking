@@ -17,7 +17,7 @@ void SceneLoadProgress::reset() {
     init();
 }
 
-void SceneLoadProgress::updateFadeScreen() {
+void SceneLoadProgress::updateGauge() {
     if (!mActive)
         return;
 

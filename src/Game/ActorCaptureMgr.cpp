@@ -39,7 +39,7 @@ void ActorCaptureMgr::loadCaptureParam() {
     if (!mActor || !mActor->getParam())
         return;
 
-    const char* name = getCapturedActorName();
+    const char* name = getActorCaptureUser();
     if (!name)
         return;
 

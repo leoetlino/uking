@@ -32,7 +32,7 @@ void AirOctaFlyUp::calc_() {
                                  sead::Mathf::exp((fly_up_turning_pts * 2.f) - 1.f * 10.f) :
                                  2.f - sead::Mathf::exp((fly_up_turning_pts * 2.f) - 1.f * -10.f);
     data_mgr->unk_114 = fly_up_multiplier * 0.5f * *mTargetDistance_d;
-    data_mgr->changeOctasYheightMaybe();
+    data_mgr->updateTargetHeight();
     auto y = getActor()->getMtx().m[1][3];
     if (isCurrentChild("終了")) {  // "End"
         if (!mIsEnded) {
@@ -90,7 +90,7 @@ bool AirOctaFlyUp::handleMessage_(const ksys::Message& message) {
 void AirOctaFlyUp::enter_(ksys::act::ai::InlineParamPack* params) {
     if (auto* data_mgr = getDataMgr()) {
         data_mgr->unk_114 = 0;
-        data_mgr->changeOctasYheightMaybe();
+        data_mgr->updateTargetHeight();
     }
     auto& mtx = mActor->getMtx();
     AirOctaY = mtx(1, 3);
@@ -101,7 +101,7 @@ void AirOctaFlyUp::leave_() {
     if (auto* data_mgr = getDataMgr()) {
         data_mgr->unk_118 += *mTargetDistance_d;
         data_mgr->unk_114 = 0;
-        data_mgr->changeOctasYheightMaybe();
+        data_mgr->updateTargetHeight();
     }
 }
 // NON_MATCHING: addresses that variables are loaded from

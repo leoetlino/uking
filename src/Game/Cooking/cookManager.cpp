@@ -107,7 +107,7 @@ void CookingMgr::cookFail(CookItem& cook_item) {
     cook_item.sell_price = 2;
 }
 
-void CookingMgr::cookFailForMissingConfig(CookItem& cook_item, const sead::SafeString& actor_name) {
+void CookingMgr::cookFailWithActorName(CookItem& cook_item, const sead::SafeString& actor_name) {
     f32 life_recover;
     if (actor_name.isEmpty() || actor_name == mFailActorName) {
         cook_item.actor_name.copy(mFailActorName);
@@ -396,8 +396,8 @@ void CookingMgr::cookCalcItemPrice(const IngredientArray& ingredients, CookItem&
     cook_item.sell_price = sead::Mathi::max(cook_item.sell_price, 2);
 }
 
-void CookingMgr::cookCalcIngredientsBoost(const IngredientArray& ingredients,
-                                          CookItem& cook_item) const {
+void CookingMgr::cookCalcIngredientsEffect(const IngredientArray& ingredients,
+                                           CookItem& cook_item) const {
     const bool is_medicine = isMedicine(cook_item);
     const bool is_not_fairy_tonic = mFairyTonicName != cook_item.actor_name;
 
@@ -770,7 +770,7 @@ bool CookingMgr::cook(const CookArg& arg, CookItem& cook_item,
     if (!mConfig || !actor_info_data || num_ingredients == 0) {
         // Unused label:
         //    COOK_FAILURE_FOR_MISSING_CONFIG:
-        cookFailForMissingConfig(cook_item, mFailActorName);
+        cookFailWithActorName(cook_item, mFailActorName);
         return false;
     }
 
@@ -882,7 +882,7 @@ bool CookingMgr::cook(const CookArg& arg, CookItem& cook_item,
                     actor_iter.tryGetStringByKey(&string_val, "name");
                     cook_item.actor_name = string_val;
 
-                    cookCalcIngredientsBoost(ingredients, cook_item);
+                    cookCalcIngredientsEffect(ingredients, cook_item);
 
                     if (isCookFailure(cook_item)) {
                         goto COOK_FAILURE;
@@ -984,7 +984,7 @@ bool CookingMgr::cook(const CookArg& arg, CookItem& cook_item,
                     actorIter.tryGetStringByKey(&string_val, "name");
                     cook_item.actor_name = string_val;
 
-                    cookCalcIngredientsBoost(ingredients, cook_item);
+                    cookCalcIngredientsEffect(ingredients, cook_item);
 
                     if (isCookFailure(cook_item)) {
                         goto COOK_FAILURE;
@@ -1005,7 +1005,7 @@ bool CookingMgr::cook(const CookArg& arg, CookItem& cook_item,
     }
 
     cook_item.actor_name = mFailActorName;
-    cookCalcIngredientsBoost(ingredients, cook_item);
+    cookCalcIngredientsEffect(ingredients, cook_item);
 
 COOK_FAILURE:
     cookFail(cook_item);
@@ -1071,9 +1071,9 @@ void CookingMgr::cookAdjustItem(CookItem& cook_item) const {
     cook_item.effect_time = sead::Mathi::clamp(cook_item.effect_time, 0, 1800);
 }
 
-void CookingMgr::resetArgCookData(CookArg& arg,
-                                  const sead::Buffer<sead::FixedSafeString<64>>& ingredient_names,
-                                  int num_ingredients, CookItem& cook_item) const {
+void CookingMgr::prepareCookArg(CookArg& arg,
+                                const sead::Buffer<sead::FixedSafeString<64>>& ingredient_names,
+                                int num_ingredients, CookItem& cook_item) const {
     for (int i = 0; i < NumIngredientsMax; i++) {
         arg.ingredients[i].name = "";
         arg.ingredients[i].count = 0;

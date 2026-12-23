@@ -98,7 +98,7 @@ void CreatePlayerEquipActorMgr::reset(s32 slot_idx) {
     mEntries[slot_idx].reset();
 }
 
-bool CreatePlayerEquipActorMgr::areAllWeaponActorsReady() const {
+bool CreatePlayerEquipActorMgr::areAllEquipmentActorsReady() const {
     if (mIsLoading.isZero()) {
         return true;
     }
@@ -127,7 +127,7 @@ bool CreatePlayerEquipActorMgr::isEquipmentProcReady(s32 slot_idx) const {
     return false;
 }
 
-ksys::act::Actor* CreatePlayerEquipActorMgr::tryGetEquipmentActor(s32 slot_idx) {
+ksys::act::Actor* CreatePlayerEquipActorMgr::takeEquipmentActor(s32 slot_idx) {
     if (mEntries[slot_idx].mStatus != EntryStatus::Ready) {
         return nullptr;
     }
@@ -298,8 +298,7 @@ bool CreatePlayerEquipActorMgr::needsArmorHeadB(const sead::SafeString& armor_he
     if (armor_upper_name.isEmpty()) {
         return false;
     }
-    return isArmorHeadMantleType2(armor_head_name) &&
-           isArmorUpperNotUseMantleType0(armor_upper_name);
+    return isArmorHeadMantleType2(armor_head_name) && doesArmorUpperUseMantle(armor_upper_name);
 }
 
 bool CreatePlayerEquipActorMgr::isArmorHeadMantleType2(const sead::SafeString& armor_head_name) {
@@ -310,8 +309,7 @@ bool CreatePlayerEquipActorMgr::isArmorHeadMantleType2(const sead::SafeString& a
                                              armor_head_name.cstr()) == 2;
 }
 
-bool CreatePlayerEquipActorMgr::isArmorUpperNotUseMantleType0(
-    const sead::SafeString& armor_upper_name) {
+bool CreatePlayerEquipActorMgr::doesArmorUpperUseMantle(const sead::SafeString& armor_upper_name) {
     if (!ksys::act::InfoData::instance()) {
         return false;
     }

@@ -23,7 +23,7 @@ void nxargs::init(sead::Heap* heap) {
         mType = bitCastPtr<ArgsType>(data, 7);
         if (mType == ArgsType::CreateActors) {
             mNumEntries = bitCastPtr<u8>(data, 0xC);
-            nxargs::allocEntries(heap, data);
+            nxargs::loadEntries(heap, data);
         } else {
             mType = ArgsType::None;
         }
@@ -32,7 +32,7 @@ void nxargs::init(sead::Heap* heap) {
     nxargsheap->destroy();
 }
 
-void nxargs::allocEntries(sead::Heap* heap, const u8* data) {
+void nxargs::loadEntries(sead::Heap* heap, const u8* data) {
     const s32 size = mNumEntries;
 
     if (mNumEntries == 0)

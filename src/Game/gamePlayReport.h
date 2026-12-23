@@ -20,7 +20,7 @@ class PlayReport : public ksys::PlayReport {
 public:
     PlayReport(const sead::FixedSafeString<32>& event_id, s32 num_entries, sead::Heap* heap);
 
-    void addMapType();
+    void addHardModeAndMapType();
 };
 
 }  // namespace uking

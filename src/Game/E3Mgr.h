@@ -51,7 +51,7 @@ public:
 
     void setEmptyStr();
 
-    void setIsRidDemo(bool a2);
+    void setRidDemoInfoOverlayPending(bool pending);
 
     E3Mgr* sub_71008A6EE8();
 
@@ -75,7 +75,7 @@ private:
     u8 _6d = 1;
     u8 _6e = 0;
     u8 _6f = 0;
-    bool mIsRidDemo2 = false;
+    bool mRidDemoInfoOverlayPending = false;
 
     sead::FixedSafeString<32> mStr;
 

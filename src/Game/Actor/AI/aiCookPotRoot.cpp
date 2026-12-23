@@ -59,8 +59,8 @@ bool CookPotRoot::handleMessage_(const ksys::Message& message) {
                     const int num_ingredients = 5;  // TODO
                     auto* cooking_mgr = CookingMgr::instance();
 
-                    cooking_mgr->resetArgCookData(mCookArg, mCookIngredients, num_ingredients,
-                                                  mCookItem);
+                    cooking_mgr->prepareCookArg(mCookArg, mCookIngredients, num_ingredients,
+                                                mCookItem);
 
                     CookingMgr::BoostArg boost_arg{.always_boost = false,
                                                    .enable_random_boost = true};
