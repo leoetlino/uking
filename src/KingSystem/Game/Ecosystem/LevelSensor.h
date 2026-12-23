@@ -20,7 +20,7 @@ class ActorInstParamPack;
 
 namespace ksys::game {
 
-enum class WeaponModifier {
+enum class SharpWeaponJudgeType {
     None = 0,
     /// This will be upgraded to Blue randomly.
     RandomBlue = 1,
@@ -31,7 +31,8 @@ enum class WeaponModifier {
 };
 
 // TODO Find out where this goes. It is currently used by ksys::game::LevelSensor::scaleActor.
-WeaponModifier getRandomWeaponModifier(s32 judge_type, const sead::SafeString& unit_config_name);
+SharpWeaponJudgeType getRandomWeaponModifier(s32 judge_type,
+                                             const sead::SafeString& unit_config_name);
 
 class LevelSensor {
 public:
@@ -40,8 +41,8 @@ public:
 
     void init(sead::Heap* heap);
 
-    bool scaleWeapon(const sead::SafeString& weapon, WeaponModifier min_modifier,
-                     const char** scaled_weapon, WeaponModifier* scaled_modifier,
+    bool scaleWeapon(const sead::SafeString& weapon, SharpWeaponJudgeType min_modifier,
+                     const char** scaled_weapon, SharpWeaponJudgeType* scaled_modifier,
                      const act::Actor* actor) const;
 
     bool scaleActor(const sead::SafeString& name, act::PreActor* obj, const char** scaled_weapon,

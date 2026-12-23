@@ -28,7 +28,7 @@ class BaseProcLink;
 
 namespace uking::act {
 enum class WeaponModifier : u32;
-struct WeaponModifierInfo;
+struct SharpWeaponAddInfo;
 }  // namespace uking::act
 
 namespace uking {
@@ -286,7 +286,7 @@ public:
     int countItems(PouchItemType type, bool count_any_weapon = false) const;
     bool isWeaponSectionFull(const sead::SafeString& weapon_type) const;
 
-    void itemGet(const sead::SafeString& name, int value, const act::WeaponModifierInfo* modifier);
+    void itemGet(const sead::SafeString& name, int value, const act::SharpWeaponAddInfo* modifier);
     void cookItemGet(const uking::CookItem& cook_item);
 
     void setCookDataOnLastAddedItem(const uking::CookItem& cook_item);
@@ -341,7 +341,7 @@ public:
                           bool check_effect = false);
 
     bool switchEquipment(const sead::SafeString& name, int* value = nullptr,
-                         act::WeaponModifierInfo* modifier = nullptr);
+                         act::SharpWeaponAddInfo* modifier = nullptr);
 
     void initPouchForQuest();
     void restorePouchForQuest();
@@ -353,7 +353,7 @@ public:
     int getInventoryItemCount(const sead::SafeString& name) const;
 
     bool getFromShop(const sead::SafeString& name, int value,
-                     const act::WeaponModifierInfo* modifier = nullptr);
+                     const act::SharpWeaponAddInfo* modifier = nullptr);
 
     int countDyeableArmor() const;
     int countAlreadyDyedArmor() const;
@@ -481,7 +481,7 @@ private:
         resetItem();
     }
 
-    void setItemModifier(PouchItem& item, const act::WeaponModifierInfo* modifier);
+    void setItemModifier(PouchItem& item, const act::SharpWeaponAddInfo* modifier);
 
     void doLoadFromGameData();
 
@@ -492,18 +492,18 @@ private:
     void updateAfterAddingItem(bool only_sort);
 
     void addToPouch(const sead::SafeString& name, PouchItemType type, Lists& lists, int value,
-                    bool equipped, const act::WeaponModifierInfo* modifier = nullptr,
+                    bool equipped, const act::SharpWeaponAddInfo* modifier = nullptr,
                     bool is_inventory_load = false);
 
     void doAddToPouch(PouchItemType type, const sead::SafeString& name, Lists& lists, int value,
-                      bool equipped, const act::WeaponModifierInfo* modifier = nullptr,
+                      bool equipped, const act::SharpWeaponAddInfo* modifier = nullptr,
                       bool is_inventory_load = false);
 
     void deleteItem_(const sead::OffsetList<PouchItem>& list, PouchItem* item,
                      const sead::SafeString& name);
 
     void addNonDefaultItem(const sead::SafeString& name, int value,
-                           const act::WeaponModifierInfo* modifier = nullptr);
+                           const act::SharpWeaponAddInfo* modifier = nullptr);
 
     bool hasFreeSpaceForItem(const Lists& lists, const sead::SafeString& name, int n = 1) const;
 

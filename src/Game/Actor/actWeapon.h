@@ -57,11 +57,11 @@ enum class WeaponModifier : u32 {
     IsYellow = 0x80000000,
 };
 
-struct WeaponModifierRanges;
+struct SharpWeaponAddRanges;
 
-struct WeaponModifierInfo {
-    WeaponModifierInfo() : value() {}
-    explicit WeaponModifierInfo(const ui::PouchItem* item);
+struct SharpWeaponAddInfo {
+    SharpWeaponAddInfo() : value() {}
+    explicit SharpWeaponAddInfo(const ui::PouchItem* item);
     void fromItem(const ui::PouchItem* item);
 
     int getAddLife() const;
@@ -85,14 +85,14 @@ struct WeaponModifierInfo {
 
     void addModifierParams(ksys::frm::ActorInstParamPack& params) const;
     void set(u32 type_, u32 value_);
-    static void addModifierParams(WeaponModifierInfo* self, ksys::evt::OrderParam& params);
-    static void addModifierParams(WeaponModifierInfo* self, ksys::act::ai::InlineParamPack& params);
+    static void addModifierParams(SharpWeaponAddInfo* self, ksys::evt::OrderParam& params);
+    static void addModifierParams(SharpWeaponAddInfo* self, ksys::act::ai::InlineParamPack& params);
 
     bool pickRandomBlueModifierAmiibo(const sead::SafeString& actor);
     bool pickRandomYellowModifierAmiibo(const sead::SafeString& actor);
-    bool pickRandomModifierAmiibo(const WeaponModifierRanges& ranges);
+    bool pickRandomModifierAmiibo(const SharpWeaponAddRanges& ranges);
 
-    bool pickRandomModifier(const WeaponModifierRanges& ranges);
+    bool pickRandomModifier(const SharpWeaponAddRanges& ranges);
 
     bool pickRandomBlueModifierTbox(const sead::SafeString& actor);
     bool pickRandomYellowModifierTbox(const sead::SafeString& actor);
@@ -114,7 +114,7 @@ struct WeaponModifierInfo {
     s32 value;
 };
 
-struct WeaponModifierRanges {
+struct SharpWeaponAddRanges {
     bool loadTierBlue(const sead::SafeString& actor);
     bool loadTierYellow(const sead::SafeString& actor);
 

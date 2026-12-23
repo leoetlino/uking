@@ -48,8 +48,8 @@ bool LevelSensor::isScalingAllowed(const act::Actor& actor) const {
     return isScalingAllowed(position);
 }
 
-bool LevelSensor::scaleWeapon(const sead::SafeString& weapon, WeaponModifier min_modifier,
-                              const char** scaled_weapon, WeaponModifier* scaled_modifier,
+bool LevelSensor::scaleWeapon(const sead::SafeString& weapon, SharpWeaponJudgeType min_modifier,
+                              const char** scaled_weapon, SharpWeaponJudgeType* scaled_modifier,
                               const act::Actor* actor) const {
     if (actor && !isScalingAllowed(*actor))
         return false;
@@ -85,13 +85,13 @@ bool LevelSensor::scaleWeapon(const sead::SafeString& weapon, WeaponModifier min
                 return false;
 
             bool modifier_matches = false;
-            if (min_modifier == WeaponModifier::None) {
+            if (min_modifier == SharpWeaponJudgeType::None) {
                 if (actor_plus == -1)
                     modifier_matches = true;
-            } else if (min_modifier == WeaponModifier::Blue) {
+            } else if (min_modifier == SharpWeaponJudgeType::Blue) {
                 if (actor_plus == 0)
                     modifier_matches = true;
-            } else if (min_modifier == WeaponModifier::Yellow) {
+            } else if (min_modifier == SharpWeaponJudgeType::Yellow) {
                 if (actor_plus == 1)
                     modifier_matches = true;
             }
@@ -144,13 +144,13 @@ bool LevelSensor::scaleWeapon(const sead::SafeString& weapon, WeaponModifier min
                 *scaled_weapon = found_name;
                 switch (found_plus) {
                 case 0:
-                    *scaled_modifier = WeaponModifier::Blue;
+                    *scaled_modifier = SharpWeaponJudgeType::Blue;
                     break;
                 case 1:
-                    *scaled_modifier = WeaponModifier::Yellow;
+                    *scaled_modifier = SharpWeaponJudgeType::Yellow;
                     break;
                 default:
-                    *scaled_modifier = WeaponModifier::None;
+                    *scaled_modifier = SharpWeaponJudgeType::None;
                     break;
                 }
                 return true;
@@ -229,7 +229,7 @@ bool LevelSensor::scaleActor(const sead::SafeString& name, act::PreActor* obj,
 
     if (name.startsWith("Weapon")) {
         const auto& mubin_iter = obj->getMubinIter();
-        WeaponModifier scaled_modifier;
+        SharpWeaponJudgeType scaled_modifier;
         s32 mode = 0;
         s32 sharp_weapon_judge_type;
         if (mubin_iter.tryGetParamIntByKey(&mode, "LevelSensorMode") && mode >= 1) {
@@ -238,7 +238,7 @@ bool LevelSensor::scaleActor(const sead::SafeString& name, act::PreActor* obj,
                 return false;
 
             const char* scaled_weapon_result;
-            WeaponModifier weapon_modifier =
+            SharpWeaponJudgeType weapon_modifier =
                 getRandomWeaponModifier(sharp_weapon_judge_type, obj->getUnitConfigName());
             if (!scaleWeapon(obj->getUnitConfigName(), weapon_modifier, &scaled_weapon_result,
                              &scaled_modifier, nullptr)) {

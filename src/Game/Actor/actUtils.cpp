@@ -8,7 +8,7 @@ namespace uking::act {
 
 void requestCreateWeaponByRawLife(const char* actor_class, const sead::Matrix34f& matrix, f32 scale,
                                   sead::Heap* heap, ksys::frm::BaseProcHandle* handle, s32 life,
-                                  bool is_player_put, const WeaponModifierInfo* modifier,
+                                  bool is_player_put, const SharpWeaponAddInfo* modifier,
                                   s32 task_lane_id, s32 res_lane_id) {
     ksys::frm::ActorInstParamPack params;
     params->add(is_player_put, "IsPlayerPut");

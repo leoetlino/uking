@@ -262,7 +262,7 @@ void PauseMenuDataMgr::resetItem() {
 }
 
 // NOLINTNEXTLINE(readability-convert-member-functions-to-static)
-void PauseMenuDataMgr::setItemModifier(PouchItem& item, const act::WeaponModifierInfo* modifier) {
+void PauseMenuDataMgr::setItemModifier(PouchItem& item, const act::SharpWeaponAddInfo* modifier) {
     if (!modifier) {
         item.setWeaponModifier(0);
         return;
@@ -378,21 +378,21 @@ void PauseMenuDataMgr::doLoadFromGameData() {
 
         switch (type) {
         case PouchItemType::Sword: {
-            act::WeaponModifierInfo info{};
+            act::SharpWeaponAddInfo info{};
             info.loadPorchSwordFlag(num_swords);
             addToPouch(item_name, type, lists, value, equipped, &info, true);
             ++num_swords;
             break;
         }
         case PouchItemType::Bow: {
-            act::WeaponModifierInfo info{};
+            act::SharpWeaponAddInfo info{};
             info.loadPorchBowFlag(num_bows);
             addToPouch(item_name, type, lists, value, equipped, &info, true);
             ++num_bows;
             break;
         }
         case PouchItemType::Shield: {
-            act::WeaponModifierInfo info{};
+            act::SharpWeaponAddInfo info{};
             info.loadPorchShieldFlag(num_shields);
             addToPouch(item_name, type, lists, value, equipped, &info, true);
             ++num_shields;
@@ -787,7 +787,7 @@ bool PauseMenuDataMgr::isWeaponSectionFull(const sead::SafeString& weapon_type) 
 }
 
 void PauseMenuDataMgr::itemGet(const sead::SafeString& name, int value,
-                               const act::WeaponModifierInfo* modifier) {
+                               const act::SharpWeaponAddInfo* modifier) {
     if (name.include("Default") || name.include("Extra"))
         return;
 
@@ -875,7 +875,7 @@ void PauseMenuDataMgr::updateListHeads() {
 }
 
 void PauseMenuDataMgr::addToPouch(const sead::SafeString& name, PouchItemType type, Lists& lists,
-                                  int value, bool equipped, const act::WeaponModifierInfo* modifier,
+                                  int value, bool equipped, const act::SharpWeaponAddInfo* modifier,
                                   bool is_inventory_load) {
     if (ksys::act::InfoData::instance()->hasTag(name.cstr(), ksys::act::tags::CanGetCollectSet))
         return;
@@ -934,7 +934,7 @@ void PauseMenuDataMgr::addToPouch(const sead::SafeString& name, PouchItemType ty
 
 void PauseMenuDataMgr::doAddToPouch(PouchItemType type, const sead::SafeString& name, Lists& lists,
                                     int value, bool equipped,
-                                    const act::WeaponModifierInfo* modifier,
+                                    const act::SharpWeaponAddInfo* modifier,
                                     bool is_inventory_load) {
     bool can_stack =
         ksys::act::InfoData::instance()->hasTag(name.cstr(), ksys::act::tags::CanStack);
@@ -1161,13 +1161,13 @@ void PauseMenuDataMgr::saveToGameData(const sead::OffsetList<PouchItem>& list) c
         switch (type) {
         case PouchItemType::Sword:
             if (num_swords < NumSwordsMax) {
-                act::WeaponModifierInfo(item).savePorchSwordFlag(num_swords);
+                act::SharpWeaponAddInfo(item).savePorchSwordFlag(num_swords);
                 ++num_swords;
             }
             break;
         case PouchItemType::Bow:
             if (num_bows < NumBowsMax) {
-                act::WeaponModifierInfo(item).savePorchBowFlag(num_bows);
+                act::SharpWeaponAddInfo(item).savePorchBowFlag(num_bows);
                 ++num_bows;
             }
             break;
@@ -1175,7 +1175,7 @@ void PauseMenuDataMgr::saveToGameData(const sead::OffsetList<PouchItem>& list) c
             break;
         case PouchItemType::Shield:
             if (num_shields < NumShieldsMax) {
-                act::WeaponModifierInfo(item).savePorchShieldFlag(num_shields);
+                act::SharpWeaponAddInfo(item).savePorchShieldFlag(num_shields);
                 ++num_shields;
             }
             break;
@@ -1971,7 +1971,7 @@ void PauseMenuDataMgr::removeCookResult(const sead::SafeString& name, s32 effect
 }
 
 bool PauseMenuDataMgr::switchEquipment(const sead::SafeString& name, int* value,
-                                       act::WeaponModifierInfo* modifier) {
+                                       act::SharpWeaponAddInfo* modifier) {
     const auto lock = sead::makeScopedLock(mCritSection);
     const auto& items = getItems();
 
@@ -2516,7 +2516,7 @@ int PauseMenuDataMgr::getInventoryItemCount(const sead::SafeString& name) const 
 }
 
 bool PauseMenuDataMgr::getFromShop(const sead::SafeString& name, int value,
-                                   const act::WeaponModifierInfo* modifier) {
+                                   const act::SharpWeaponAddInfo* modifier) {
     const auto lock = sead::makeScopedLock(mCritSection);
     auto& lists = mItemLists;
     const auto type = getType(name);
@@ -2842,13 +2842,13 @@ int PauseMenuDataMgr::countArmors(const sead::SafeString& lowest_rank_armor_name
 }
 
 void PauseMenuDataMgr::addNonDefaultItem(const sead::SafeString& name, int value,
-                                         const act::WeaponModifierInfo* modifier) {
+                                         const act::SharpWeaponAddInfo* modifier) {
     if (name.include("Default") || name.include("Extra"))
         return;
 
     const auto type = getType(name);
     if (type != PouchItemType::Arrow && value >= 0 && isPouchItemWeapon(type))
-        value *= act::WeaponModifierInfo::getLifeMultiplier();
+        value *= act::SharpWeaponAddInfo::getLifeMultiplier();
 
     const auto lock = sead::makeScopedLock(mCritSection);
     addToPouch(name, type, mItemLists, value, false, modifier);

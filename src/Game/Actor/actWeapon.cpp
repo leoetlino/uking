@@ -14,89 +14,89 @@
 
 namespace uking::act {
 
-WeaponModifierInfo::WeaponModifierInfo(const ui::PouchItem* item) {
+SharpWeaponAddInfo::SharpWeaponAddInfo(const ui::PouchItem* item) {
     fromItem(item);
 }
 
-void WeaponModifierInfo::fromItem(const ui::PouchItem* item) {
+void SharpWeaponAddInfo::fromItem(const ui::PouchItem* item) {
     set(item->getWeaponModifier().getDirect(), item->getWeaponModifierValue());
 }
 
-int WeaponModifierInfo::getAddLife() const {
+int SharpWeaponAddInfo::getAddLife() const {
     if (flags.isOff(WeaponModifier::AddLife))
         return 0;
     return getLifeMultiplier() * value;
 }
 
-int WeaponModifierInfo::getLifeMultiplier() {
+int SharpWeaponAddInfo::getLifeMultiplier() {
     return 100;
 }
 
-void WeaponModifierInfo::loadPorchSwordFlag(int idx) {
+void SharpWeaponAddInfo::loadPorchSwordFlag(int idx) {
     set(getFlag_PorchSword_FlagSp(idx), getFlag_PorchSword_ValueSp(idx));
 }
 
-void WeaponModifierInfo::loadPorchShieldFlag(int idx) {
+void SharpWeaponAddInfo::loadPorchShieldFlag(int idx) {
     set(getFlag_PorchShield_FlagSp(idx), getFlag_PorchShield_ValueSp(idx));
 }
 
-void WeaponModifierInfo::loadPorchBowFlag(int idx) {
+void SharpWeaponAddInfo::loadPorchBowFlag(int idx) {
     set(getFlag_PorchBow_FlagSp(idx), getFlag_PorchBow_ValueSp(idx));
 }
 
-void WeaponModifierInfo::savePorchSwordFlag(int idx) const {
+void SharpWeaponAddInfo::savePorchSwordFlag(int idx) const {
     setFlag_PorchSword_FlagSp(flags.getDirect(), idx);
     setFlag_PorchSword_ValueSp(value, idx);
 }
 
-void WeaponModifierInfo::savePorchShieldFlag(int idx) const {
+void SharpWeaponAddInfo::savePorchShieldFlag(int idx) const {
     setFlag_PorchShield_FlagSp(flags.getDirect(), idx);
     setFlag_PorchShield_ValueSp(value, idx);
 }
 
-void WeaponModifierInfo::savePorchBowFlag(int idx) const {
+void SharpWeaponAddInfo::savePorchBowFlag(int idx) const {
     setFlag_PorchBow_FlagSp(flags.getDirect(), idx);
     setFlag_PorchBow_ValueSp(value, idx);
 }
 
-void WeaponModifierInfo::loadEquipStandSwordFlag(int idx) {
+void SharpWeaponAddInfo::loadEquipStandSwordFlag(int idx) {
     set(getFlag_EquipStandSword_FlagSp(idx), getFlag_EquipStandSword_ValueSp(idx));
 }
 
-void WeaponModifierInfo::loadEquipStandShieldFlag(int idx) {
+void SharpWeaponAddInfo::loadEquipStandShieldFlag(int idx) {
     set(getFlag_EquipStandShield_FlagSp(idx), getFlag_EquipStandShield_ValueSp(idx));
 }
 
-void WeaponModifierInfo::loadEquipStandBowFlag(int idx) {
+void SharpWeaponAddInfo::loadEquipStandBowFlag(int idx) {
     set(getFlag_EquipStandBow_FlagSp(idx), getFlag_EquipStandBow_ValueSp(idx));
 }
 
-void WeaponModifierInfo::saveEquipStandSwordFlag(int idx) const {
+void SharpWeaponAddInfo::saveEquipStandSwordFlag(int idx) const {
     setFlag_EquipStandSword_FlagSp(flags.getDirect(), idx);
     setFlag_EquipStandSword_ValueSp(value, idx);
 }
 
-void WeaponModifierInfo::saveEquipStandShieldFlag(int idx) const {
+void SharpWeaponAddInfo::saveEquipStandShieldFlag(int idx) const {
     setFlag_EquipStandShield_FlagSp(flags.getDirect(), idx);
     setFlag_EquipStandShield_ValueSp(value, idx);
 }
 
-void WeaponModifierInfo::saveEquipStandBowFlag(int idx) const {
+void SharpWeaponAddInfo::saveEquipStandBowFlag(int idx) const {
     setFlag_EquipStandBow_FlagSp(flags.getDirect(), idx);
     setFlag_EquipStandBow_ValueSp(value, idx);
 }
 
-void WeaponModifierInfo::addModifierParams(ksys::frm::ActorInstParamPack& params) const {
+void SharpWeaponAddInfo::addModifierParams(ksys::frm::ActorInstParamPack& params) const {
     params->add(value, "AddParam");
     params->add(int(flags.getDirect()), "AddSpecialFlag");
 }
 
-void WeaponModifierInfo::set(u32 type_, u32 value_) {
+void SharpWeaponAddInfo::set(u32 type_, u32 value_) {
     flags.setDirect(type_);
     value = value_;
 }
 
-bool WeaponModifierRanges::loadTierBlue(const sead::SafeString& actor) {
+bool SharpWeaponAddRanges::loadTierBlue(const sead::SafeString& actor) {
     auto* info = ksys::act::InfoData::instance();
     if (!info)
         return false;
@@ -119,7 +119,7 @@ bool WeaponModifierRanges::loadTierBlue(const sead::SafeString& actor) {
     return true;
 }
 
-bool WeaponModifierRanges::loadTierYellow(const sead::SafeString& actor) {
+bool SharpWeaponAddRanges::loadTierYellow(const sead::SafeString& actor) {
     auto* info = ksys::act::InfoData::instance();
     if (!info)
         return false;
@@ -153,7 +153,7 @@ bool WeaponModifierRanges::loadTierYellow(const sead::SafeString& actor) {
     return true;
 }
 
-WeaponModifier WeaponModifierRanges::getRandomModifier() const {
+WeaponModifier SharpWeaponAddRanges::getRandomModifier() const {
     u32 max = 1;
     WeaponModifier modifier = WeaponModifier::None;
 
@@ -210,7 +210,7 @@ WeaponModifier WeaponModifierRanges::getRandomModifier() const {
     return modifier;
 }
 
-bool WeaponModifierRanges::isConfigValid() const {
+bool SharpWeaponAddRanges::isConfigValid() const {
     if (addAtkMin <= 0 && addLifeMin <= 0 && !addCrit && addGuardMin <= 0 && addThrowMin == 1.0 &&
         addThrowMax == 1.0 && !addSpreadFire && !addZoomRapid && addRapidFireMin == 1.0 &&
         addRapidFireMax == 1.0 && !addSurfMaster) {
@@ -232,18 +232,18 @@ bool WeaponModifierRanges::isConfigValid() const {
     return true;
 }
 
-bool WeaponModifierInfo::pickRandomBlueModifierAmiibo(const sead::SafeString& actor) {
+bool SharpWeaponAddInfo::pickRandomBlueModifierAmiibo(const sead::SafeString& actor) {
     if (!ksys::act::InfoData::instance())
         return false;
 
-    WeaponModifierRanges ranges;
+    SharpWeaponAddRanges ranges;
     if (!ranges.loadTierBlue(actor))
         return false;
 
     return pickRandomModifierAmiibo(ranges);
 }
 
-bool WeaponModifierInfo::pickRandomModifierAmiibo(const WeaponModifierRanges& ranges) {
+bool SharpWeaponAddInfo::pickRandomModifierAmiibo(const SharpWeaponAddRanges& ranges) {
     const auto modifier = ranges.getRandomModifier();
     switch (modifier) {
     case WeaponModifier::None:
@@ -290,11 +290,11 @@ bool WeaponModifierInfo::pickRandomModifierAmiibo(const WeaponModifierRanges& ra
     }
 }
 
-bool WeaponModifierInfo::pickRandomYellowModifierAmiibo(const sead::SafeString& actor) {
+bool SharpWeaponAddInfo::pickRandomYellowModifierAmiibo(const sead::SafeString& actor) {
     if (!ksys::act::InfoData::instance())
         return false;
 
-    WeaponModifierRanges ranges;
+    SharpWeaponAddRanges ranges;
     if (!ranges.loadTierYellow(actor))
         return false;
 
@@ -302,7 +302,7 @@ bool WeaponModifierInfo::pickRandomYellowModifierAmiibo(const sead::SafeString& 
 }
 
 // NON_MATCHING: isConfigValid() somehow does not match when inlined (but matches the Wii U version)
-bool WeaponModifierInfo::pickRandomBlueModifierTbox(const sead::SafeString& actor) {
+bool SharpWeaponAddInfo::pickRandomBlueModifierTbox(const sead::SafeString& actor) {
     auto* info = ksys::act::InfoData::instance();
     if (!info)
         return false;
@@ -311,7 +311,7 @@ bool WeaponModifierInfo::pickRandomBlueModifierTbox(const sead::SafeString& acto
     if (!info->getActorIter(&iter, actor.cstr()))
         return false;
 
-    WeaponModifierRanges ranges;
+    SharpWeaponAddRanges ranges;
     if (!ranges.loadTierBlue(actor))
         return false;
 
@@ -321,7 +321,7 @@ bool WeaponModifierInfo::pickRandomBlueModifierTbox(const sead::SafeString& acto
     return pickRandomModifier(ranges);
 }
 
-bool WeaponModifierInfo::pickRandomModifier(const WeaponModifierRanges& ranges) {
+bool SharpWeaponAddInfo::pickRandomModifier(const SharpWeaponAddRanges& ranges) {
     const auto modifier = ranges.getRandomModifier();
     if (modifier == WeaponModifier::None)
         return false;
@@ -388,7 +388,7 @@ bool WeaponModifierInfo::pickRandomModifier(const WeaponModifierRanges& ranges) 
     }
 }
 
-bool WeaponModifierRanges::loadTierBlue(const ksys::act::GParamList& gparamlist) {
+bool SharpWeaponAddRanges::loadTierBlue(const ksys::act::GParamList& gparamlist) {
     const auto* param = gparamlist.getWeaponCommon();
     addAtkMin = param->mSharpWeaponAddAtkMin.ref();
     addAtkMax = param->mSharpWeaponAddAtkMax.ref();
@@ -401,9 +401,9 @@ bool WeaponModifierRanges::loadTierBlue(const ksys::act::GParamList& gparamlist)
 }
 
 // NON_MATCHING: isConfigValid() somehow does not match when inlined (but matches the Wii U version)
-bool WeaponModifierInfo::pickRandomBlueModifierActor(
+bool SharpWeaponAddInfo::pickRandomBlueModifierActor(
     const ksys::act::ActorLinkConstDataAccess& acc) {
-    WeaponModifierRanges ranges;
+    SharpWeaponAddRanges ranges;
     const auto& gparamlist = *acc.getGParamList();
     if (ranges.loadTierBlue(gparamlist)) {
         static_cast<void>(acc.getName());
@@ -414,7 +414,7 @@ bool WeaponModifierInfo::pickRandomBlueModifierActor(
 }
 
 // NON_MATCHING: isConfigValid() somehow does not match when inlined (but matches the Wii U version)
-bool WeaponModifierInfo::pickRandomYellowModifierTbox(const sead::SafeString& actor) {
+bool SharpWeaponAddInfo::pickRandomYellowModifierTbox(const sead::SafeString& actor) {
     auto* info = ksys::act::InfoData::instance();
     if (!info)
         return false;
@@ -423,7 +423,7 @@ bool WeaponModifierInfo::pickRandomYellowModifierTbox(const sead::SafeString& ac
     if (!info->getActorIter(&iter, actor.cstr()))
         return false;
 
-    WeaponModifierRanges ranges;
+    SharpWeaponAddRanges ranges;
     if (!ranges.loadTierYellow(actor))
         return false;
 
@@ -433,7 +433,7 @@ bool WeaponModifierInfo::pickRandomYellowModifierTbox(const sead::SafeString& ac
     return pickRandomModifier(ranges);
 }
 
-bool WeaponModifierRanges::loadTierYellow(const ksys::act::GParamList& gparamlist) {
+bool SharpWeaponAddRanges::loadTierYellow(const ksys::act::GParamList& gparamlist) {
     const auto* param = gparamlist.getWeaponCommon();
     isTierYellow = true;
     addAtkMin = param->mPoweredSharpAddAtkMin.ref();
@@ -453,9 +453,9 @@ bool WeaponModifierRanges::loadTierYellow(const ksys::act::GParamList& gparamlis
 }
 
 // NON_MATCHING: isConfigValid() somehow does not match when inlined (but matches the Wii U version)
-bool WeaponModifierInfo::pickRandomYellowModifierActor(
+bool SharpWeaponAddInfo::pickRandomYellowModifierActor(
     const ksys::act::ActorLinkConstDataAccess& acc) {
-    WeaponModifierRanges ranges;
+    SharpWeaponAddRanges ranges;
     const auto& gparamlist = *acc.getGParamList();
     if (ranges.loadTierYellow(gparamlist)) {
         static_cast<void>(acc.getName());
