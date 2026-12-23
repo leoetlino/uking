@@ -109,7 +109,7 @@ int getWeaponInitialLife(const sead::SafeString& name) {
     if (!info)
         return 0;
     const int life = ksys::act::getGeneralLife(info, name.cstr());
-    return act::WeaponModifierInfo::getLifeMultiplier() * life;
+    return act::SharpWeaponAddInfo::getLifeMultiplier() * life;
 }
 
 bool isMasterSwordActorName(const sead::SafeString& name) {
@@ -169,7 +169,7 @@ bool createEquipmentFromItem(const ui::PouchItem* item, const sead::SafeString& 
     int slot_idx = (int)slot;
 
     if (slot <= CreateEquipmentSlot::WeaponBow) {
-        act::WeaponModifierInfo modifier(item);
+        act::SharpWeaponAddInfo modifier(item);
         mgr->requestCreateWeapon(slot_idx, item->getName(), item->getValue(), &modifier, caller);
         return true;
     }

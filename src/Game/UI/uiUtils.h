@@ -17,7 +17,7 @@ struct WeaponStats {
     int durability{};
     /// Attack power (for offensive weapons) or guard power (for shields).
     int power{};
-    act::WeaponModifierInfo modifier{};
+    act::SharpWeaponAddInfo modifier{};
     /// Number of arrows fired by one shot, or 0 for weapons that are not bows.
     int bow_arrow_num_per_shot{};
 };

@@ -27,7 +27,7 @@ enum class EquipmentSlot;
 }  // namespace uking::ui
 
 namespace uking::act {
-struct WeaponModifierInfo;
+struct SharpWeaponAddInfo;
 }  // namespace uking::act
 
 namespace uking {
@@ -87,10 +87,10 @@ public:
     ksys::act::Actor* takeEquipmentActor(s32 slot_idx);
 
     void requestCreateWeapon(s32 slot_idx, const sead::SafeString& name, int value,
-                             const act::WeaponModifierInfo* modifier,
+                             const act::SharpWeaponAddInfo* modifier,
                              const sead::SafeString& caller);
     void requestCreateWeapon(const sead::SafeString& name, int value,
-                             const act::WeaponModifierInfo* modifier,
+                             const act::SharpWeaponAddInfo* modifier,
                              const sead::SafeString& caller);
 
     void requestCreateArmor(s32 slot_idx, const sead::SafeString& name, int dye_color,

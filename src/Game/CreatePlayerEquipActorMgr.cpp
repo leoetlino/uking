@@ -149,7 +149,7 @@ ksys::act::Actor* CreatePlayerEquipActorMgr::takeEquipmentActor(s32 slot_idx) {
 
 void CreatePlayerEquipActorMgr::requestCreateWeapon(s32 slot_idx, const sead::SafeString& name,
                                                     int value,
-                                                    const act::WeaponModifierInfo* modifier,
+                                                    const act::SharpWeaponAddInfo* modifier,
                                                     const sead::SafeString& caller) {
     auto scope = mTracer.trace()->makeScope("requestCreateWeapon", caller, 1);
 
@@ -167,7 +167,7 @@ void CreatePlayerEquipActorMgr::requestCreateWeapon(s32 slot_idx, const sead::Sa
 }
 
 void CreatePlayerEquipActorMgr::requestCreateWeapon(const sead::SafeString& name, int value,
-                                                    const act::WeaponModifierInfo* modifier,
+                                                    const act::SharpWeaponAddInfo* modifier,
                                                     const sead::SafeString& caller) {
     auto scope = mTracer.trace()->makeScope("requestCreateWeapon", caller, 1);
     auto* info_data = ksys::act::InfoData::instance();
