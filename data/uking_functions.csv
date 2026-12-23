@@ -75540,7 +75540,7 @@ Address,Quality,Size,Name
 0x0000007100d90858,U,000332,ksys::chm::Object::setFire
 0x0000007100d909a4,U,000156,ksys::chm::Object::setExplode
 0x0000007100d90a40,U,000180,ksys::chm::Object::setFreeze
-0x0000007100d90af4,U,000032,ksys::chm::Object::setChemicalPowerEnabled
+0x0000007100d90af4,U,000032,ksys::chm::Object::setElectricPowerEnabled
 0x0000007100d90b14,U,000100,ksys::chm::Object::isAnimalMaterial
 0x0000007100d90b78,U,000180,ksys::chm::Object::releaseFire
 0x0000007100d90c2c,U,000172,ksys::chm::Object::setNoBurn
@@ -75622,7 +75622,7 @@ Address,Quality,Size,Name
 0x0000007100d992f4,U,000072,ksys::chm::System::dtor
 0x0000007100d9933c,U,000080,ksys::chm::System::dtorDelete
 0x0000007100d9938c,U,000148,ksys::chm::System::createChmresAndHeap
-0x0000007100d99420,U,000128,ksys::chm::System::flushWorldQueues
+0x0000007100d99420,U,000128,ksys::chm::System::updateWorldLists
 0x0000007100d994a0,U,000128,ksys::chm::System::updateWorlds
 0x0000007100d99520,U,000128,ksys::chm::System::calcWorldElements
 0x0000007100d995a0,U,000336,ksys::chm::System::calcWorldObjectsRange
@@ -75630,7 +75630,7 @@ Address,Quality,Size,Name
 0x0000007100d99738,U,000040,ksys::chm::System::addWorld
 0x0000007100d99760,U,000060,ksys::chm::System::removeWorld
 0x0000007100d9979c,U,000024,ksys::chm::System::generateGroupId
-0x0000007100d997b4,U,000256,ksys::chm::mergeVec3SignedMaxPerAxis
+0x0000007100d997b4,U,000256,ksys::chm::mergeVec3PerAxis
 0x0000007100d998b4,U,000704,ksys::chm::isSourceInGuardableAngle
 0x0000007100d99b74,U,000352,ksys::chm::scaleToSiPrefix
 0x0000007100d99cd4,U,000492,ksys::chm::getSiPrefixSymbol
@@ -75688,13 +75688,13 @@ Address,Quality,Size,Name
 0x0000007100d9ae5c,U,000016,
 0x0000007100d9ae6c,U,000036,ksys::chm::World::getElement
 0x0000007100d9ae90,U,000008,ksys::chm::World::getNumElements
-0x0000007100d9ae98,U,000192,ksys::chm::World::getElementSphereLocked
+0x0000007100d9ae98,U,000192,ksys::chm::World::getElementSphereWithLock
 0x0000007100d9af58,U,000124,ksys::chm::World::getElementSphere
 0x0000007100d9afd4,U,000004,nullsub_3809
 0x0000007100d9afd8,U,000160,ksys::chm::World::queueAddElement
 0x0000007100d9b078,U,000224,ksys::chm::World::queueAddObject
 0x0000007100d9b158,U,000380,ksys::chm::World::removeObject
-0x0000007100d9b2d4,U,001524,ksys::chm::World::flushQueues
+0x0000007100d9b2d4,U,001524,ksys::chm::World::updateLists
 0x0000007100d9b8c8,U,000764,ksys::chm::World::update
 0x0000007100d9bbc4,U,001288,ksys::chm::World::calcElements
 0x0000007100d9c0cc,U,002696,ksys::chm::World::calcLightning
@@ -78276,11 +78276,11 @@ Address,Quality,Size,Name
 0x0000007100e3b144,U,000340,ksys::chm::Body::updateCenterAndVelocity
 0x0000007100e3b298,U,000348,ksys::chm::ElementEffectHandles::ctor
 0x0000007100e3b3f4,U,000740,ksys::chm::Body::initEnabledElementEffectMask
-0x0000007100e3b6d8,U,000048,ksys::chm::Body::setBodiesUserTag
+0x0000007100e3b6d8,U,000048,ksys::chm::Body::setClonedBodiesUserTag
 0x0000007100e3b708,U,000148,ksys::chm::Body::takeOverElementEffects
 0x0000007100e3b79c,U,000092,ksys::chm::Body::getAttackerActorMainChemical
 0x0000007100e3b7f8,U,000132,ksys::chm::Body::updateBodies
-0x0000007100e3b87c,U,001532,ksys::chm::Body::syncClonedBodies
+0x0000007100e3b87c,U,001532,ksys::chm::Body::syncRigidBodies
 0x0000007100e3be78,U,000560,ksys::chm::Body::updateRestingSensorLayer
 0x0000007100e3c0a8,U,000676,ksys::chm::Body::applyForcesAndUpdateEffects
 0x0000007100e3c34c,U,002164,ksys::chm::Body::updateElementEffectEmitters
@@ -80950,7 +80950,7 @@ Address,Quality,Size,Name
 0x0000007100ee9b68,U,000080,ksys::game::setVfrDeltaAndModelAnimFrameRate
 0x0000007100ee9bb8,U,000136,ksys::game::cutGrassAtPos
 0x0000007100ee9c40,U,000080,ksys::game::isPosWithinGrassView
-0x0000007100ee9c90,U,000088,_ZN4ksys5world10WeatherMgr14isExposureZeroEv
+0x0000007100ee9c90,U,000088,_ZN4ksys4game14isExposureZeroEv
 0x0000007100ee9ce8,U,000120,ksys::game::isGyroOn
 0x0000007100ee9d60,O,000144,_ZN4ksys4game13printDebugMsgEPNS_3act8PreActorERKN4sead14SafeStringBaseIcEEPKc
 0x0000007100ee9df0,O,000144,_ZN4ksys4game13printDebugMsgEPNS_3act5ActorERKN4sead14SafeStringBaseIcEEPKc
@@ -89725,7 +89725,7 @@ Address,Quality,Size,Name
 0x00000071010cb39c,U,000288,ksys::world::ChemicalMgr::releaseAllUpdraftsAndTerrorBodies
 0x00000071010cb4bc,U,000260,_ZN4ksys5world11ChemicalMgr7unload2Ev
 0x00000071010cb5c0,U,000404,ksys::world::ChemicalMgr::reset
-0x00000071010cb754,U,000344,ksys::world::ChemicalMgr::queueUndispCutXLinkRequestCallback
+0x00000071010cb754,U,000344,ksys::world::ChemicalMgr::tryHideBurntGrassCallback
 0x00000071010cb8ac,U,000264,ksys::world::ChemicalMgr::stopBurnDecorationGrassesAt
 0x00000071010cb9b4,U,000708,ksys::world::ChemicalMgr::isPreActorNearChemicalHazard
 0x00000071010cbc78,U,000324,ksys::world::ChemicalMgr::isPreActorNearExplosiveObject
@@ -89746,7 +89746,7 @@ Address,Quality,Size,Name
 0x00000071010cc38c,U,000544,ksys::world::ChemicalMgr::applyWindFalloff
 0x00000071010cc5ac,U,000008,ksys::world::ChemicalMgr::updateChemicalFarObjs
 0x00000071010cc5b4,U,000348,ksys::world::ChemicalMgr::calc
-0x00000071010cc710,U,001056,ksys::world::ChemicalMgr::updateChemicalObjectContacts
+0x00000071010cc710,U,001056,ksys::world::ChemicalMgr::markIndoorObjects
 0x00000071010ccb30,U,000624,ksys::world::ChemicalMgr::updateElementPairLinks
 0x00000071010ccda0,U,001696,ksys::world::ChemicalMgr::updateElementContacts
 0x00000071010cd440,U,000792,ksys::world::ChemicalMgr::updateWaterObjElementContacts
@@ -89754,7 +89754,7 @@ Address,Quality,Size,Name
 0x00000071010cdb00,U,003168,ksys::world::ChemicalMgr::updateFireEffects
 0x00000071010ce760,U,000124,ksys::world::ChemicalMgr::flushElementPairLinks
 0x00000071010ce7dc,U,000396,ksys::world::ChemicalMgr::applyDeferredElementPairLinksAndClearAll
-0x00000071010ce968,U,000272,ksys::world::getChemicalFromUserTag
+0x00000071010ce968,U,000272,ksys::world::getChemicalsFromUserTag
 0x00000071010cea78,U,000544,ksys::world::canFireElementCauseUpdraftMaybe
 0x00000071010cec98,U,001048,ksys::world::ChemicalMgr::tryIgniteDecorationGrassCallback
 0x00000071010cf0b0,U,000204,ksys::world::ChemicalMgr::checkDerivedRuntimeTypeInfo
@@ -89863,7 +89863,7 @@ Address,Quality,Size,Name
 0x00000071010dc650,O,000068,_ZN4ksys5world6EnvMgr21setCharMainLightScaleEN4sead7Color4fE
 0x00000071010dc694,O,000068,_ZN4ksys5world6EnvMgr20setWarpMistIntensityEf
 0x00000071010dc6d8,O,000104,_ZN4ksys5world6EnvMgr12setFogDirectEbbbfff
-0x00000071010dc740,O,000056,_ZNK4ksys5world6EnvMgr20getBloodMoonProgressEv
+0x00000071010dc740,O,000056,_ZNK4ksys5world6EnvMgr21getBloodMoonIntensityEv
 0x00000071010dc778,O,000016,_ZN4ksys5world6EnvMgr20allowPaletteOverrideEv
 0x00000071010dc788,O,000204,_ZNK4ksys5world6EnvMgr27checkDerivedRuntimeTypeInfoEPKN4sead15RuntimeTypeInfo9InterfaceE
 0x00000071010dc854,O,000092,_ZNK4ksys5world6EnvMgr18getRuntimeTypeInfoEv
@@ -89896,12 +89896,12 @@ Address,Quality,Size,Name
 0x00000071010e241c,O,000036,_ZN4ksys5world6SkyMgrD0Ev
 0x00000071010e2440,O,000004,_ZN4ksys5world6SkyMgr5init_EPN4sead4HeapE
 0x00000071010e2444,U,000036,ksys::world::SkyMgr::calc_
-0x00000071010e2468,U,001184,ksys::world::SkyMgr::calcCloudMove
+0x00000071010e2468,U,001184,ksys::world::SkyMgr::calcClouds
 0x00000071010e2908,U,000420,ksys::world::SkyMgr::calcMoonDirection
 0x00000071010e2aac,U,000152,ksys::world::SkyMgr::calcEntryJob
 0x00000071010e2b44,U,002708,ksys::world::SkyMgr::calcLightDirection
 0x00000071010e35d8,U,000496,ksys::world::SkyMgr::updateStarVisibility
-0x00000071010e37c8,U,000048,ksys::world::SkyMgr::applyToGraphics
+0x00000071010e37c8,U,000048,ksys::world::SkyMgr::applyLightDirection
 0x00000071010e37f8,U,000116,_ZN4ksys5world6SkyMgr9onTimeSetEv
 0x00000071010e386c,U,000652,ksys::world::SkyMgr::calcShadows
 0x00000071010e3af8,U,003752,ksys::world::SkyMgr::calcCloudLayers
@@ -90048,7 +90048,7 @@ Address,Quality,Size,Name
 0x00000071010eee94,U,000040,ksys::world::WindMgr::getWindWaveTextureMaybe
 0x00000071010eeebc,U,000044,ksys::world::WindMgr::getWindWaveTextureData
 0x00000071010eeee8,U,000028,ksys::world::WindMgr::x
-0x00000071010eef04,U,000068,ksys::world::WindMgr::getWindWaveSpeedRateMaybe
+0x00000071010eef04,U,000068,ksys::world::WindMgr::getWindSpeedRatio
 0x00000071010eef48,U,000012,
 0x00000071010eef54,U,000076,ksys::world::WindMgr::getWindWaveMaxMaybe
 0x00000071010eefa0,U,000076,ksys::world::WindMgr::getWindWaveMinMaybe
@@ -90188,7 +90188,7 @@ Address,Quality,Size,Name
 0x00000071010f7940,U,000032,ksys::world::Manager::resetChemicalMgr
 0x00000071010f7960,U,000016,ksys::world::Manager::getChemicalWorld
 0x00000071010f7970,U,000264,ksys::world::Manager::calcEntryJob
-0x00000071010f7a78,U,000032,ksys::world::Manager::applySkyToGraphics
+0x00000071010f7a78,U,000032,ksys::world::Manager::applyLightDirection
 0x00000071010f7a98,O,000028,_ZN4ksys5world7Manager10changeWindEibf
 0x00000071010f7ab4,O,000044,_ZN4ksys5world7Manager13setManualWindEbN4sead7Vector3IfEEf
 0x00000071010f7ae0,O,000020,_ZN4ksys5world7Manager15resetManualWindEv
@@ -94919,7 +94919,7 @@ Address,Quality,Size,Name
 0x0000007101265650,U,000008,ksys::CameraLayer::getLookAtCamera
 0x0000007101265658,U,000008,ksys::CameraLayer::getProjection
 0x0000007101265660,U,000056,ksys::CameraLayer::getViewport
-0x0000007101265698,U,000364,ksys::chm::ElementBase::emitWrap
+0x0000007101265698,U,000364,ksys::chm::ElementBase::createInstance
 0x0000007101265804,U,000024,ksys::chm::ElementBase::getPlacementTypeMaybe
 0x000000710126581c,U,000040,ksys::chm::ElementBase::getWind
 0x0000007101265844,U,000020,ksys::chm::ElementBase::getTemperatureAt

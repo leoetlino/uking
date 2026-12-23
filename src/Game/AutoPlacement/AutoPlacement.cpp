@@ -9,7 +9,6 @@
 #include "KingSystem/Game/Util/ActorUtil.h"
 #include "KingSystem/Physics/RigidBody/physRigidBody.h"
 #include "KingSystem/Physics/System/physRayCastForRequest.h"
-#include "KingSystem/World/worldWeatherMgr.h"
 
 namespace uking {
 
@@ -172,7 +171,7 @@ bool AutoPlacement::sub_7100650144(PlacementGroup* grp, bool check_exposure) {
     if (grp->_1d != 2)
         return false;
 
-    if (check_exposure && !ksys::world::WeatherMgr::isExposureZero())
+    if (check_exposure && !ksys::game::isExposureZero())
         return true;
     return false;
 }

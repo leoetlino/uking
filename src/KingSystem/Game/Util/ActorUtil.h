@@ -174,4 +174,6 @@ s32 getSelectedChoiceIdx(s32 max, const char* query_name);
 bool getRandomAreaItem(sead::SafeString* item, const AreaItemType& type, const sead::Vector3f& pos);
 bool isInSatoriMountainArea(const sead::Vector3f& pos);
 
+bool isExposureZero();
+
 }  // namespace ksys::game
