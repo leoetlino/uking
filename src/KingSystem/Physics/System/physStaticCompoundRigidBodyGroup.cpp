@@ -186,10 +186,10 @@ void StaticCompoundRigidBodyGroup::resetExtraTransformsAndApply() {
 
     ScopedWorldLock lock_entity{ContactLayerType::Entity};
     ScopedWorldLock lock_sensor{ContactLayerType::Sensor};
-    applyExtraTransforms();
+    applyTransform();
 }
 
-void StaticCompoundRigidBodyGroup::applyExtraTransforms() {
+void StaticCompoundRigidBodyGroup::applyTransform() {
     mFlags.set(Flag::ShouldRecomputeExtraTransform);
     mFlags.set(Flag::ShouldRecomputeTransform);
 
@@ -208,7 +208,7 @@ void StaticCompoundRigidBodyGroup::applyExtraTransforms() {
     }
 }
 
-void StaticCompoundRigidBodyGroup::recomputeTransformMatrix() {
+void StaticCompoundRigidBodyGroup::applyPendingTransforms() {
     if (mPendingTransformChanges != 0) {
         for (int i = 0, n = mPendingExtraTransforms.size(); i < n; ++i) {
             if ((1 << i) & mPendingTransformChanges) {

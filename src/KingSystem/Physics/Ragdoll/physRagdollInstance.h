@@ -67,7 +67,7 @@ public:
 
     void setTransform(const sead::Matrix34f& transform);
     void scaleBy(float scale);
-    void setFixedAndPreserveImpulse(Fixed fixed, MarkLinearVelAsDirty mark_linear_vel_as_dirty);
+    void setPaused(Fixed fixed, MarkLinearVelAsDirty mark_linear_vel_as_dirty);
     void resetFrozenVelocities();
     void setUseSystemTimeFactor(bool use);
     void clearFlag400000(bool clear);

@@ -41,7 +41,7 @@ public:
     hkBool isCollisionEnabled(const hkpWorldRayCastInput& inputA,
                               const hkpCollidable& collidableB) const override;
 
-    bool shouldContactNeverBeIgnored(ContactLayer layerA, ContactLayer layerB) override;
+    bool shouldIgnoreContact(ContactLayer layerA, ContactLayer layerB) override;
     u32 makeCollisionFilterInfo(ContactLayer layer, GroundHit ground_hit) override;
     ContactLayer getCollisionFilterInfoLayer(u32 info) override;
     u32 makeQueryCollisionMask(u32 layer_mask, GroundHit ground_hit, bool unk) override;
@@ -79,9 +79,9 @@ private:
     void doInit_(sead::Heap* heap) override;
 
     /// A ContactLayer::size() x ContactLayer::size() matrix such that M[i][j] indicates
-    /// whether contact between layers i and layers j can be ignored.
-    /// \see EntityWorldContactListener and shouldContactNeverBeIgnored
-    sead::SafeArray<u32, ContactLayer::size()> mLayersThatCanBeIgnored;
+    /// whether contact between layers i and layers j is enabled.
+    /// \see EntityWorldContactListener and shouldIgnoreContact
+    sead::SafeArray<u32, ContactLayer::size()> mLayerContactEnabledMasks;
 };
 
 void receiverMaskEnableLayer(SensorCollisionMask* mask, ContactLayer layer);
@@ -98,7 +98,7 @@ u32 makeEntityGroundHitMask(ContactLayer layer, u32 mask);
 
 /// Returns a new collision mask with the specified layer.
 /// Preserves ground hit mask mode.
-u32 makeEntityCollisionMask(ContactLayer layer, u32 mask);
+u32 setEntityCollisionMaskLayer(ContactLayer layer, u32 mask);
 
 /// Updates the collision mask with the specified ground hit type (*not* mask).
 u32 setEntityCollisionMaskGroundHit(GroundHit ground_hit, u32 mask);
@@ -147,9 +147,8 @@ inline bool EntitySystemGroupHandler::m8() {
     return getIndex() > 0 && getIndex() < 0x400;
 }
 
-inline bool EntityGroupFilter::shouldContactNeverBeIgnored(ContactLayer layerA,
-                                                           ContactLayer layerB) {
-    return (mLayersThatCanBeIgnored[layerA.value()] & (1 << layerB.value())) == 0;
+inline bool EntityGroupFilter::shouldIgnoreContact(ContactLayer layerA, ContactLayer layerB) {
+    return (mLayerContactEnabledMasks[layerA.value()] & (1 << layerB.value())) == 0;
 }
 
 inline u32 EntityGroupFilter::makeCollisionFilterInfo(ContactLayer layer, GroundHit ground_hit) {
@@ -190,7 +189,7 @@ inline const char* EntityGroupFilter::getCollisionFilterInfoLayerText(u32 info) 
 }
 
 inline void EntityGroupFilter::setLayerCustomMask(ContactLayer layer, u32 mask) {
-    mLayersThatCanBeIgnored[layer] = mask;
+    mLayerContactEnabledMasks[layer] = mask;
 }
 
 inline u32 EntityGroupFilter::getCollisionFilterInfoGroupHandlerIdx(u32 info) {

@@ -11,10 +11,9 @@ RigidBodySet::~RigidBodySet() {
     util::PrintDebug("~RigidBodySet");
 }
 
-void RigidBodySet::setFixedAndPreserveImpulse(Fixed fixed,
-                                              MarkLinearVelAsDirty mark_linear_vel_as_dirty) {
+void RigidBodySet::setPaused(Fixed fixed, MarkLinearVelAsDirty mark_linear_vel_as_dirty) {
     for (auto& body : mRigidBodies)
-        body.setFixedAndPreserveImpulse(fixed, mark_linear_vel_as_dirty);
+        body.setPaused(fixed, mark_linear_vel_as_dirty);
 }
 
 void RigidBodySet::resetFrozenVelocities() {

@@ -41,7 +41,7 @@ public:
     ShapeCast(RigidBody* body, QueryContactPointInfo* contact_point_info, Mode mode);
     virtual ~ShapeCast();
 
-    void reset();
+    void resetCastResult();
 
     void setRotation(sead::Quatf rotation);
     void setRotation(const sead::Matrix33f& rotation_matrix);
@@ -57,7 +57,7 @@ public:
 
     void setLayerMasks(const LayerMaskBuilder& mask_builder);
 
-    void setColors(const sead::Color4f& color1, const sead::Color4f& color2,
+    void debugDraw(const sead::Color4f& color1, const sead::Color4f& color2,
                    const sead::Color4f& color3, bool enabled = true);
 
 protected:

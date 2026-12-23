@@ -179,7 +179,7 @@ ShapeType RigidBodyFromShape::getShapeType() const {
     return getShape_()->getType();
 }
 
-const MaterialMask* RigidBodyFromShape::tryGetMaterialMask() const {
+const MaterialMask* RigidBodyFromShape::getMaterialMask() const {
     switch (getShape_()->getType()) {
     case ShapeType::Sphere:
         return &sead::DynamicCast<const SphereRigidBody>(this)->getMaterialMask();

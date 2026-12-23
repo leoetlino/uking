@@ -25,8 +25,8 @@ static bool shouldDisableEntityContact(sead::BitFlag32 enabled_layers_a,
                                        sead::BitFlag32 enabled_layers_b, ContactLayer layer_a,
                                        ContactLayer layer_b) {
     auto* filter = System::instance()->getGroupFilter(ContactLayerType::Entity);
-    return filter->shouldContactNeverBeIgnored(layer_a, layer_b) ||
-           enabled_layers_a.isOffBit(layer_b) || enabled_layers_b.isOffBit(layer_a);
+    return filter->shouldIgnoreContact(layer_a, layer_b) || enabled_layers_a.isOffBit(layer_b) ||
+           enabled_layers_b.isOffBit(layer_a);
 }
 
 static bool shouldDisableEntityContact(u32 enabled_layers_a, u32 enabled_layers_b,

@@ -120,10 +120,9 @@ public:
     void freeContactLayerCollisionInfoGroup(ContactLayerCollisionInfoGroup* group);
 
     void clearContactPoints();
-    /// Remove all contact points with the specified rigid body.
-    /// @note For efficiency reasons, this actually only invalidates the contact points.
+    /// Invalidate all contact points with the specified rigid body.
     /// They will be removed at a later stage.
-    void removeContactPointsWithBody(RigidBody* body);
+    void invalidateContactPointsWithBody(RigidBody* body);
     void removeCollisionEntriesWithBody(RigidBody* body);
     void removeImpulseEntriesWithBody(RigidBody* body);
 

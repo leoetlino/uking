@@ -79,11 +79,11 @@ void StaticCompoundMgr::processUpdates() {
         mStaticCompounds[i]->processUpdates();
 }
 
-void StaticCompoundMgr::recomputeTransformMatrix() {
+void StaticCompoundMgr::applyPendingTransforms() {
     auto lock = sead::makeScopedLock(mCS);
 
     for (int i = 0, n = mStaticCompounds.size(); i < n; ++i)
-        mStaticCompounds[i]->recomputeTransformMatrix();
+        mStaticCompounds[i]->applyPendingTransforms();
 }
 
 sead::Matrix34f

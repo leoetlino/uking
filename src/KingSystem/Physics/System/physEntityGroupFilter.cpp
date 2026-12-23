@@ -50,8 +50,8 @@ EntityGroupFilter::EntityGroupFilter(ContactLayer::ValueType first, ContactLayer
 EntityGroupFilter::~EntityGroupFilter() = default;
 
 void EntityGroupFilter::doInit_(sead::Heap* heap) {
-    // Allow any layer pairs to be ignored by a rigid body by default.
-    mLayersThatCanBeIgnored.fill(0xffffffff);
+    // Enable contact between all layer pairs by default.
+    mLayerContactEnabledMasks.fill(0xffffffff);
 }
 
 hkBool EntityGroupFilter::shouldHandleGroundCollision(u32 infoA, u32 infoB,
@@ -420,7 +420,7 @@ u32 makeEntityGroundHitMask(ContactLayer layer, u32 mask) {
     return makeEntityGroundHitMaskImpl<false>(layer, mask).raw;
 }
 
-u32 makeEntityCollisionMask(ContactLayer layer, u32 mask) {
+u32 setEntityCollisionMaskLayer(ContactLayer layer, u32 mask) {
     EntityCollisionMask current{mask};
     if (current.is_ground_hit_mask) {
         return makeEntityGroundHitMaskImpl<true>(layer, mask).raw;

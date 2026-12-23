@@ -177,7 +177,7 @@ act::PreActor* StaticCompound::getMapObject(int shape_idx) const {
     return mMapObjects[idx];
 }
 
-bool StaticCompound::setInstanceEnabled(int actor_idx, bool enabled) {
+bool StaticCompound::setActorInstancesEnabled(int actor_idx, bool enabled) {
     const int start = mStaticCompoundInfo->getShapeInfoStart(actor_idx);
     const int end = mStaticCompoundInfo->getShapeInfoEnd(actor_idx);
     for (int i = start; i <= end; ++i) {
@@ -199,9 +199,9 @@ void StaticCompound::processUpdates() {
         mFieldBodyGroups[i].processUpdates();
 }
 
-void StaticCompound::recomputeTransformMatrix() {
+void StaticCompound::applyPendingTransforms() {
     for (int i = 0, n = mFieldBodyGroups.size(); i < n; ++i)
-        mFieldBodyGroups[i].recomputeTransformMatrix();
+        mFieldBodyGroups[i].applyPendingTransforms();
 }
 
 void StaticCompound::setTransform(const sead::Matrix34f& mtx) {
@@ -210,7 +210,7 @@ void StaticCompound::setTransform(const sead::Matrix34f& mtx) {
 
     mMtx = mtx;
     for (int i = 0, n = mFieldBodyGroups.size(); i < n; ++i)
-        mFieldBodyGroups[i].applyExtraTransforms();
+        mFieldBodyGroups[i].applyTransform();
 }
 
 void StaticCompound::resetExtraTransformsAndApply() {

@@ -46,8 +46,8 @@ void SupportBoneResource::freeBuffers() {
     mSupportBoneBuffer.freeBuffer();
 }
 
-bool uninlineAllocDoubleBuffer(sead::Buffer<ksys::phys::SupportBoneResource::OutputDouble>* buffer,
-                               int size, sead::Heap* heap, s32 alignment = sizeof(void*)) {
+bool allocOutputDoubleBuffer(sead::Buffer<ksys::phys::SupportBoneResource::OutputDouble>* buffer,
+                             int size, sead::Heap* heap, s32 alignment = sizeof(void*)) {
     return buffer->allocBufferAssert(size, heap, alignment);
 }
 
@@ -145,7 +145,7 @@ bool SupportBoneResource::init(agl::utl::ResParameterArchive archive, sead::Heap
     int output_double_num = mOutputDoubleNum.ref();
     if (output_double_num > 0) {
         mSupportBoneData.addList(&mOutputDoubleList, "output_double_list");
-        uninlineAllocDoubleBuffer(&mOutputDoubleBuffer, output_double_num, heap);
+        allocOutputDoubleBuffer(&mOutputDoubleBuffer, output_double_num, heap);
 
         for (int i = 0; i < output_double_num; i++) {
             auto output_name = sead::FormatFixedSafeString<32>("output_double_%d", i);

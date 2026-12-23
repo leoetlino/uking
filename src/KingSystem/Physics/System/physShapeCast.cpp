@@ -21,12 +21,12 @@ ShapeCast::ShapeCast(RigidBody* body, QueryContactPointInfo* contact_point_info,
     mTo = sead::Vector3f::zero;
     mFrom = sead::Vector3f::zero;
     mRotation.set(1, 0, 0, 0);
-    reset();
+    resetCastResult();
 }
 
 ShapeCast::~ShapeCast() = default;
 
-void ShapeCast::reset() {
+void ShapeCast::resetCastResult() {
     _40 = {};
     _41 = {};
     _42 = {};
@@ -74,7 +74,7 @@ void ShapeCast::setLayerMasks(const LayerMaskBuilder& mask_builder) {
     mContactPointInfo->setLayerMasks(mask_builder);
 }
 
-void ShapeCast::setColors(const sead::Color4f& color1, const sead::Color4f& color2,
+void ShapeCast::debugDraw(const sead::Color4f& color1, const sead::Color4f& color2,
                           const sead::Color4f& color3, bool enabled) {
     // Stubbed in release builds.
 }
@@ -95,7 +95,7 @@ bool ShapeCast::doExecuteQuery(hkpCdPointCollector& cast_collector,
         // Reset internal state.
         cast_collector.reset();
         if (_44 == 1)
-            reset();
+            resetCastResult();
 
         System::instance()->getHavokWorld(layer_type)->m_collisionInput->m_weldClosestPoints =
             bool(weld_closest_points);

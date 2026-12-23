@@ -92,7 +92,7 @@ public:
         _4000 = 1 << 14,
         _8000 = 1 << 15,
         _10000 = 1 << 16,
-        FixedWithImpulsePreserved = 1 << 17,
+        Paused = 1 << 17,
         Fixed = 1 << 18,
         Frozen = 1 << 19,
         _100000 = 1 << 20,
@@ -212,7 +212,7 @@ public:
 
     void freeze(ShouldFreeze should_freeze, PreserveVelocities preserve_velocities,
                 PreserveMaxImpulse preserve_max_impulse);
-    void setFixedAndPreserveImpulse(Fixed fixed, MarkLinearVelAsDirty mark_linear_vel_as_dirty);
+    void setPaused(Fixed fixed, MarkLinearVelAsDirty mark_linear_vel_as_dirty);
     void setFixed(Fixed fixed, PreserveVelocities preserve_velocities);
     void resetFrozenVelocities();
 
