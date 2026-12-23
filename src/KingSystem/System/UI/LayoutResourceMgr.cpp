@@ -252,9 +252,8 @@ bool LayoutResourceMgr::finishArcResourceLoad(Archive& archive, const char* name
         auto* resource =
             sead::DynamicCast<sead::DirectResource>(archive.getHandle()->getResource());
         if (resource) {
-            auto* arc_resource = reinterpret_cast<ArcResource*>(archive.mResourceStorage);
-            arc_resource->init(mArcResourceMgr, name, resource->getRawData(), archive.mHandle);
-            archive.mResource = arc_resource;
+            archive.mResource = new (archive.mResourceStorage)
+                ArcResource(mArcResourceMgr, name, resource->getRawData(), archive.mHandle);
             mArcResourceMgr->addArchive(archive.getResource());
         }
     }

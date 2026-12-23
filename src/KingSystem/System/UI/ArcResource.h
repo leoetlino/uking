@@ -14,10 +14,8 @@ class ArcResourceMgr;
 
 class ArcResource : public sead::IDisposer {
 public:
-    ArcResource() = default;
-
-    void init(ArcResourceMgr* mgr, const sead::SafeString& name, u8* data,
-              res::ResourceBinder* handle);
+    ArcResource(ArcResourceMgr* mgr, const sead::SafeString& name, u8* data,
+                res::ResourceBinder* handle);
 
 private:
     void* _20;
