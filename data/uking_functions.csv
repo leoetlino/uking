@@ -19347,8 +19347,8 @@ Address,Quality,Size,Name
 0x00000071002cb1b4,U,000196,uking::act::RidableEnemy::onActorInit
 0x00000071002cb278,U,000216,uking::act::RidableEnemy::onActorInit_thunk180
 0x00000071002cb350,U,000216,uking::act::RidableEnemy::getEffectiveGearMaybe
-0x00000071002cb428,U,000148,uking::act::RidableEnemy::onRideStateChanged
-0x00000071002cb4bc,U,000148,uking::act::RidableEnemy::onRideStateChanged_thunk180
+0x00000071002cb428,U,000148,uking::act::RidableEnemy::onRiddenStatusChanged
+0x00000071002cb4bc,U,000148,uking::act::RidableEnemy::onRiddenStatusChanged_thunk180
 0x00000071002cb550,U,000368,uking::act::RidableEnemy::getManeGrabbedActor
 0x00000071002cb6c0,U,000068,uking::act::RidableEnemy::m45
 0x00000071002cb704,U,000064,
@@ -19387,7 +19387,7 @@ Address,Quality,Size,Name
 0x00000071002cb9e8,U,000008,uking::act::RidableEnemy::dtor_thunk180
 0x00000071002cb9f0,U,000040,uking::act::RidableEnemy::dtorDelete_thunk180
 0x00000071002cba18,U,000008,
-0x00000071002cba20,U,000012,ksys::game::Ridable::setLastRiddenByPlayer
+0x00000071002cba20,U,000012,ksys::game::Ridable::setPrevRiddenStatusToPlayer
 0x00000071002cba2c,U,000008,
 0x00000071002cba34,U,000008,ksys::game::RidableUnit::getAlertProbability_thunk180
 0x00000071002cba3c,U,000008,ksys::game::RidableUnit::getAlertFramesMin_thunk180
@@ -79465,12 +79465,12 @@ Address,Quality,Size,Name
 0x0000007100e7d150,U,000052,ksys::game::RidableHorse::getRiderBindOffsetY_thunk180
 0x0000007100e7d184,U,000008,ksys::game::RidableHorse::m14
 0x0000007100e7d18c,U,000012,ksys::game::RidableHorse::m15
-0x0000007100e7d198,U,000140,ksys::game::RidableHorse::onRideStateChanged
-0x0000007100e7d224,U,000128,ksys::game::RidableHorse::onRideStateChanged_thunk180
+0x0000007100e7d198,U,000140,ksys::game::RidableHorse::onRiddenStatusChanged
+0x0000007100e7d224,U,000128,ksys::game::RidableHorse::onRiddenStatusChanged_thunk180
 0x0000007100e7d2a4,U,000088,ksys::game::RidableHorse::clearHorseMgrLastRiddenHorse
 0x0000007100e7d2fc,U,000092,ksys::game::RidableHorse::clearHorseMgrLastRiddenHorse_thunk180
-0x0000007100e7d358,U,000036,ksys::game::RidableHorse::setLastRiddenByPlayer
-0x0000007100e7d37c,U,000036,ksys::game::RidableHorse::setLastRiddenByPlayer_thunk180
+0x0000007100e7d358,U,000036,ksys::game::RidableHorse::setPrevRiddenStatusToPlayer
+0x0000007100e7d37c,U,000036,ksys::game::RidableHorse::setPrevRiddenStatusToPlayer_thunk180
 0x0000007100e7d3a0,U,000056,ksys::game::RidableHorse::handleMessage
 0x0000007100e7d3d8,U,000056,ksys::game::RidableHorse::handleMessage_thunk180
 0x0000007100e7d410,U,000104,ksys::game::RidableHorse::getAlertProbability
@@ -79516,8 +79516,8 @@ Address,Quality,Size,Name
 0x0000007100e7eb08,U,000448,ksys::game::RidableUnit::findSafeLandingPos
 0x0000007100e7ecc8,U,000104,ksys::game::RidableUnit::isInGerudoDesertClimate
 0x0000007100e7ed30,U,000088,ksys::game::RidableUnit::getEffectiveGear
-0x0000007100e7ed88,U,000392,ksys::game::RidableUnit::setRideState
-0x0000007100e7ef10,U,000012,ksys::game::RidableUnit::setRideState_thunk180
+0x0000007100e7ed88,U,000392,ksys::game::RidableUnit::setRiddenStatus
+0x0000007100e7ef10,U,000012,ksys::game::RidableUnit::setRiddenStatus_thunk180
 0x0000007100e7ef1c,U,000072,ksys::game::RidableUnit::emitHorseSootheXLink
 0x0000007100e7ef64,U,000044,ksys::game::RidableUnit::getCalmDownNum
 0x0000007100e7ef90,U,000396,ksys::game::RidableUnit::handleMessage
@@ -79525,7 +79525,7 @@ Address,Quality,Size,Name
 0x0000007100e7f124,U,000204,ksys::game::RidableUnit::checkDerivedRuntimeTypeInfo
 0x0000007100e7f1f0,U,000092,ksys::game::RidableUnit::getRuntimeTypeInfo
 0x0000007100e7f24c,U,000008,ksys::game::RidableUnit::getManeGrabbedActor
-0x0000007100e7f254,U,000004,ksys::game::RidableUnit::onRideStateChanged
+0x0000007100e7f254,U,000004,ksys::game::RidableUnit::onRiddenStatusChanged
 0x0000007100e7f258,U,000004,nullsub_3995
 0x0000007100e7f25c,U,000188,ksys::game::syncASFrameToRidableGearSlot
 0x0000007100e7f318,U,000484,ksys::game::applyAnimDrivenMotionToCharacterControllerRelativeToFacing
@@ -79671,7 +79671,7 @@ Address,Quality,Size,Name
 0x0000007100e8bd6c,U,000020,ksys::game::Ridable::setRider
 0x0000007100e8bd80,U,000144,ksys::game::Ridable::enableRideAttentionClients
 0x0000007100e8be10,U,000168,ksys::game::Ridable::disableRideAttentionClients
-0x0000007100e8beb8,U,000284,ksys::game::Ridable::setRideState
+0x0000007100e8beb8,U,000284,ksys::game::Ridable::setRiddenStatus
 0x0000007100e8bfd4,U,000032,
 0x0000007100e8bff4,U,000036,ksys::game::Ridable::isActiveHorse
 0x0000007100e8c018,U,000036,ksys::game::Ridable::isHorseMgrLastRiddenHorse
@@ -79684,7 +79684,7 @@ Address,Quality,Size,Name
 0x0000007100e8c140,U,000008,ksys::game::Ridable::getAlertProbability
 0x0000007100e8c148,U,000008,ksys::game::Ridable::getAlertFramesMin
 0x0000007100e8c150,U,000008,ksys::game::Ridable::getAlertFramesMax
-0x0000007100e8c158,U,000004,ksys::game::Ridable::onRideStateChanged
+0x0000007100e8c158,U,000004,ksys::game::Ridable::onRiddenStatusChanged
 0x0000007100e8c15c,U,000004,ksys::game::Ridable::clearHorseMgrLastRiddenHorse
 0x0000007100e8c160,U,000056,ksys::game::WildHorseMgr::SingletonDisposer_::dtor
 0x0000007100e8c198,U,000092,ksys::game::WildHorseMgr::SingletonDisposer_::dtorDelete
