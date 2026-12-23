@@ -23,6 +23,18 @@ inline float sqXZDistance(const sead::Vector3f& a, const sead::Vector3f& b) {
     return sead::Mathf::square(a.x - b.x) + sead::Mathf::square(a.z - b.z);
 }
 
+inline float xzDistance(const sead::Vector3f& a, const sead::Vector3f& b) {
+    return sead::Mathf::sqrt(sqXZDistance(a, b));
+}
+
+inline float sqXZLength(const sead::Vector3f& v) {
+    return sead::Mathf::square(v.x) + sead::Mathf::square(v.z);
+}
+
+inline float xzLength(const sead::Vector3f& v) {
+    return sead::Mathf::sqrt(sqXZLength(v));
+}
+
 inline float dot(sead::Vector3f u, const sead::Matrix34f& mtx, int row) {
     return u.x * mtx(row, 0) + u.y * mtx(row, 1) + u.z * mtx(row, 2);
 }
