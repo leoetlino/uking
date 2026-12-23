@@ -127,7 +127,7 @@ bool shouldSkipSpawnIfNotRaining(act::PreActor* obj) {
     return !world::Manager::instance()->isRaining(pos);
 }
 
-bool shouldSkipSpawnGodForestOffActor(act::PreActor* obj) {
+bool shouldDeleteGodForestOffActor(act::PreActor* obj) {
     bool value = false;
     if (obj->getFlags().isOff(act::PreActor::Flag::UnderGodForestOff))
         return false;
@@ -142,7 +142,7 @@ bool shouldSkipSpawnGodForestActor(act::PreActor* obj) {
         gdt::Manager::instance()->getBool(sAnimalMasterAppearanceHandle, &value, true) && !value) {
         return true;
     }
-    return shouldSkipSpawnGodForestOffActor(obj);
+    return shouldDeleteGodForestOffActor(obj);
 }
 
 static bool isFairyCountCheckEnabled() {
@@ -166,7 +166,7 @@ bool shouldSkipSpawnFairy(const sead::SafeString& actor) {
     return isFairyCountCheckEnabled();
 }
 
-void initSpawnConditionGameDataFlags() {
+void initSpawnAndStasisFlagHandles() {
     sFairyCountCheckHandle = gdt::Manager::instance()->getBoolHandle("FairyCountCheck");
     sAnimalMasterAppearanceHandle =
         gdt::Manager::instance()->getBoolHandle("AnimalMaster_Appearance");
@@ -175,7 +175,7 @@ void initSpawnConditionGameDataFlags() {
 
 // TODO: remove this once IsGetStopTimerLv2 is used
 // The only purpose of this function is to prevent sIsGetStopTimerLv2Handle from being optimized out
-auto initSpawnConditionGameDataFlags_dummy() {
+auto initSpawnAndStasisFlagHandles_dummy() {
     return sIsGetStopTimerLv2Handle;
 }
 
@@ -350,7 +350,7 @@ bool isGuardianProfile(frm::BaseProcLink* link) {
     return profile == "Guardian" || profile == "GuardianComponent";
 }
 
-bool isLargeEnemy(const act::ActorLinkConstDataAccess& accessor) {
+bool isBossProfile(const act::ActorLinkConstDataAccess& accessor) {
     if (!accessor.hasProc())
         return false;
 
@@ -359,8 +359,8 @@ bool isLargeEnemy(const act::ActorLinkConstDataAccess& accessor) {
            profile == "Sandworm" || profile == "Dragon";
 }
 
-bool isLargeEnemy(act::Actor* actor) {
-    return isLargeEnemy(getAccessor(actor));
+bool isBossProfile(act::Actor* actor) {
+    return isBossProfile(getAccessor(actor));
 }
 
 bool isGanonBeast(const act::ActorLinkConstDataAccess& accessor) {

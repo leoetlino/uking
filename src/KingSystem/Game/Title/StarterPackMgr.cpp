@@ -128,7 +128,7 @@ void StarterPackMgr::unloadBootupGraphicsPack() {
     }
 }
 
-bool StarterPackMgr::bootupGraphicsPackReady() {
+bool StarterPackMgr::isBootupGraphicsPackReadyToParse() {
     return GameConfig::getInstance()->_419 || mBootupGfxPack.isReadyOrNeedsParse();
 }
 
@@ -148,7 +148,7 @@ void StarterPackMgr::unloadBootupAndBootupLangPack() {
     }
 }
 
-bool StarterPackMgr::bootupPacksReady() {
+bool StarterPackMgr::areBootupPacksReadyToParse() {
     return GameConfig::getInstance()->_419 ||
            (mBootupPack.isReadyOrNeedsParse() && mBootupLangPack.isReadyOrNeedsParse());
 }
@@ -169,11 +169,11 @@ void StarterPackMgr::unloadTitlePack() {
     }
 }
 
-bool StarterPackMgr::isTitlePackReady() {
+bool StarterPackMgr::isTitlePackReadyToParse() {
     return GameConfig::getInstance()->_419 || mTitlePack.isReadyOrNeedsParse();
 }
 
-bool StarterPackMgr::isTitlePackK() {
+bool StarterPackMgr::isTitlePackParsed() {
     return GameConfig::getInstance()->_419 || mTitlePack.hasParsedResource();
 }
 
@@ -201,7 +201,7 @@ void StarterPackMgr::setPackToTitleBGPack() {
     }
 }
 
-void StarterPackMgr::unloadTitleBGAndAocMainFieldPacksAndStuff() {
+void StarterPackMgr::unloadTitleBGPacks() {
     if (!GameConfig::getInstance()->_419) {
         res::setResourceMgrTaskPack(nullptr);
         mTitleBGPack.requestUnload();

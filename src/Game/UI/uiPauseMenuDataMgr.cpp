@@ -2489,7 +2489,7 @@ const PouchItem* PauseMenuDataMgr::getEquippedItem(PouchItemType type) const {
     return nullptr;
 }
 
-int PauseMenuDataMgr::getItemValue(const sead::SafeString& name) const {
+int PauseMenuDataMgr::getInventoryItemCount(const sead::SafeString& name) const {
     const auto type = getType(name);
     if (isPouchItemInvalid(type))
         return 0;

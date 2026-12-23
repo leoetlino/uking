@@ -350,7 +350,7 @@ public:
 
     const sead::SafeString* getEquippedItemName(PouchItemType type) const;
     const PouchItem* getEquippedItem(PouchItemType type) const;
-    int getItemValue(const sead::SafeString& name) const;
+    int getInventoryItemCount(const sead::SafeString& name) const;
 
     bool getFromShop(const sead::SafeString& name, int value,
                      const act::WeaponModifierInfo* modifier = nullptr);

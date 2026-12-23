@@ -131,7 +131,7 @@ bool BaseProcInitializer::requestCreateBaseProc(const BaseProcCreateRequest& req
 }
 
 BaseProc* BaseProcInitializer::createBaseProc(const BaseProcCreateRequest& req) {
-    game::ResourceSystem::instance()->pauseCompaction();
+    game::ResourceSystem::instance()->pauseTex1Load();
 
     BaseProcCreateArg arg;
     arg.heap = req.task_data->mHeap;
@@ -159,7 +159,7 @@ BaseProc* BaseProcInitializer::createBaseProc(const BaseProcCreateRequest& req) 
     if (proc)
         proc->setInitializedFlag();
 
-    game::ResourceSystem::instance()->resumeCompaction();
+    game::ResourceSystem::instance()->resumeTex1Load();
     return result;
 }
 
