@@ -160,7 +160,7 @@ bool DamageManagerBase::canTakeDamage() {
     return item.mCanTakeDamageFromType[damageTypeMaybe] & 0x1;
 }
 
-void DamageManagerBase::handleDamageForPlayer(u32* a2, u32* a3, u32* a4, u32* a5, u32* a6) {
+void DamageManagerBase::getForcedDamage(u32* a2, u32* a3, u32* a4, u32* a5, u32* a6) {
     ForcedDamage* forced_damage = sead::DynamicCast<ForcedDamage>(mCurrentForcedDamage);
     if (!forced_damage) {
         return;

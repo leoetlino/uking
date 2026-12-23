@@ -13,7 +13,7 @@ inline float sqXYZDistance(const sead::Vector3f& a, const sead::Vector3f& b) {
 }
 
 // NON_MATCHING: Swapped arguments in fadd for distance calcuation
-bool getDragonItemDropPosition(sead::Vector3f* target_pos, const sead::Vector3f& current_pos) {
+bool Dragon::getItemDropPosition(sead::Vector3f* target_pos, const sead::Vector3f& current_pos) {
     auto* mgr = ksys::map::PlacementMgr::instance();
     const auto& results = mgr->mTraverseResults[1 - mgr->mTraverseResultIdx];
 

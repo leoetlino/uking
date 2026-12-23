@@ -44,7 +44,7 @@ public:
     virtual s32 getField50() = 0;
     virtual s32 getField54() = 0;
     virtual bool checkDamageFlags() = 0;
-    virtual s32 getFlags2() = 0;
+    virtual s32 getDamageCause() = 0;
     virtual void addDamageCallback(s32 eventId, DamageCallback* callback);
     virtual void removeDamageCallback(DamageCallback* callback);
 
