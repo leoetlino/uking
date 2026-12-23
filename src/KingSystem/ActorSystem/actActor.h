@@ -230,7 +230,7 @@ public:
     virtual void updateAttentionPos();
     virtual void updateLookAtPos();
     virtual void updateGameCameraPos();
-    virtual void updateObstacleCheckPos();
+    virtual void updateAtObstacleCheckPos();
     virtual void onMaxPositionExceeded();
     virtual void requestNoticeUIState(int a1, float a2);
     virtual void getNoticeUIState();
