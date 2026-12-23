@@ -507,7 +507,7 @@ public:
     }
     void resetBoolFlagForRadarMgr(FlagBool& flag);
 
-    void allocRetryBuffer(sead::Heap* heap);
+    void saveToRetryBuffer(sead::Heap* heap);
     void destroyRetryBuffer();
 
     void startSyncOnLoadEnd();

@@ -21,7 +21,7 @@ public:
     bool x_6(act::Actor* actor) const;
     void initFlags(gdt::Manager* gdm);
     bool flagStuff() const;
-    void setField31();
+    void setStepRequestPending();
     CameraTargetInfo* sub_7100FDA5F8(int idx);
 
     bool x_1() const;
@@ -45,7 +45,7 @@ public:
 
     u32 mNameHash = 0;
     u8 mNotPostNote = 0;
-    u8 _31 = 0;
+    u8 mStepRequestPending = 0;
     u8 _32 = 0;
     u8 _33 = 0;
     const char* mLocation = &sead::SafeString::cNullChar;

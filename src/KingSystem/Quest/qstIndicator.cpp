@@ -174,13 +174,13 @@ void Indicator::acquireActors() {
     }
 }
 
-const IndicatorActor* Indicator::sub_7100FD54E4(int idx) const {
+const IndicatorActor* Indicator::getActor(int idx) const {
     if (actors.size() < 1 || idx < 0 || idx >= actors.size())
         return nullptr;
     return actors[idx];
 }
 
-const IndicatorActor* Indicator::sub_7100FD5518(int idx) const {
+const IndicatorActor* Indicator::getLocation(int idx) const {
     if (_28.size() < 1 || idx < 0 || idx >= _28.size())
         return nullptr;
     return _28[idx];

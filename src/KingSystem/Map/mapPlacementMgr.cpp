@@ -70,7 +70,7 @@ void PlacementMgr::startThreads() {
     }
 }
 
-void PlacementMgr::auto0() {
+void PlacementMgr::requestStop() {
     if (mThread == nullptr)
         return;
     mFlags.set(MgrFlag::_2);
@@ -102,7 +102,7 @@ void PlacementMgr::incrementCounter() {
     _278++;
 }
 
-void PlacementMgr::x() {
+void PlacementMgr::updateTimeAndHandedBackPreActors() {
     if (mFlags.isOn(MgrFlag::_2))
         return;
 
@@ -115,17 +115,17 @@ void PlacementMgr::x() {
     mTimeUpdated = s32(last_time) != s32(mTime);
 }
 
-void PlacementMgr::auto5() {
+void PlacementMgr::requestTraverse() {
     mFlags.set(MgrFlag::_1);
 }
 
-void PlacementMgr::auto16() {
+void PlacementMgr::requestTraverseResultPurge() {
     mFlags.set(MgrFlag::_100000);
     mFlags.set(MgrFlag::_200000);
     mFlags.set(MgrFlag::_400000);
 }
 
-bool PlacementMgr::someFlagCheck() const {
+bool PlacementMgr::isTraverseResultPurgePending() const {
     if (mFlags.isOn(MgrFlag::_80000))
         return true;
     return mFlags.isOn(MgrFlag::_100000);

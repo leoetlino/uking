@@ -47,16 +47,16 @@ public:
     void x_3();
     void reset7F0();
     void startThreads();
-    void auto0();
+    void requestStop();
     bool auto1();
     void x_0(sead::Vector3f* pos, frm::ActorInstParamPack* pack);
     void printDebugInfo();
     void loadModel(act::PreActor* obj);
     void incrementCounter();
-    void x();
-    void auto5();
-    void auto16();
-    bool someFlagCheck() const;
+    void updateTimeAndHandedBackPreActors();
+    void requestTraverse();
+    void requestTraverseResultPurge();
+    bool isTraverseResultPurgePending() const;
 
     void threadFn(sead::Thread* thread, sead::MessageQueue::Element msg);
     // 0x00000071011eb4dc

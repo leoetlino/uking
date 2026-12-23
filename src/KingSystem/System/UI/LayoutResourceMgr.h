@@ -56,33 +56,33 @@ private:
 public:
     void init(sead::Heap* heap);
     u8* loadMsgPack(u32* size);
-    void loadLangFont(sead::Heap* heap);
+    void loadRegionFont(sead::Heap* heap);
     void loadExtraLangFonts(sead::Heap* heap);
-    bool checkLangFontReady();
+    bool checkRegionFontReady();
     bool checkExtraLangFontsReady() const;
     void loadVersion();
-    bool checkVersionReady();
+    bool readVersion();
     void loadCommonLayoutArchive(sead::ExpHeap* heap);
     void loadTitleLayout(sead::Heap* heap);
-    bool loadTitleLayoutResource();
+    bool finishTitleLayoutLoad();
     void unloadTitleLayout();
     bool loadHorseLayout(sead::Heap* heap);
-    bool loadHorseLayoutResource();
+    bool finishHorseLayoutLoad();
     bool hasHorseLayoutLoadFailure() const;
     bool unloadHorseLayout();
     void unloadA8();
-    void doSomethingWithFontTextureCache(void* texture_cache);
+    void setFontTextureCacheInitArg(void* init_arg);
 
-    bool loadArcResource(Archive& archive, const char* name);
+    bool finishArcResourceLoad(Archive& archive, const char* name);
 
 private:
     res::ResourceBinder* mMsgPackHandle = nullptr;
-    res::ResourceBinder* mLangFontHandle = nullptr;
+    res::ResourceBinder* mRegionFontHandle = nullptr;
     res::ResourceBinder* mVersionHandle = nullptr;
     sead::FixedPtrArray<res::ResourceBinder, 8> mExtraLangFontHandles;
     res::ResourceBinder* mZeldaGlyphHandle = nullptr;
     ArcResourceMgr* mArcResourceMgr = nullptr;
-    sead::DirectResource* mLangFontResource = nullptr;
+    sead::DirectResource* mRegionFontResource = nullptr;
     Archive _a8;
     Archive mTitleLayout;
     Archive mHorseLayout;

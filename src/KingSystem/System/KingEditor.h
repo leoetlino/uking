@@ -29,7 +29,7 @@ public:
     void init(sead::Heap* heap);
     void calc();
     void registerComponent(KingEditorComponent* component);
-    void log(const char* system, const char* message, void* = {}, int = {});
+    void sendMessage(const char* system, const char* message, void* = {}, int = {});
 
     u32 get88() const { return _88; }
 

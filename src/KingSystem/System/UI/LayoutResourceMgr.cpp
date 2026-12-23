@@ -13,7 +13,7 @@ SEAD_SINGLETON_DISPOSER_IMPL(LayoutResourceMgr)
 
 void LayoutResourceMgr::init(sead::Heap* heap) {
     mMsgPackHandle = new (heap) res::ResourceBinder;
-    mLangFontHandle = new (heap) res::ResourceBinder;
+    mRegionFontHandle = new (heap) res::ResourceBinder;
     mVersionHandle = new (heap) res::ResourceBinder;
 
     int count;
@@ -58,10 +58,10 @@ u8* LayoutResourceMgr::loadMsgPack(u32* size) {
     return resource->getRawData();
 }
 
-void LayoutResourceMgr::loadLangFont(sead::Heap* heap) {
-    mLangFontHandle->resetUnitFlag20000IfSuccess();
-    mLangFontHandle->unload();
-    mLangFontResource = nullptr;
+void LayoutResourceMgr::loadRegionFont(sead::Heap* heap) {
+    mRegionFontHandle->resetUnitFlag20000IfSuccess();
+    mRegionFontHandle->unload();
+    mRegionFontResource = nullptr;
 
     res::LoadRequest req;
     req.mRequester = "LayoutResourceMgr";
@@ -72,7 +72,7 @@ void LayoutResourceMgr::loadLangFont(sead::Heap* heap) {
     sead::FixedSafeString<0x20> path;
     path.format("Font/Font_%s.bfarc", sead::EnvUtil::getRegion().text());
 
-    mLangFontHandle->requestLoad(path, &req, nullptr);
+    mRegionFontHandle->requestLoad(path, &req, nullptr);
 }
 
 constexpr const char* sExtraLangFontFiles[LayoutResourceMgr::cExtraLangCount *
@@ -112,14 +112,14 @@ void LayoutResourceMgr::loadExtraLangFonts(sead::Heap* heap) {
     nn::pl::RequestSharedFontLoad(nn::pl::SharedFontType::STANDARD);
 }
 
-bool LayoutResourceMgr::checkLangFontReady() {
-    if (mLangFontResource) {
+bool LayoutResourceMgr::checkRegionFontReady() {
+    if (mRegionFontResource) {
         return true;
     }
-    if (!mLangFontHandle->isReadyOrFailed()) {
+    if (!mRegionFontHandle->isReadyOrFailed()) {
         return false;
     }
-    mLangFontResource = sead::DynamicCast<sead::DirectResource>(mLangFontHandle->getResource());
+    mRegionFontResource = sead::DynamicCast<sead::DirectResource>(mRegionFontHandle->getResource());
     return true;
 }
 
@@ -152,7 +152,7 @@ void LayoutResourceMgr::loadVersion() {
     mVersionHandle->requestLoad("System/Version.txt", &req, nullptr);
 }
 
-bool LayoutResourceMgr::checkVersionReady() {
+bool LayoutResourceMgr::readVersion() {
     if (!mVersionHandle) {
         return true;
     }
@@ -185,8 +185,8 @@ void LayoutResourceMgr::loadTitleLayout(sead::Heap* heap) {
     mTitleLayout.getHandle()->requestLoad("Layout/Title.blarc", &req, &status);
 }
 
-bool LayoutResourceMgr::loadTitleLayoutResource() {
-    return loadArcResource(mTitleLayout, "Title");
+bool LayoutResourceMgr::finishTitleLayoutLoad() {
+    return finishArcResourceLoad(mTitleLayout, "Title");
 }
 
 void LayoutResourceMgr::unloadTitleLayout() {
@@ -215,9 +215,9 @@ bool LayoutResourceMgr::loadHorseLayout(sead::Heap* heap) {
     return true;
 }
 
-bool LayoutResourceMgr::loadHorseLayoutResource() {
+bool LayoutResourceMgr::finishHorseLayoutLoad() {
     const auto lock = sead::makeScopedLock(mCriticalSection);
-    return loadArcResource(mHorseLayout, "Horse");
+    return finishArcResourceLoad(mHorseLayout, "Horse");
 }
 
 bool LayoutResourceMgr::hasHorseLayoutLoadFailure() const {
@@ -241,7 +241,7 @@ bool LayoutResourceMgr::unloadHorseLayout() {
     return old_count < 2;
 }
 
-bool LayoutResourceMgr::loadArcResource(Archive& archive, const char* name) {
+bool LayoutResourceMgr::finishArcResourceLoad(Archive& archive, const char* name) {
     if (archive.getResource()) {
         return true;
     }

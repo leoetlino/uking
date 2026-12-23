@@ -166,7 +166,7 @@ void UMii::load(agl::utl::ResParameterArchive archive, const sead::SafeString& u
     reset();
     applyResParameterArchive(archive);
     mUser = user;
-    doLoad(load_req_c);
+    resolveRandomValues(load_req_c);
     face.eye.highlight_value = s_eye_highlight_values[face.eye.highlight_bright.ref()];
 }
 
@@ -215,7 +215,7 @@ void UMii::reset() {
     zora.body_color = 0;
 }
 
-void UMii::doLoad(const u32& load_req_c) {
+void UMii::resolveRandomValues(const u32& load_req_c) {
     if (ffsd.type.ref() == FFSD::Type_1) {
         mActorName = ModelCreator::instance()->getRandomActorName({isFemale()});
 

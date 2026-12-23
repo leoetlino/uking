@@ -99,7 +99,7 @@ private:
 
     void resetFlags();
     void initGameData();
-    void reinitFlags();
+    void initFlagHandles();
     void onGdtReinit(gdt::Manager::ReinitEvent* event);
 
     sead::FileDevice* mFileDevice{};

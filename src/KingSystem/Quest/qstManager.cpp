@@ -45,7 +45,7 @@ bool Manager::isExemptFromAttentionOff(act::Actor* actor) const {
 }
 
 // NON_MATCHING: leftovers from a stripped debug function
-void Manager::auto0(act::Actor* actor) {
+void Manager::acquireCurrentStepIndicatorActorLinks(act::Actor* actor) {
     if (actor == nullptr)
         return;
 
@@ -56,7 +56,7 @@ void Manager::auto0(act::Actor* actor) {
     }
 }
 
-bool Manager::auto4(act::Actor* actor) const {
+bool Manager::acquireCurrentStepActorLinks(act::Actor* actor) const {
     auto end = mQuests.end();
     for (auto it = mQuests.begin(); it != end; ++it) {
         if (it->_c != 2 && it->flagStuff() && !it->x_8(actor))
@@ -91,8 +91,8 @@ bool Manager::sub_7100FD78F8() {
     return true;
 }
 
-bool Manager::sub_7100FD7B30(const sead::SafeString& quest_name, const sead::SafeString& step_name,
-                             bool setAocVersionFlag1) {
+bool Manager::rollbackQuest(const sead::SafeString& quest_name, const sead::SafeString& step_name,
+                            bool setAocVersionFlag1) {
     return setQuestStep(quest_name, step_name, false, false, setAocVersionFlag1);
 }
 
@@ -109,7 +109,7 @@ bool Manager::setQuestStep(const sead::SafeString& quest_name, const sead::SafeS
         if ((it->_c != 1 && it->_c != 2) || it->mNameHash != hash)
             continue;
 
-        it->setField31();
+        it->setStepRequestPending();
 
         it->_e8.copy(step_name);
 

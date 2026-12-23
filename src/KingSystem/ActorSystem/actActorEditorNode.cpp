@@ -20,8 +20,8 @@ void ActorEditorNode::connect(const ConnectArg& arg) {
 
     sead::FixedSafeString<256> message;
     message.format("[Connect][Actor:%s:%u]", mActorName.cstr(), mActorId);
-    KingEditor::instance()->log("AIEditor", message.cstr());
-    KingEditor::instance()->log("ASEditor", message.cstr());
+    KingEditor::instance()->sendMessage("AIEditor", message.cstr());
+    KingEditor::instance()->sendMessage("ASEditor", message.cstr());
     mState = State::Connected;
 }
 
@@ -31,8 +31,8 @@ void ActorEditorNode::disconnect() {
 
     sead::FixedSafeString<256> message;
     message.format("[Disconnect][Actor:%s:%u]", mActorName.cstr(), mActorId);
-    KingEditor::instance()->log("AIEditor", message.cstr());
-    KingEditor::instance()->log("ASEditor", message.cstr());
+    KingEditor::instance()->sendMessage("AIEditor", message.cstr());
+    KingEditor::instance()->sendMessage("ASEditor", message.cstr());
     mRootAi = nullptr;
     mActorName = sead::SafeString::cEmptyString;
     mActorId = 0xffffffff;
@@ -50,13 +50,13 @@ void ActorEditorNode::onAiEnter() {
     sead::FixedSafeString<0x300> message;
     message.format("[AIPath][FromPick][Actor:%s:%u][AIPath:%s]", mActorName.cstr(), mActorId,
                    ai_path.cstr());
-    KingEditor::instance()->log("AIEditor", message.cstr());
+    KingEditor::instance()->sendMessage("AIEditor", message.cstr());
 }
 
 void ActorEditorNode::log(const sead::SafeString& system, const sead::SafeString& message) const {
     if (!isConnected())
         return;
-    KingEditor::instance()->log(system.cstr(), message.cstr());
+    KingEditor::instance()->sendMessage(system.cstr(), message.cstr());
 }
 
 bool ActorEditorNode::isConnected() const {

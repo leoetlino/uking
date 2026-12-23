@@ -54,9 +54,10 @@ class DualFrameHeap final : public sead::FrameHeap {
 
 public:
     static DualFrameHeap* tryCreate(size_t size, const sead::SafeString& name, Heap* parent1,
-                                    Heap* parent2, s32 alignment, HeapDirection direction, bool b);
+                                    Heap* parent2, HeapDirection direction, bool b);
+    /// Same as tryCreate, but asserts on failure.
     static DualFrameHeap* create(size_t size, const sead::SafeString& name, Heap* parent1,
-                                 Heap* parent2, s32 alignment, HeapDirection direction, bool b);
+                                 Heap* parent2, HeapDirection direction, bool b);
 
     size_t adjust() override;
     void* tryAlloc(size_t size, s32 alignment) override;
@@ -83,15 +84,8 @@ protected:
 KSYS_CHECK_SIZE_NX150(sead::FrameHeap, 0xf0);
 KSYS_CHECK_SIZE_NX150(DualFrameHeap, 0x108);
 
-sead::Heap* tryCreateDualHeap(size_t size, const sead::SafeString& name, sead::Heap* heap1,
-                              sead::Heap* heap2, sead::Heap::HeapDirection direction, bool b);
-
 /// Creates a dual heap that is as large as possible.
 sead::Heap* tryCreateDualHeap(sead::Heap* parent);
-
-/// Same as tryCreateDualHeap, but asserts on failure.
-sead::Heap* createDualHeap(size_t size, const sead::SafeString& name, sead::Heap* heap1,
-                           sead::Heap* heap2, sead::Heap::HeapDirection direction, bool b);
 
 /// Returns the specified heap if it is not null. Otherwise, this returns the current heap.
 sead::Heap* getHeapOrCurrentHeap(sead::Heap* heap);
@@ -111,8 +105,8 @@ KSYS_ALWAYS_INLINE inline sead::Heap* tryCreateDualHeap(sead::Heap* parent) {
         else
             size = parent_ex->getMaxAllocatableSize(sizeof(void*));
 
-        return tryCreateDualHeap(size, parent->getName(), parent, parent_ex->getHeap2(),
-                                 sead::Heap::cHeapDirection_Forward, false);
+        return DualFrameHeap::tryCreate(size, parent->getName(), parent, parent_ex->getHeap2(),
+                                        sead::Heap::cHeapDirection_Forward, false);
     }
 
     if (parent->getMaxAllocatableSize(sizeof(void*)) < sizeof(DualFrameHeap))
@@ -120,8 +114,8 @@ KSYS_ALWAYS_INLINE inline sead::Heap* tryCreateDualHeap(sead::Heap* parent) {
     else
         size = parent->getMaxAllocatableSize(sizeof(void*));
 
-    return tryCreateDualHeap(size, parent->getName(), parent, getDebugHeap(),
-                             sead::Heap::cHeapDirection_Forward, false);
+    return DualFrameHeap::tryCreate(size, parent->getName(), parent, getDebugHeap(),
+                                    sead::Heap::cHeapDirection_Forward, false);
 }
 
 /// Allocate uninitialised, suitably aligned storage for an object of type T.

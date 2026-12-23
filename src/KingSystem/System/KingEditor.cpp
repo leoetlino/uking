@@ -16,12 +16,12 @@ void KingEditor::registerComponent(KingEditorComponent* component) {
     // Stubbed in release.
 }
 
-void KingEditor::log(const char* system, const char* message, void*, int) {
+void KingEditor::sendMessage(const char* system, const char* message, void*, int) {
     // Stubbed in release.
 }
 
 void KingEditorComponent::log(const char* message, void* x, int y) const {
-    KingEditor::instance()->log(getName(), message, x, y);
+    KingEditor::instance()->sendMessage(getName(), message, x, y);
 }
 
 }  // namespace ksys
