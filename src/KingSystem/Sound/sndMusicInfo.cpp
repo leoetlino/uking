@@ -3,7 +3,7 @@
 namespace ksys::snd {
 
 void MusicInfo::applySoundResource() {
-    sead::DirectResource* sound = loadMusic();
+    sead::DirectResource* sound = loadParamResource();
     if (sound) {
         agl::utl::ResParameterArchive archive(sound->getRawData());
         applyResParameterArchive(archive);

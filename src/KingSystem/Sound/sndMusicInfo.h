@@ -38,7 +38,7 @@ protected:
 
 private:
     // TODO: 0x7101015628, requires `Sound` and `snd::ResourceMgr`
-    sead::DirectResource* loadMusic();
+    sead::DirectResource* loadParamResource();
 
 protected:
     sead::SafeString mBgmTypeName;
