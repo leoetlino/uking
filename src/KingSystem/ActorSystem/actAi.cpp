@@ -234,7 +234,7 @@ ActionBase* Ai::changeChildLater(const sead::SafeString& name) {
     return mChildren[idx];
 }
 
-void Ai::getNames(sead::BufferedSafeString* out) const {
+void Ai::appendPreviousPath(sead::BufferedSafeString* out) const {
     if (mPrevChildIdx == InvalidIdx)
         return;
 
@@ -244,7 +244,7 @@ void Ai::getNames(sead::BufferedSafeString* out) const {
 
     out->appendWithFormat("/%s", child->getName());
     if (auto* child_ai = sead::DynamicCast<const Ai>(child))
-        child_ai->getNames(out);
+        child_ai->appendPreviousPath(out);
 }
 
 void Ai::getParams(ParamNameTypePairs* pairs, bool update_use_count) const {

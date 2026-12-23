@@ -86,8 +86,9 @@ public:
     }
 
     template <typename T>
-    bool setAITreeVariable(const sead::SafeString& key, AIDefParamType type, const T& val) const {
-        auto* variable = static_cast<T*>(getAITreeVariablePointer(key, type, true));
+    bool setVariableViaPointer(const sead::SafeString& key, AIDefParamType type,
+                               const T& val) const {
+        auto* variable = static_cast<T*>(getVariablePointer(key, type, true));
         if (!variable)
             return false;
         *variable = val;
@@ -95,14 +96,14 @@ public:
     }
 
     bool load(const Actor& actor, const ParamNameTypePairs& pairs, s32 count, sead::Heap* heap);
-    void* getAITreeVariablePointer(const sead::SafeString& key, AIDefParamType type,
-                                   bool x = false) const;
+    void* getVariablePointer(const sead::SafeString& key, AIDefParamType type,
+                             bool x = false) const;
     void copy(InlineParamPack* dest, bool x) const;
     void getPairs(ParamNameTypePairs* pairs, bool update_use_count) const;
 
     template <typename T, AIDefParamType Type>
     bool getPtrGeneric(T** value, const sead::SafeString& key) const {
-        auto* ptr = static_cast<T*>(getAITreeVariablePointer(key, Type));
+        auto* ptr = static_cast<T*>(getVariablePointer(key, Type));
         *value = ptr;
         return ptr != nullptr;
     }
@@ -110,7 +111,7 @@ public:
     // likely duplicated by compiler?
     template <typename T, AIDefParamType Type>
     bool getPtrGeneric_2(T** value, const sead::SafeString& key) const {
-        auto* ptr = static_cast<T*>(getAITreeVariablePointer(key, Type));
+        auto* ptr = static_cast<T*>(getVariablePointer(key, Type));
         *value = ptr;
         return ptr != nullptr;
     }
@@ -118,7 +119,7 @@ public:
     bool getString(sead::SafeString* value, const sead::SafeString& key) const;
     bool setString(const sead::SafeString& value, const sead::SafeString& key) const;
 
-    bool getActor(frm::BaseProc* proc, const sead::SafeString& key) const;
+    bool setActor(frm::BaseProc* proc, const sead::SafeString& key) const;
     bool setActor(const frm::BaseProcLink& link, const sead::SafeString& key) const;
 
     bool load(const Actor& actor, const AIDef& def, sead::Heap* heap, AIDefInstParamKind kind);

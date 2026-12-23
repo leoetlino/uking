@@ -308,7 +308,7 @@ void BaseProcMgr::resumeJobTypes(u16 mask) {
 }
 
 void BaseProcMgr::calc() {
-    act::System::instance()->updatePlayerPosAndCameraPos();
+    act::System::instance()->updatePlayerState();
     mProcInitializer->deleteThreadIfPaused();
 
     if (mIsInitializingQuestMgr)

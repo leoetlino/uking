@@ -59,7 +59,7 @@ public:
 
     static void addScale(frm::ActorInstParamPack& pack, float scale);
     static void addScale(frm::ActorInstParamPack& pack, const sead::Vector3f& scale);
-    static bool isAITreeParam(const frm::ActorInstParamPack::Entry& entry);
+    static bool isAITreeParamMarker(const frm::ActorInstParamPack::Entry& entry);
     static void addAITreeParam(frm::ActorInstParamPack& pack, const sead::SafeString& value,
                                const sead::SafeString& name);
     static void addAITreeParam(frm::ActorInstParamPack& pack, int value,

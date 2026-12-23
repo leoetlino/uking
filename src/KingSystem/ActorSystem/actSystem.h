@@ -14,11 +14,11 @@ class System {
     System();
 
 public:
-    void updatePlayerPosAndCameraPos();
+    void updatePlayerState();
 
     bool getPlayer(ActorLinkConstDataAccess* accessor);
 
-    bool getAutoPlacementActorPos(const sead::SafeString& name, sead::Vector3f* pos) const;
+    bool getRoadNpcPos(const sead::SafeString& name, sead::Vector3f* pos) const;
 
     sead::Heap* getEmergencyHeap() const { return mEmergencyHeap; }
     const sead::Vector3f& getPlayerPos() const { return mPlayerPos; }

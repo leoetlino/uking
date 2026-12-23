@@ -92,7 +92,7 @@ void LazyTraverseList::updateFlags() {
     }
 }
 
-bool LazyTraverseList::wereFlagsUpdated() {
+bool LazyTraverseList::updateChangedFlags() {
     auto* mgr = ksys::gdt::Manager::instance();
 
     bool updated = false;

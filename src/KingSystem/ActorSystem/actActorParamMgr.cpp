@@ -53,9 +53,9 @@ void ActorParamMgr::init(sead::Heap* heap, sead::Heap* debug_heap) {
     mParams = new (mTempHeap) ActorParam[NumParams];
 
     res::registerEntryFactory(new (mTempHeap) res::EntryFactory<ActorLink>(1.0, 0x1000), "bxml");
-    res::registerEntryFactory(new (mTempHeap) res::EntryFactory<GParamList>(
-                                  1.0, GParamList::getResourceFactoryFallbackSize() + 0x800),
-                              "bgparamlist");
+    res::registerEntryFactory(
+        new (mTempHeap) res::EntryFactory<GParamList>(1.0, GParamList::getSizeConstant() + 0x800),
+        "bgparamlist");
     res::registerEntryFactory(new (mTempHeap) res::EntryFactory<ModelList>(2.0), "bmodellist");
     res::registerEntryFactory(new (mTempHeap) res::EntryFactory<ASListResource>(0.0, 0x80000),
                               "baslist");
@@ -124,8 +124,8 @@ void ActorParamMgr::init(sead::Heap* heap, sead::Heap* debug_heap) {
         getDummyResHandle(ResType::UMii).load("Actor/UMii/Dummy.bumii", &req);
         getDummyResHandle(ResType::AnimationInfo).load("Actor/AnimationInfo/Dummy.baniminfo", &req);
 
-        auto* dummy_gparam_factory = new (mTempHeap) res::EntryFactory<DummyGParamList>(
-            1.0, GParamList::getResourceFactoryFallbackSize() + 0x1400);
+        auto* dummy_gparam_factory = new (mTempHeap)
+            res::EntryFactory<DummyGParamList>(1.0, GParamList::getSizeConstant() + 0x1400);
         req.mEntryFactory = dummy_gparam_factory;
         getDummyResHandle(ResType::GParamList)
             .load("Actor/GeneralParamList/Dummy.bgparamlist", &req);

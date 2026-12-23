@@ -38,7 +38,6 @@ enum class ActionType {
 };
 
 enum class RootAiFlag;
-enum class RootAiFlag2;
 
 sead::SafeString* getDefaultString();
 s32* getDefaultInt();
@@ -109,7 +108,7 @@ public:
     virtual bool updateForPreDelete() { return true; }
     virtual void onPreDelete() {}
     virtual void calc() {}
-    virtual void getCurrentName(sead::BufferedSafeString* name, ActionBase* last) const;
+    virtual void appendCurrentPath(sead::BufferedSafeString* path, ActionBase* last) const;
 
     virtual ActionBase* changeChildLater(const sead::SafeString& name) { return nullptr; }
     virtual void getParams(ParamNameTypePairs* pairs, bool update_use_count) const;
@@ -141,7 +140,7 @@ protected:
 
     bool isRootAiParamINot5() const;
     bool isActorDeletedOrDeleting() const;
-    bool isActorGoingBackToRootAi() const;
+    bool isActorSwitchingToDemoRootAI() const;
 
     void copyParams(InlineParamPack* dest, bool x) const;
 
@@ -150,7 +149,7 @@ protected:
 
     void setRootAiFlag(RootAiFlag flag) const;
     void resetRootAiFlag(RootAiFlag flag) const;
-    bool testRootAiFlag2(RootAiFlag2 flag) const;
+    bool testPrevRootAiFlag(RootAiFlag flag) const;
 
     void resetFlags() {
         mFlags.reset(Flag::Failed);

@@ -120,7 +120,7 @@ class AreaCullingMgr {
         sead::BoundBox3f bb{};
         u32 id;
         Type type;
-        bool loaded;
+        bool active;
     };
     KSYS_CHECK_SIZE_NX150(GeneralArea, 0x20);
 
@@ -167,36 +167,36 @@ public:
     };
 
     // d1f4d8
-    static bool getIsPlayedDemo145AndFirstInCastleBossRoom(ksys::gdt::Manager& gdm,
-                                                           bool* first_in_ganon_boss_room,
-                                                           bool* played_demo_145);
+    static bool getIsPlayedDemo145AndUpdateFirstInCastleBossRoom(ksys::gdt::Manager& gdm,
+                                                                 bool* first_in_ganon_boss_room,
+                                                                 bool* played_demo_145);
 
     // d1c8c0
     AreaCullingMgr();
     ~AreaCullingMgr();
 
     // d1cecc
-    bool parseAreas(const sead::SafeString& unit_config_name, const map::MubinIter& obj_iter);
+    bool parseArea(const sead::SafeString& unit_config_name, const map::MubinIter& obj_iter);
     // d1e578
-    void x();
+    void linkAreas();
     void addLinkPair(const int& idx, const int& sub_idx);
     // d1eb24
     void postPlaceActorsUpdateFlagsAndLazyTraverse();
-    bool insideInnerHideTrans(const int& idx);
+    bool isPlayerNearInnerHide(const int& idx);
     bool insideInnerHideBase(const int& idx);
     bool insideInnerHideCalc(const int& idx);
     bool insideInnerHideLoad(const int& idx);
-    void loadDemoCulling(const sead::SafeString& demo_name);
-    void unloadDemoCulling();
+    void setDemoArea(const sead::SafeString& demo_name);
+    void clearDemoArea();
     // d1fe78
-    bool shouldSkipSpawnOneHitChallengeActor(const PreActor& obj);
+    bool shouldSkipSpawnForOneHitChallenge(const PreActor& obj);
     // d20bcc
     bool shouldSkipSpawn(const PreActor& obj, bool a3);
     bool insideInnerHideBase(const sead::Vector3f& pos, const float& dist_from_face,
                              const int& idx);
     bool isPlayerInsideNpcButNotPos(const sead::Vector3f& pos);
     // d21ddc
-    void boundsChecking();
+    bool isCulled();
     bool insideInnerHideCalc(const sead::Vector3f& pos, const float& dist_from_face,
                              const int& idx);
     bool insideAlphaBase(const sead::Vector3f& pos, const float& dist_from_face);
@@ -204,10 +204,10 @@ public:
     bool insideOmegaBase(const sead::Vector3f& pos, const float& dist_from_face);
     bool insideAlphaBase();
     // d231cc
-    void boundsChecking_1();  // looks eerily similar to boundsChecking
+    bool isNotCulledForWakeUp();  // same tests as isCulled, opposite result
     // d2388c
     // perhaps used with teleport feature?
-    void updateActiveNpcAreaAndFlags(const sead::Vector3f& pos);
+    void updateAreaStatesAndTerrainVisibility(const sead::Vector3f& pos);
     bool isInsideNpc(const sead::Vector3f& pos);
     // d24400
     void pushFarModels();

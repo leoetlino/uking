@@ -208,8 +208,8 @@ bool PreActor::isMapConstPassive(const PreActorMgr* pa) const {
     return checkPreActorInfoFlag(pa, PreActorInfo::Flag::MapPassiveOrPreBuildModel);
 }
 
-bool PreActor::isEnemyOrNpc(const PreActorMgr* pa) const {
-    return checkPreActorInfoFlag(pa, PreActorInfo::Flag::EnemyOrNpc_DisableFlashback);
+bool PreActor::isDisabledInFlashback(const PreActorMgr* pa) const {
+    return checkPreActorInfoFlag(pa, PreActorInfo::Flag::DisabledInFlashback);
 }
 
 bool PreActor::isNoWorkOrAnchor() const {
@@ -422,7 +422,7 @@ bool PreActor::x_18() const {
     return !id->sub_7100D30DF8(info, temp);
 }
 
-bool PreActor::setupTargetLinks(PreActor* src, PreActorLink* link, sead::Heap* heap) {
+bool PreActor::addLinkToSelf(PreActor* src, PreActorLink* link, sead::Heap* heap) {
     if (mNumLinksPointingToMe == 0)
         return false;
 
@@ -437,22 +437,22 @@ bool PreActor::setupTargetLinks(PreActor* src, PreActorLink* link, sead::Heap* h
             return false;
     }
 
-    return mLinkData->addTargetLinkAndReadParams(src, link, this);
+    return mLinkData->addLinkToSelf(src, link, this);
 }
 
-bool PreActor::checkCreateOrDeleteLinkRevival() const {
+bool PreActor::isCreateLinkSrcOffOrDeleteLinkSrcOn() const {
     if (mLinkData != nullptr)
-        return mLinkData->checkCreateOrDeleteLinkRevival();
+        return mLinkData->isCreateLinkSrcOffOrDeleteLinkSrcOn();
     return false;
 }
 
 bool PreActor::shouldSkipSpawn() const {
-    if (checkTraverseFlags() || shouldSkipSpawn_(false))
+    if (isDeadOrRemoved() || shouldSkipSpawn_(false))
         return true;
-    return checkCreateOrDeleteLinkRevival();
+    return isCreateLinkSrcOffOrDeleteLinkSrcOn();
 }
 
-bool PreActor::checkTraverseFlags() const {
+bool PreActor::isDeadOrRemoved() const {
     return mFlags0.isOn(Flag0::_500400);
 }
 
@@ -465,7 +465,7 @@ bool PreActor::x_20() const {
         return false;
 
     if (!shouldSkipSpawn_(false)) {
-        return checkCreateOrDeleteLinkRevival();
+        return isCreateLinkSrcOffOrDeleteLinkSrcOn();
     }
     return false;
 }
@@ -514,7 +514,7 @@ bool PreActor::hasGenGroup() const {
     return mLinkData->mGenGroup != nullptr;
 }
 
-void PreActor::incrementLinkNum() {
+void PreActor::incrementNumLinksToSelf() {
     if (mNumLinksPointingToMe != 0xFF) {
         mNumLinksPointingToMe++;
         return;
@@ -536,7 +536,7 @@ void PreActor::incrementLinkNum() {
                         nullptr);
 }
 
-void PreActor::decrementLinkNum() {
+void PreActor::decrementNumLinksToSelf() {
     if (mNumLinksPointingToMe != 0)
         --mNumLinksPointingToMe;
 }

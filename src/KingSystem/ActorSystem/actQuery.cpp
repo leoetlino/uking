@@ -66,7 +66,7 @@ bool Query::getDynamicParam(f32** value, const sead::SafeString& param) const {
 
 bool Query::getDynamicParam(bool** value, const sead::SafeString& param) const {
     static bool sDefault{};
-    auto ret = static_cast<bool*>(mParamPack.getAITreeVariablePointer(param, AIDefParamType::Bool));
+    auto ret = static_cast<bool*>(mParamPack.getVariablePointer(param, AIDefParamType::Bool));
     *value = ret ? ret : &sDefault;
     return ret != nullptr;
 }
@@ -84,7 +84,7 @@ bool Query::loadInt(const evfl::ParamAccessor& accessor, const sead::SafeString&
     if (!accessor.FindInt(&value, param.cstr()))
         return false;
 
-    return mParamPack.setAITreeVariable(param, AIDefParamType::Int, value);
+    return mParamPack.setVariableViaPointer(param, AIDefParamType::Int, value);
 }
 
 bool Query::loadFloat(const evfl::ParamAccessor& accessor, const sead::SafeString& param) {
@@ -92,7 +92,7 @@ bool Query::loadFloat(const evfl::ParamAccessor& accessor, const sead::SafeStrin
     if (!accessor.FindFloat(&value, param.cstr()))
         return false;
 
-    return mParamPack.setAITreeVariable(param, AIDefParamType::Float, value);
+    return mParamPack.setVariableViaPointer(param, AIDefParamType::Float, value);
 }
 
 bool Query::loadBool(const evfl::ParamAccessor& accessor, const sead::SafeString& param) {
@@ -100,7 +100,7 @@ bool Query::loadBool(const evfl::ParamAccessor& accessor, const sead::SafeString
     if (!accessor.FindBool(&value, param.cstr()))
         return false;
 
-    return mParamPack.setAITreeVariable(param, AIDefParamType::Bool, value);
+    return mParamPack.setVariableViaPointer(param, AIDefParamType::Bool, value);
 }
 
 bool Query::getAITreeVariable(sead::SafeString** value, const sead::SafeString& param) const {

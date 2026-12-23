@@ -80,7 +80,7 @@ bool ActionBase::isActorDeletedOrDeleting() const {
     return mActor->getRootAi()->isActorDeletedOrDeleting();
 }
 
-bool ActionBase::isActorGoingBackToRootAi() const {
+bool ActionBase::isActorSwitchingToDemoRootAI() const {
     return mActor->getRootAi()->mNewChildIdx == 0;
 }
 
@@ -255,12 +255,12 @@ void ActionBase::setFailed() {
     mFlags.reset(Flag::Finished);
 }
 
-void ActionBase::getCurrentName(sead::BufferedSafeString* name, ActionBase* last) const {
+void ActionBase::appendCurrentPath(sead::BufferedSafeString* path, ActionBase* last) const {
     if (!sead::IsDerivedFrom<RootAi>(this))
-        name->appendWithFormat("/%s", getName());
+        path->appendWithFormat("/%s", getName());
 
     if (this != last && getCurrentChild())
-        getCurrentChild()->getCurrentName(name, last);
+        getCurrentChild()->appendCurrentPath(path, last);
 }
 
 void ActionBase::getParams(ParamNameTypePairs* pairs, bool update_use_count) const {
@@ -271,7 +271,7 @@ void ActionBase::resetRootAiFlag(RootAiFlag flag) const {
     mActor->getRootAi()->_16c.resetBit(int(flag));
 }
 
-bool ActionBase::testRootAiFlag2(RootAiFlag2 flag) const {
+bool ActionBase::testPrevRootAiFlag(RootAiFlag flag) const {
     return mActor->getRootAi()->_16e.isOnBit(int(flag));
 }
 

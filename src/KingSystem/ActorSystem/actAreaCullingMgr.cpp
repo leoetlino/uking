@@ -51,8 +51,8 @@ AreaCullingMgr::~AreaCullingMgr() {
 }
 
 // NON_MATCHING: many various parts don't match but should be a template
-bool AreaCullingMgr::parseAreas(const sead::SafeString& unit_config_name,
-                                const map::MubinIter& obj_iter) {
+bool AreaCullingMgr::parseArea(const sead::SafeString& unit_config_name,
+                               const map::MubinIter& obj_iter) {
     if (unit_config_name == "AreaCulling_InnerHide") {
         auto& area = mInnerHide[mInnerHideCount++];
         map::SRT srt;
@@ -343,7 +343,7 @@ AreaCullingMgr::GeneralArea* AreaCullingMgr::findGeneralArea(const u32& id) {
 }
 
 // NON_MATCHING: stack doesn't match, not sure if that's due to the first loop
-void AreaCullingMgr::x() {
+void AreaCullingMgr::linkAreas() {
     s_unk_flag.set(UnkFlag::_20);
     s_unk_flag.set(UnkFlag::_4);
     s_unk_flag.set(UnkFlag::_2);
@@ -433,7 +433,7 @@ void AreaCullingMgr::addLinkPair(const int& idx, const int& sub_idx) {
     mInnerHide[sub_idx].addLink(idx);
 }
 
-bool AreaCullingMgr::insideInnerHideTrans(const int& idx) {
+bool AreaCullingMgr::isPlayerNearInnerHide(const int& idx) {
     if (mActiveNpc != mInnerHide[idx]._12c) {
         return util::sqXZDistance(mPlayerPos, mInnerHide[idx].translate) <
                sead::Mathf::square(1000.0f);
@@ -614,26 +614,26 @@ bool AreaCullingMgr::isInsideNpc(const sead::Vector3f& pos) {
     return false;
 }
 
-void AreaCullingMgr::loadDemoCulling(const sead::SafeString& demo_name) {
+void AreaCullingMgr::setDemoArea(const sead::SafeString& demo_name) {
     mIntroArea = nullptr;
 
     for (int i = 0; i < mOptAreasCount; ++i) {
         auto& area = mOptAreas[i];
 
-        bool loaded = false;
+        bool active = false;
         if (area.id == demo_name) {
-            loaded = true;
+            active = true;
             mIntroArea = &area;
         }
-        area.parent_area->loaded = loaded;
+        area.parent_area->active = active;
     }
 }
 
-void AreaCullingMgr::unloadDemoCulling() {
+void AreaCullingMgr::clearDemoArea() {
     mIntroArea = nullptr;
 
     for (int i = 0; i < mOptAreasCount; ++i) {
-        mOptAreas[i].parent_area->loaded = false;
+        mOptAreas[i].parent_area->active = false;
     }
 }
 

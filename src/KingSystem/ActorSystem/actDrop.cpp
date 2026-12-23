@@ -50,14 +50,14 @@ bool Drop::parse_(u8* data, size_t, sead::Heap* heap) {
     }
 
     for (s32 i = 0; i < num_tables; ++i) {
-        parseItems_(i);
+        initItems_(i);
     }
 
     applyResParameterArchive(agl::utl::ResParameterArchive{data});
     return true;
 }
 
-void Drop::parseItems_(s32& table_idx) {
+void Drop::initItems_(s32& table_idx) {
     const s32 num = mTables[table_idx].column_num.ref();
     for (s32 i = 0; i < num; ++i) {
         sead::FormatFixedSafeString<64> name;

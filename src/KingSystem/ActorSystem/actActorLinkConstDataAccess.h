@@ -76,12 +76,12 @@ public:
     bool fadeoutDelete(frm::BaseProc::DeleteReason reason) const;
     bool sleep(frm::BaseProc::SleepWakeReason reason) const;
     bool wakeUp(frm::BaseProc::SleepWakeReason reason) const;
-    bool setProperties(int x, const sead::Matrix34f& mtx, const sead::Vector3f& vel,
-                       const sead::Vector3f& ang_vel, const sead::Vector3f& scale,
-                       bool is_life_infinite, int i, int life) const;
-    bool setProperties(const sead::Matrix34f& mtx, const sead::Vector3f& vel,
-                       const sead::Vector3f& ang_vel, const sead::Vector3f& scale,
-                       bool is_life_infinite, int i, int life) const;
+    bool wakeUpWithProperties(int x, const sead::Matrix34f& mtx, const sead::Vector3f& vel,
+                              const sead::Vector3f& ang_vel, const sead::Vector3f& scale,
+                              bool is_life_infinite, int i, int life) const;
+    bool wakeUpWithProperties(const sead::Matrix34f& mtx, const sead::Vector3f& vel,
+                              const sead::Vector3f& ang_vel, const sead::Vector3f& scale,
+                              bool is_life_infinite, int i, int life) const;
     bool isStateSleep() const;
     bool isStateCalc() const;
     bool isDeletedOrDeleting() const;
@@ -91,7 +91,7 @@ public:
 
     const sead::SafeString& getAttackSpHitActor() const;
     const sead::SafeString& getAttackSpHitTag() const;
-    const sead::SafeString& getAttackWeakHitTag() const;
+    const sead::SafeString& getAttackSpWeakHitActor() const;
     f32 getAttackSpHitRatio() const;
     s32 getAttackPower() const;
 

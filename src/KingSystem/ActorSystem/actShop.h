@@ -43,7 +43,7 @@ public:
 
 private:
     bool parse_(u8* data, size_t size, sead::Heap* heap) override;
-    void parseTable_(const s32& table_idx);
+    void initItems_(const s32& table_idx);
 
     agl::utl::ParameterObj mObj;
     agl::utl::Parameter<s32> mTableNum;

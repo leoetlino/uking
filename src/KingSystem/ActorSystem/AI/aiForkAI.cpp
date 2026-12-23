@@ -129,26 +129,26 @@ bool ForkAI::handleAck_(const MessageAck& message) {
     return true;
 }
 
-void ForkAI::getCurrentName(sead::BufferedSafeString* name, ActionBase* last) const {
-    name->appendWithFormat("/%s{", getName());
+void ForkAI::appendCurrentPath(sead::BufferedSafeString* path, ActionBase* last) const {
+    path->appendWithFormat("/%s{", getName());
     if (this != last) {
         const int num_children = getNumChildren();
         for (int i = 0; i < num_children; ++i) {
-            getChild(i)->getCurrentName(name, last);
-            name->appendWithFormat(",");
+            getChild(i)->appendCurrentPath(path, last);
+            path->appendWithFormat(",");
         }
     }
-    name->appendWithFormat("}");
+    path->appendWithFormat("}");
 }
 
-void ForkAI::getNames(sead::BufferedSafeString* out) const {
+void ForkAI::appendPreviousPath(sead::BufferedSafeString* out) const {
     out->appendWithFormat("{");
     const int num_children = getNumChildren();
     for (int i = 0; i < num_children; ++i) {
         auto* child = getChild(i);
         out->appendWithFormat("/%s", child->getName());
         if (auto* ai = sead::DynamicCast<Ai>(child))
-            ai->getNames(out);
+            ai->appendPreviousPath(out);
         out->appendWithFormat(",");
     }
     out->appendWithFormat("}");

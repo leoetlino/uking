@@ -81,7 +81,7 @@ private:
     MapObjStatus parseDynamicMap();
 
     void resetDynamic();
-    void unload();
+    void unloadDynamicMap();
     void unloadStaticMubin();
     bool x_6();
     void x_5();

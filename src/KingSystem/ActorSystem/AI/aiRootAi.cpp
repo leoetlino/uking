@@ -42,31 +42,28 @@ bool RootAi::getMapUnitParam(sead::SafeString* value, const sead::SafeString& ke
 }
 
 bool RootAi::getMapUnitParam(const s32** value, const sead::SafeString& key) const {
-    auto* ptr =
-        static_cast<int*>(mMapUnitParams.getAITreeVariablePointer(key, AIDefParamType::Int));
+    auto* ptr = static_cast<int*>(mMapUnitParams.getVariablePointer(key, AIDefParamType::Int));
     static const s32 sDefault{};
     *value = ptr ? ptr : &sDefault;
     return ptr != nullptr;
 }
 
 bool RootAi::getMapUnitParam(const f32** value, const sead::SafeString& key) const {
-    auto* ptr =
-        static_cast<f32*>(mMapUnitParams.getAITreeVariablePointer(key, AIDefParamType::Float));
+    auto* ptr = static_cast<f32*>(mMapUnitParams.getVariablePointer(key, AIDefParamType::Float));
     static const f32 sDefault{};
     *value = ptr ? ptr : &sDefault;
     return ptr != nullptr;
 }
 
 bool RootAi::getMapUnitParam(const sead::Vector3f** value, const sead::SafeString& key) const {
-    auto* ptr = static_cast<sead::Vector3f*>(
-        mMapUnitParams.getAITreeVariablePointer(key, AIDefParamType::Vec3));
+    auto* ptr =
+        static_cast<sead::Vector3f*>(mMapUnitParams.getVariablePointer(key, AIDefParamType::Vec3));
     *value = ptr ? ptr : &sead::Vector3f::zero;
     return ptr != nullptr;
 }
 
 bool RootAi::getMapUnitParam(const bool** value, const sead::SafeString& key) const {
-    auto* ptr =
-        static_cast<bool*>(mMapUnitParams.getAITreeVariablePointer(key, AIDefParamType::Bool));
+    auto* ptr = static_cast<bool*>(mMapUnitParams.getVariablePointer(key, AIDefParamType::Bool));
     static const bool sDefault{};
     *value = ptr ? ptr : &sDefault;
     return ptr != nullptr;
@@ -84,36 +81,34 @@ Vec3Wrapper sDefaultAITreeVariables;
 
 bool RootAi::getAITreeVariable(sead::SafeString** value, const sead::SafeString& key) const {
     auto* ptr = static_cast<sead::SafeString*>(
-        mAiTreeParams.getAITreeVariablePointer(key, AIDefParamType::String));
+        mAiTreeParams.getVariablePointer(key, AIDefParamType::String));
     *value = ptr ? ptr : &sDefaultString;
     return ptr != nullptr;
 }
 
 bool RootAi::getAITreeVariable(s32** value, const sead::SafeString& key) const {
-    auto* ptr = static_cast<s32*>(mAiTreeParams.getAITreeVariablePointer(key, AIDefParamType::Int));
+    auto* ptr = static_cast<s32*>(mAiTreeParams.getVariablePointer(key, AIDefParamType::Int));
     static s32 sDefault{};
     *value = ptr ? ptr : &sDefault;
     return ptr != nullptr;
 }
 
 bool RootAi::getAITreeVariable(f32** value, const sead::SafeString& key) const {
-    auto* ptr =
-        static_cast<f32*>(mAiTreeParams.getAITreeVariablePointer(key, AIDefParamType::Float));
+    auto* ptr = static_cast<f32*>(mAiTreeParams.getVariablePointer(key, AIDefParamType::Float));
     static f32 sDefault{};
     *value = ptr ? ptr : &sDefault;
     return ptr != nullptr;
 }
 
 bool RootAi::getAITreeVariable(sead::Vector3f** value, const sead::SafeString& key) const {
-    auto* ptr = static_cast<sead::Vector3f*>(
-        mAiTreeParams.getAITreeVariablePointer(key, AIDefParamType::Vec3));
+    auto* ptr =
+        static_cast<sead::Vector3f*>(mAiTreeParams.getVariablePointer(key, AIDefParamType::Vec3));
     *value = ptr ? ptr : &sDefaultAITreeVariables.sDefaultVec3;
     return ptr != nullptr;
 }
 
 bool RootAi::getAITreeVariable(bool** value, const sead::SafeString& key) const {
-    auto* ptr =
-        static_cast<bool*>(mAiTreeParams.getAITreeVariablePointer(key, AIDefParamType::Bool));
+    auto* ptr = static_cast<bool*>(mAiTreeParams.getVariablePointer(key, AIDefParamType::Bool));
     static bool sDefault{};
     *value = ptr ? ptr : &sDefault;
     return ptr != nullptr;
@@ -121,15 +116,14 @@ bool RootAi::getAITreeVariable(bool** value, const sead::SafeString& key) const 
 
 bool RootAi::getAITreeVariable(void** value, const sead::SafeString& key) const {
     auto* ptr = static_cast<void**>(
-        mAiTreeParams.getAITreeVariablePointer(key, AIDefParamType::AITreeVariablePointer));
+        mAiTreeParams.getVariablePointer(key, AIDefParamType::AITreeVariablePointer));
     static void* sDefault{};
     *value = ptr ? ptr : &sDefault;
     return ptr != nullptr;
 }
 
 bool RootAi::getAITreeVariable(u32** value, const sead::SafeString& key) const {
-    auto* ptr =
-        static_cast<u32*>(mAiTreeParams.getAITreeVariablePointer(key, AIDefParamType::UInt));
+    auto* ptr = static_cast<u32*>(mAiTreeParams.getVariablePointer(key, AIDefParamType::UInt));
     static u32 sDefault{};
     *value = ptr ? ptr : &sDefault;
     return ptr != nullptr;

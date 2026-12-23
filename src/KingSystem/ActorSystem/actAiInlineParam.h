@@ -73,7 +73,7 @@ struct InlineParamPack {
     void addActor(const frm::BaseProcLink& value, const sead::SafeString& key, s32 idx);
     void addMesTransceiverId(const MesTransceiverId& value, const sead::SafeString& key, s32 idx);
     void addPointer(void* value, const sead::SafeString& key, AIDefParamType type, s32 idx);
-    void acquireActor(frm::BaseProc* proc, const sead::SafeString& key, s32 idx);
+    void addActor(frm::BaseProc* proc, const sead::SafeString& key, s32 idx);
     void copyToParamPack(ParamPack& pack) const;
 
     static constexpr s32 NumParamsMax = 32;

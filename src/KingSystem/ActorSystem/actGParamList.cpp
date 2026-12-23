@@ -203,7 +203,7 @@ bool GParamList::parse_(u8* data, size_t, sead::Heap* heap) {
 
 void GParamList::finalize_() {}
 
-static constexpr size_t getResourceFactoryFallbackSizeConst() {
+static constexpr size_t calcSizeConstant() {
     size_t size = 0;
     size += sizeof(GParamListObjectSystem);
     size += sizeof(GParamListObjectGeneral);
@@ -288,8 +288,8 @@ static constexpr size_t getResourceFactoryFallbackSizeConst() {
     return size;
 }
 
-u32 GParamList::getResourceFactoryFallbackSize() {
-    constexpr size_t size = getResourceFactoryFallbackSizeConst();
+u32 GParamList::getSizeConstant() {
+    constexpr size_t size = calcSizeConstant();
     static_assert(size == static_cast<u32>(size));
     return static_cast<u32>(size);
 }
