@@ -147,8 +147,8 @@ public:
         onJobPush2_(type);
     }
 
-    /// Actually pre-delete the actor. Called from BaseProcDeleter.
-    void doPreDelete(const PreDeleteArg& arg);
+    /// Actually delete the actor. Called from BaseProcDeleter.
+    void doDelete(const PreDeleteArg& arg);
 
     /// Set the BaseProcUnit. Only for use by BaseProcCreateTask.
     void setUnitForBaseProcCreateTask(BaseProcUnit* unit) { mProcUnit = unit; }
@@ -295,8 +295,8 @@ protected:
     void processPreDelete();
     void startDelete_();
 
-    /// Called from BaseProcMgr when a job for this process is invoked.
-    void jobInvoked(JobType type);
+    /// Invokes the job handlers of this process and its connected calc children.
+    void invokeJobs(JobType type);
 
     bool isJobTypePausedForThisProc_(JobType type) const {
         return mPausedJobTypesMask.isOnBit(int(type));

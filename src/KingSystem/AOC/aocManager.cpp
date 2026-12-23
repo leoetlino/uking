@@ -184,8 +184,8 @@ sead::FileDevice* Manager::getFileDeviceForMapFile(const sead::SafeString& path)
     return nullptr;
 }
 
-bool Manager::getFileDeviceForMap(sead::FileDevice** p_file_device, res::ResourceBinder** p_handle,
-                                  const sead::SafeString& path) {
+bool Manager::getMapFileSource(sead::FileDevice** p_file_device, res::ResourceBinder** p_handle,
+                               const sead::SafeString& path) {
     if (!hasAoc2())
         return false;
 
@@ -381,7 +381,7 @@ sead::FileDevice* Manager::getFileDeviceForDungeonPack(const sead::SafeString& p
     return device;
 }
 
-void Manager::registerAocPack(res::ResourceBinder* pack) {
+void Manager::setAocPack(res::ResourceBinder* pack) {
     mAocPack = pack;
     if (pack) {
         mAocPackPrefix.registerPrefix("Aoc/0010/", pack->getResource(), true);
@@ -496,7 +496,7 @@ bool Manager::VersionFile::readVersion() {
         auto* res = sead::DynamicCast<sead::DirectResource>(file_handle.getResource());
         string.copy(reinterpret_cast<const char*>(res->getRawData()), res->getRawSize());
     } else {
-        if (!file_handle.checkLoadStatus())
+        if (!file_handle.hasLoadFailed())
             return false;
         string.clear();
     }

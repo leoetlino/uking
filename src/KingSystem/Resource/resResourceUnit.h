@@ -98,7 +98,7 @@ public:
     Status getStatus() const;
     void updateStatus();
 
-    bool isTask1NotQueued() const;
+    bool isTask1RemovedFromQueue() const;
     bool isStatus0() const;
     bool isTask1ActiveOrStatus7() const;
     bool isStatus1() const;
@@ -192,8 +192,8 @@ private:
     void prepareUnload();
 
     void initLoad(void* x = nullptr);
-    void prepareLoad();
-    void requestPrepareLoad(TaskPostRunResult* result, const TaskPostRunContext& ctx);
+    void load();
+    void requestLoad(TaskPostRunResult* result, const TaskPostRunContext& ctx);
 
     void unloadForSync();
     void clearCacheForSync(bool x);

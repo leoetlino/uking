@@ -268,7 +268,7 @@ bool ParamPack::setActor(frm::BaseProc* proc, const sead::SafeString& key) const
     auto* link = getVariable<frm::BaseProcLink>(key, AIDefParamType::BaseProcLink);
     if (!link)
         return false;
-    link->acquire(proc, false);
+    link->setProc(proc, false);
     return true;
 }
 
@@ -408,7 +408,7 @@ void InlineParamPack::addPointer(void* value, const sead::SafeString& key, AIDef
 void InlineParamPack::addActor(frm::BaseProc* proc, const sead::SafeString& key, s32 idx) {
     auto& param = getParam(idx);
     param.key = key.cstr();
-    param.baseProcLink.acquire(proc, false);
+    param.baseProcLink.setProc(proc, false);
     param.type = AIDefParamType::BaseProcLink;
 }
 

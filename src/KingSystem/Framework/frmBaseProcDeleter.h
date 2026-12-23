@@ -40,13 +40,13 @@ private:
         PreDelete = 4,
     };
 
-    bool doPreDelete(void* proc);
+    bool doDelete(void* proc);
     bool doUnloadParam(void* actor_param);
 
     TaskMgr* mTaskMgr{};
     TaskQueue* mTaskQueue{};
     sead::Buffer<void*> mBuffer;
-    TaskDelegateT<BaseProcDeleter> mPreDeleteDelegate{this, &BaseProcDeleter::doPreDelete};
+    TaskDelegateT<BaseProcDeleter> mPreDeleteDelegate{this, &BaseProcDeleter::doDelete};
     TaskDelegateT<BaseProcDeleter> mUnloadActorParamDelegate{this, &BaseProcDeleter::doUnloadParam};
 };
 KSYS_CHECK_SIZE_NX150(BaseProcDeleter, 0x68);

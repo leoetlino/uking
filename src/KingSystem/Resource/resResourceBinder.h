@@ -67,7 +67,7 @@ public:
     bool waitForReady(const sead::TickSpan& span);
 
     bool parseResource(Context* context);
-    bool hasParsedResource() const;
+    bool isParseFinished() const;
 
     void requestUnload();
     void unload();
@@ -77,9 +77,9 @@ public:
     void resetUnitFlag20000IfSuccess();
 
     bool isBusy() const;
-    bool isReadyOrNeedsParse() const;
-    bool isReady() const;
-    bool checkLoadStatus() const;
+    bool isReadyToParse() const;
+    bool isReadyOrFailed() const;
+    bool hasLoadFailed() const;
 
     sead::SafeString makeEmptyString();
 

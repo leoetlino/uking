@@ -12,7 +12,7 @@ void Timer::update() {
     update(&value, rate);
 }
 
-bool Timer::hasEnded(f32 end_time) const {
+bool Timer::hasJustEnded(f32 end_time) const {
     if (value == end_time)
         return true;
 

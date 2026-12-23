@@ -99,7 +99,7 @@ public:
 
     void registerBaseProc(frm::BaseProc* proc);
     void setBaseProcDirect(frm::BaseProc* proc);
-    void onBaseProcCreated(frm::BaseProc* proc);
+    void handleCreateResult(frm::BaseProc* proc);
     frm::BaseProc* tryGetProc(bool force);
     void unlinkProc(bool force);
 

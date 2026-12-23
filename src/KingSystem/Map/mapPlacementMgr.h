@@ -46,7 +46,7 @@ public:
     void releaseTree();
     void x_3();
     void reset7F0();
-    void initClusteredRenderer();
+    void startThreads();
     void auto0();
     bool auto1();
     void x_0(sead::Vector3f* pos, frm::ActorInstParamPack* pack);

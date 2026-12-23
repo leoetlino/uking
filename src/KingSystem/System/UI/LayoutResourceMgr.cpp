@@ -116,7 +116,7 @@ bool LayoutResourceMgr::checkLangFontReady() {
     if (mLangFontResource) {
         return true;
     }
-    if (!mLangFontHandle->isReady()) {
+    if (!mLangFontHandle->isReadyOrFailed()) {
         return false;
     }
     mLangFontResource = sead::DynamicCast<sead::DirectResource>(mLangFontHandle->getResource());
@@ -133,11 +133,11 @@ bool LayoutResourceMgr::checkExtraLangFontsReady() const {
         return true;
     }
     for (const auto& handle : mExtraLangFontHandles) {
-        if (!handle.isReady()) {
+        if (!handle.isReadyOrFailed()) {
             return false;
         }
     }
-    if (!mZeldaGlyphHandle || mZeldaGlyphHandle->isReady()) {
+    if (!mZeldaGlyphHandle || mZeldaGlyphHandle->isReadyOrFailed()) {
         return nn::pl::GetSharedFontLoadState(nn::pl::SharedFontType::STANDARD) ==
                nn::pl::LoadState::LOADED;
     }
@@ -156,7 +156,7 @@ bool LayoutResourceMgr::checkVersionReady() {
     if (!mVersionHandle) {
         return true;
     }
-    if (mVersionHandle->isReady()) {
+    if (mVersionHandle->isReadyOrFailed()) {
         auto* resource = sead::DynamicCast<sead::DirectResource>(mVersionHandle->getResource());
         instance()->mVersionString.copy(reinterpret_cast<const char*>(resource->getRawData()),
                                         static_cast<s32>(resource->getRawSize()));
@@ -222,7 +222,7 @@ bool LayoutResourceMgr::loadHorseLayoutResource() {
 
 bool LayoutResourceMgr::hasHorseLayoutLoadFailure() const {
     if (mHorseLayout.getHandle()) {
-        if (mHorseLayout.getHandle()->isReady() && !mHorseLayout.getHandle()->isSuccess()) {
+        if (mHorseLayout.getHandle()->isReadyOrFailed() && !mHorseLayout.getHandle()->isSuccess()) {
             return true;
         }
     }
@@ -245,7 +245,7 @@ bool LayoutResourceMgr::loadArcResource(Archive& archive, const char* name) {
     if (archive.getResource()) {
         return true;
     }
-    if (!archive.getHandle()->isReady()) {
+    if (!archive.getHandle()->isReadyOrFailed()) {
         return false;
     }
     if (archive.getHandle()->isSuccess()) {

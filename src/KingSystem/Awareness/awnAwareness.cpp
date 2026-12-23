@@ -131,7 +131,7 @@ bool Awareness::loadSystemData() {
                 const auto param = it_p.getParam();
                 const auto enabled = *param.getData<int>();
                 if (enabled)
-                    flags |= getAwarenessSensorFlags(param.getParameterNameHash());
+                    flags |= getAwarenessActorTypeFlag(param.getParameterNameHash());
             }
             mSensorFilters.insert(SensorFilter{flags, target});
         }
@@ -181,7 +181,7 @@ bool Awareness::initBeforeStageGen() {
     mInstances.ticks = 0;
     mLinks2.count = 0;
     mLinks.count = 0;
-    mUnk.finalize();
+    mDeferredJobQueue.clearJobs();
     setPaused(false);
     return true;
 }
@@ -211,7 +211,7 @@ void Awareness::calc() {
 
     } else if (checkFlag(Flag::EventActive)) {
         if (checkFlag(Flag::_5)) {
-            mInstances.calcForEvent(true);
+            mInstances.clearDetections(true);
             resetFlag(Flag::_5);
         }
 
@@ -225,7 +225,7 @@ void Awareness::calc() {
         mInstances.calc();
     }
 
-    mUnk.calc();
+    mDeferredJobQueue.calc();
     mLinks2.calc();
     mLinks.calc();
     resetFlag(Flag::_0);
@@ -249,10 +249,10 @@ void Awareness::Instances::calc() {
     }
 }
 
-void Awareness::Instances::calcForEvent(bool check_334) {
+void Awareness::Instances::clearDetections(bool check_334) {
     for (int i = 0; i < count; ++i) {
         if (!check_334 || get(i)->_334 < 0)
-            get(i)->calcForEvent();
+            get(i)->clearDetections();
     }
 }
 

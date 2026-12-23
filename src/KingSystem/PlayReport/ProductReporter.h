@@ -27,13 +27,13 @@ class PlayerTrackReporter {
 public:
     PlayerTrackReporter();
     void init(sead::Heap* heap);
-    void setPosTrackEnd();
+    void recordPlayerPosition();
 
     u8 _0[40];
-    bool _28;
-    bool _29;
-    bool _30;
-    u8 _3a[5];
+    bool mWarpPending;
+    bool mSaveLoadPending;
+    bool mGameOverPending;
+    u8 _2b[5];
 };
 
 enum class PanicReason {
@@ -52,7 +52,7 @@ public:
     virtual ~ProductReporter();
 
     void init(sead::Heap* heap);
-    void initGameDataIterators();
+    void initGameDataHandles();
     void terminate();
 
     static bool getSomeBool();
@@ -66,9 +66,9 @@ public:
     s32 getSceneWorkTime() const;
     void resetSceneWorkTime();
 
-    void updateTimers();
+    void calc();
     bool saveReport(PlayReport* playReport) const;
-    bool incrementSceneAndRomWorkTime();
+    bool updatePlayTimes();
 
     s32 getPlayTime() const;
     s32 getAllPlayTime() const;
@@ -79,7 +79,7 @@ public:
     s32 getCtrlModeConsoleFree() const;
     s32 getCtrlModeConsoleExt() const;
     s32 getCtrlModeConsoleFullKey() const;
-    s32 getCtrlModePlayTimeHandheld() const;
+    s32 getPlayTimeHandheld() const;
     s32 getPlayTimeConsole() const;
 
     class Container {

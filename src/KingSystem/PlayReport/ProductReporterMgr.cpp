@@ -12,7 +12,7 @@ ProductReporterMgr::~ProductReporterMgr() {
 
 void ProductReporterMgr::calc() {
     if (!_30 && mReporter)
-        mReporter->updateTimers();
+        mReporter->calc();
 }
 
 void ProductReporterMgr::reportDebug(const sead::SafeString& message,
@@ -30,19 +30,19 @@ PlayerTrackReporter* ProductReporterMgr::getPlayerTrackReporter() const {
     return mReporter->getPlayerTrackReporter();
 }
 
-void ProductReporterMgr::setPlayerTrackReporter28() {
+void ProductReporterMgr::setPlayerTrackWarpPending() {
     if (auto* reporter = getPlayerTrackReporter())
-        reporter->_28 = true;
+        reporter->mWarpPending = true;
 }
 
-void ProductReporterMgr::setPlayerTrackReporter29() {
+void ProductReporterMgr::setPlayerTrackSaveLoadPending() {
     if (auto* reporter = getPlayerTrackReporter())
-        reporter->_29 = true;
+        reporter->mSaveLoadPending = true;
 }
 
-void ProductReporterMgr::setPlayerTrackReporter30() {
+void ProductReporterMgr::setPlayerTrackGameOverPending() {
     if (auto* reporter = getPlayerTrackReporter())
-        reporter->_30 = true;
+        reporter->mGameOverPending = true;
 }
 
 }  // namespace ksys

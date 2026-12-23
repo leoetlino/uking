@@ -63,7 +63,7 @@ bool ResourceTimeline::finishLoad() {
         if (timeline.loaded)
             continue;
 
-        if (timeline.handle.isReadyOrNeedsParse())
+        if (timeline.handle.isReadyToParse())
             timeline.handle.parseResource(nullptr);
 
         if (timeline.handle.isSuccess()) {
@@ -73,7 +73,7 @@ bool ResourceTimeline::finishLoad() {
                 timeline.res_timeline = timeline.res_event_flow_file->timelines.Get()->Get();
                 timeline.loaded = true;
             }
-        } else if (timeline.handle.checkLoadStatus()) {
+        } else if (timeline.handle.hasLoadFailed()) {
             timeline.loaded = true;
             mLoadFailed = true;
         }

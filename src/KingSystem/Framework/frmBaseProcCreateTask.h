@@ -75,7 +75,7 @@ public:
 
     explicit BaseProcCreateTask(sead::Heap* heap);
 
-    void onBaseProcCreationFailed(BaseProc* proc, bool set_flag_5);
+    void handleCreateResult(BaseProc* proc, bool is_cancellation);
 
 protected:
     void prepareImpl_(TaskRequest* req) override;

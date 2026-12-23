@@ -34,7 +34,7 @@ bool acquireProc(BaseProcAccessor* accessor, BaseProc* proc, const sead::SafeStr
             return false;
     }
 
-    if (acquired || BaseProcMgr::instance()->isHighPriorityThread())
+    if (acquired || BaseProcMgr::instance()->isMainOrHavokWorkerThread())
         return true;
 
     sead::FixedSafeString<256> message;

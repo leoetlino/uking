@@ -38,7 +38,7 @@ void SceneLoadProgress::updateFadeScreen() {
     if (new_progress < progress)
         progress = new_progress;
     mGaugeValue = progress;
-    ksys::ui::applyScreenFade(progress);
+    ksys::ui::setFadeScreenProgress(progress);
 }
 
 void SceneLoadProgress::setProgress(float value) {

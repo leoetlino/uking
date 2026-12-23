@@ -33,7 +33,7 @@ public:
     bool setQuestStep(const sead::SafeString& quest_name, const sead::SafeString& step_name,
                       bool copy_name, bool force_run_telop, bool setAocVersionFlag1);
 
-    bool isQuestActor(act::Actor* actor) const;
+    bool isExemptFromAttentionOff(act::Actor* actor) const;
     static frm::BaseProc* findNearestActorToPlayer(const sead::SafeString& s1,
                                                    const sead::SafeString& s2);
 
@@ -44,7 +44,7 @@ private:
     void* temp;
     u32 temp2;
     u32 _44;
-    sead::PtrArray<ActorData> _48;
+    sead::PtrArray<CameraTargetInfo> _48;
     u32 _58;
     u32 temp3;
     u32 temp4;

@@ -11,12 +11,12 @@ LazyTraverseList::LazyTraverseList(sead::Heap* heap) {
     ksys::res::LoadRequest request;
 
     if (aoc::Manager::instance())
-        aoc::Manager::instance()->getFileDeviceForMap(&request.mAocFileDevice, &request.mPackHandle,
-                                                      path);
+        aoc::Manager::instance()->getMapFileSource(&request.mAocFileDevice, &request.mPackHandle,
+                                                   path);
 
     handle.load(path, &request);
 
-    if (handle.checkLoadStatus()) {
+    if (handle.hasLoadFailed()) {
         mHasEntries = false;
     } else {
         auto* direct_res = sead::DynamicCast<sead::DirectResource>(handle.getResource());
@@ -97,10 +97,10 @@ bool LazyTraverseList::updateChangedFlags() {
 
     bool updated = false;
     for (int i = 0; i < mEntries.size(); ++i) {
-        if (mgr->wasFlagNotCopied(mEntries[i].flag_name)) {
+        if (mgr->wasBoolFlagCopiedAsFalse(mEntries[i].flag_name)) {
             updated = true;
             mEntries[i].flag_value = false;
-        } else if (mgr->wasFlagCopied(mEntries[i].flag_name)) {
+        } else if (mgr->wasBoolFlagCopiedAsTrue(mEntries[i].flag_name)) {
             updated = true;
             mEntries[i].flag_value = true;
         }

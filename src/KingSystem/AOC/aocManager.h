@@ -43,8 +43,8 @@ public:
     void unloadAocMainFieldPack();
 
     sead::FileDevice* getFileDeviceForMapFile(const sead::SafeString& path) const;
-    bool getFileDeviceForMap(sead::FileDevice** p_file_device, res::ResourceBinder** p_handle,
-                             const sead::SafeString& path);
+    bool getMapFileSource(sead::FileDevice** p_file_device, res::ResourceBinder** p_handle,
+                          const sead::SafeString& path);
     sead::FileDevice* getFileDeviceForStaticCompound(const sead::SafeString& path) const;
     sead::FileDevice* getFileDeviceForTeraMesh(const sead::SafeString& path) const;
     sead::FileDevice* getFileDeviceForNavMesh(const sead::SafeString& path) const;
@@ -61,7 +61,7 @@ public:
     static bool isAocField(const sead::SafeString& map_type);
 
     sead::FileDevice* getFileDeviceForDungeonPack(const sead::SafeString& path) const;
-    void registerAocPack(res::ResourceBinder* pack);
+    void setAocPack(res::ResourceBinder* pack);
     bool aocPackHasFile(const sead::SafeString& path) const;
 
     bool changeMoviePath(sead::BufferedSafeString& path) const;

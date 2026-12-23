@@ -210,11 +210,11 @@ bool PlacementMap::loadDynamicMap() {
 // Objects: Static and Dynamic
 PlacementMap::MapObjStatus PlacementMap::x_2(int hksc_idx) {
     res::ResourceBinder* handle = &mRes[hksc_idx].mRes;
-    if (!handle->isReadyOrNeedsParse()) {
+    if (!handle->isReadyToParse()) {
         return MapObjStatus::NotReady;
     }
     handle->parseResource(nullptr);
-    if (handle->checkLoadStatus()) {
+    if (handle->hasLoadFailed()) {
         return MapObjStatus::Ready;
     }
 
@@ -311,11 +311,11 @@ void PlacementMap::cleanupPhysics() {
 }
 
 PlacementMap::MapObjStatus PlacementMap::parseDynamicMap() {
-    if (!mDynamicMubinRes.isReadyOrNeedsParse()) {
+    if (!mDynamicMubinRes.isReadyToParse()) {
         return MapObjStatus::NotReady;
     }
     mDynamicMubinRes.parseResource(nullptr);
-    if (mDynamicMubinRes.checkLoadStatus()) {
+    if (mDynamicMubinRes.hasLoadFailed()) {
         sead::ReadWriteLock* lock = &mPa->mLock;
         lock->writeLock();
         mPa->resetGroup(mDynamicGroupIdx);

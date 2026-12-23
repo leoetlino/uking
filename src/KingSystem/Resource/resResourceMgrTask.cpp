@@ -206,8 +206,8 @@ void ResourceMgrTask::waitForTaskQueuesToEmpty() {
     mResourceLoadingThread->waitForQueueToEmpty();
 }
 
-s32 ResourceMgrTask::getNumActiveTasksOnResLoadingThread() const {
-    return mResourceLoadingThread->getNumActiveTasks();
+s32 ResourceMgrTask::getNumQueuedTasksOnResLoadingThread() const {
+    return mResourceLoadingThread->getNumQueuedTasks();
 }
 
 OffsetReadFileDevice* ResourceMgrTask::getOffsetReadFileDevice() const {
@@ -247,7 +247,7 @@ bool ResourceMgrTask::isFlag4Set() const {
     return mFlags.isOn(Flag::_4);
 }
 
-void ResourceMgrTask::registerUnit(ResourceUnit* unit) {
+void ResourceMgrTask::registerUnitForClear(ResourceUnit* unit) {
     auto lock = sead::makeScopedLock(mUnitsCS);
     mUnits.pushBack(unit);
     if (res::returnFalse())
@@ -518,15 +518,15 @@ sead::Heap* ResourceMgrTask::makeHeapForUnit(const MakeHeapArg& arg) {
     return heap;
 }
 
-ResourceUnit* ResourceMgrTask::clearCachesAndGetUnit(const GetUnitArg& arg) {
+ResourceUnit* ResourceMgrTask::allocAndInitUnit(const GetUnitArg& arg) {
     auto* unit = mUnitPool.tryAlloc();
 
     if (!unit) {
         TaskQueueLock lock;
 
         auto* queue = mResourceControlThread->getTaskQueue();
-        auto it = queue->activeTasksRobustBegin(&lock);
-        const auto end = queue->activeTasksRobustEnd();
+        auto it = queue->queuedTasksRobustBegin(&lock);
+        const auto end = queue->queuedTasksRobustEnd();
 
         while (it != end && it->getLaneId() >= u8(ResourceMgrTask::LaneId::_5)) {
             it->removeFromQueue2();
@@ -558,8 +558,8 @@ ResourceUnit* ResourceMgrTask::clearCachesAndGetUnit(const GetUnitArg& arg) {
         TaskQueueLock lock;
 
         auto* queue = mResourceControlThread->getTaskQueue();
-        auto it = queue->activeTasksRobustBegin(&lock);
-        const auto end = queue->activeTasksRobustEnd();
+        auto it = queue->queuedTasksRobustBegin(&lock);
+        const auto end = queue->queuedTasksRobustEnd();
 
         while (it != end && it->getLaneId() >= u8(ResourceMgrTask::LaneId::_5)) {
             it->removeFromQueue2();
@@ -607,7 +607,7 @@ void ResourceMgrTask::resumeThreads() {
     mMovableMemoryThread->resume();
 }
 
-sead::SZSDecompressor* ResourceMgrTask::getSzsDecompressor() {
+sead::SZSDecompressor* ResourceMgrTask::lockAndGetSzsDecompressor() {
     mSzsDecompressorCS.lock();
     sead::SZSDecompressor* ptr = nullptr;
     OverlayArenaSystem::instance()->getSzsDecompressor(&ptr);
@@ -673,9 +673,9 @@ void ResourceMgrTask::systemCalc_() {
 }
 
 // NON_MATCHING: reordering
-void ResourceMgrTask::setCompactionStopped(bool stopped) {
+void ResourceMgrTask::setCompactionEnabled(bool enabled) {
     u32 old_counter;
-    if (stopped)
+    if (enabled)
         old_counter = mCompactionCounter.decrement();
     else
         old_counter = mCompactionCounter.increment();
@@ -687,7 +687,7 @@ void ResourceMgrTask::setCompactionStopped(bool stopped) {
         stubbedLogFunction();
 }
 
-bool ResourceMgrTask::isCompactionStopped() const {
+bool ResourceMgrTask::isCompactionEnabled() const {
     return mCompactionCounter == 0;
 }
 
@@ -713,7 +713,7 @@ void ResourceMgrTask::clearCacheWithFileExtension(const sead::SafeString& extens
     stubbedLogFunction();
     const s32 idx = getCacheIdx(extension);
     stubbedLogFunction();
-    mResourceMgrs[idx]->eraseUnits();
+    mResourceMgrs[idx]->requestClearCacheForUnreferencedUnits();
 }
 
 void ResourceMgrTask::clearAllCachesSynchronously(MemoryMgr* arena) {

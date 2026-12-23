@@ -208,7 +208,7 @@ bool BaseProcUnit::setProc(BaseProc* proc) {
     if (mProc)
         mProc = nullptr;
 
-    if (isParentHandleDefault())
+    if (isHandleReleased())
         return false;
 
     const auto print_info = [&] {
@@ -259,7 +259,7 @@ void BaseProcUnit::cleanUp(BaseProc* proc, bool is_cancellation) {
         util::PrintDebug(message);
     };
 
-    if (isParentHandleDefault()) {
+    if (isHandleReleased()) {
         reset();
     } else if (!mHandle) {
         print_info();
@@ -285,7 +285,7 @@ void BaseProcUnit::unlinkProc(BaseProc* proc) {
     reset();
 }
 
-bool BaseProcUnit::isParentHandleDefault() const {
+bool BaseProcUnit::isHandleReleased() const {
     return mHandle == &gDummyProcHandle;
 }
 

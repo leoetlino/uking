@@ -40,7 +40,7 @@ bool ActorLinkConstDataAccess::hasProc(const frm::BaseProcLink& link) const {
 bool ActorLinkConstDataAccess::linkAcquire(frm::BaseProcLink* link) const {
     auto* proc = getActor();
     if (proc)
-        return link->acquire(proc, false);
+        return link->setProc(proc, false);
 
     link->reset();
     return false;
@@ -49,7 +49,7 @@ bool ActorLinkConstDataAccess::linkAcquire(frm::BaseProcLink* link) const {
 bool ActorLinkConstDataAccess::linkAcquireImmediately(frm::BaseProcLink* link) const {
     auto* proc = getActor();
     if (proc)
-        return link->acquire(proc, true);
+        return link->setProc(proc, true);
 
     link->reset();
     return false;

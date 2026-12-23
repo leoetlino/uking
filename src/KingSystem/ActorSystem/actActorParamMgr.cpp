@@ -299,15 +299,15 @@ T* ActorParamMgr::handleAsyncFileLoad(ActorParam* param, s32* idx, ActorParam::R
             return res;
     }
 
-    if (handle.hasParsedResource())
+    if (handle.isParseFinished())
         return sead::DynamicCast<T>(handle.getResource());
 
-    if (!handle.isReadyOrNeedsParse())
+    if (!handle.isReadyToParse())
         return nullptr;
 
     handle.parseResource(nullptr);
 
-    if (handle.checkLoadStatus() && type != Type::EventFlow)
+    if (handle.hasLoadFailed() && type != Type::EventFlow)
         param->_a = true;
 
     auto* res = sead::DynamicCast<T>(handle.getResource());
@@ -523,7 +523,7 @@ bool ActorParamMgr::finishLoadingExtraRes(ActorParam* param, void* x) {
                 ++idx;
             } else {
                 const res::ResourceBinder& handle = param->mHandles[1][idx];
-                if (handle.hasParsedResource()) {
+                if (handle.isParseFinished()) {
                     ++idx;
                     continue;
                 }
@@ -551,7 +551,7 @@ bool ActorParamMgr::finishLoadingExtraRes(ActorParam* param, void* x) {
                 ++idx;
             } else {
                 const res::ResourceBinder& handle = param->mHandles[1][idx];
-                if (handle.hasParsedResource()) {
+                if (handle.isParseFinished()) {
                     ++idx;
                     continue;
                 }
@@ -578,7 +578,7 @@ bool ActorParamMgr::finishLoadingExtraRes(ActorParam* param, void* x) {
                 ++idx;
             } else {
                 const res::ResourceBinder& handle = param->mHandles[1][idx];
-                if (handle.hasParsedResource()) {
+                if (handle.isParseFinished()) {
                     ++idx;
                     continue;
                 }

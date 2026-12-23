@@ -32,7 +32,7 @@ public:
     void waitForTask(int id);
     void pauseThreads();
     void resumeThreads();
-    void destroyThreads();
+    void destroySleeperThreads();
 
 private:
     static constexpr int NumWorkers = 2;

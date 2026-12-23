@@ -162,7 +162,7 @@ void MemoryMgr::addSize(s32 size) {
     mSize += size;
 }
 
-void MemoryMgr::addSize2(s32 size) {
+void MemoryMgr::addUsedSize(s32 size) {
     mUsage1 += size;
 }
 

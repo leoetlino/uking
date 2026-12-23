@@ -32,16 +32,16 @@ public:
     BaseProc* getProc(BaseProcAccessor* accessor, BaseProc* other_proc) const;
     BaseProc* getProc(BaseProcAccessor* accessor) const;
 
-    /// Acquire the specified BaseProc.
+    /// Make this link point to the specified BaseProc.
     /// If a BaseProc has already been specified, it is released.
     ///
     /// @param acquire_immediately  If true, the BaseProc's reference count is immediately
     ///                             incremented. Otherwise, full acquisition is delayed until
     ///                             the next call to getProc(accessor[, proc]).
-    bool acquire(BaseProc* proc, bool acquire_immediately);
+    bool setProc(BaseProc* proc, bool acquire_immediately);
     void reset();
 
-    bool isAccessingSpecifiedProcUnsafe(BaseProc* other) const;
+    bool isAccessingProcUnsafe(BaseProc* other) const;
 
     template <typename Function>
     KSYS_ALWAYS_INLINE auto getProcInContext(const Function& function) const;
@@ -69,9 +69,9 @@ public:
     /// @param allow_deleted  Whether to allow the BaseProc to be in the Delete state.
     BaseProc* getProc(u32 id, bool allow_deleted) const;
 
-    /// Locks the critical section if on a low priority thread and returns it;
-    /// unlocking it is the responsibility of the caller.
-    /// Returns nullptr if on a high priority thread. In that case, nothing needs to be done.
+    /// Locks the critical section if not on the main thread or a Havok worker thread and returns
+    /// it; unlocking it is the responsibility of the caller. Returns nullptr if on one of those
+    /// threads. In that case, nothing needs to be done.
     sead::CriticalSection* lockIfNeeded();
 
 private:

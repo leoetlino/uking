@@ -13,7 +13,7 @@ bool sendMessageImpl(T* transceiver, const MesTransceiverId& dest, const Message
                                             dest, type, user_data, ack, x);
 
     if (ok)
-        transceiver->getReceiver()->setFlag(ack);
+        transceiver->getReceiver()->onMessageSent(ack);
 
     return ok;
 }
@@ -27,7 +27,7 @@ bool sendMessageOnProcessingThreadImpl(T* transceiver, const MesTransceiverId& d
         *transceiver->getReceiver()->MessageReceiver::getId(), dest, type, user_data, ack, x);
 
     if (ok)
-        transceiver->getReceiver()->setFlag(ack);
+        transceiver->getReceiver()->onMessageSent(ack);
 
     return ok;
 }
@@ -42,7 +42,7 @@ bool sendMessageImpl(T* transceiver, IMessageBroker& broker, const MessageType& 
 
     if (ok) {
         for (int i = 0, n = broker.countTransceivers(); i < n; ++i)
-            transceiver->getReceiver()->setFlag(ack);
+            transceiver->getReceiver()->onMessageSent(ack);
     }
 
     return ok;
@@ -59,7 +59,7 @@ bool sendMessageOnProcessingThreadImpl(T* transceiver, IMessageBroker& broker,
 
     if (ok) {
         for (int i = 0, n = broker.countTransceivers(); i < n; ++i)
-            transceiver->getReceiver()->setFlag(ack);
+            transceiver->getReceiver()->onMessageSent(ack);
     }
 
     return ok;

@@ -156,7 +156,7 @@ void Indicator::acquireActors() {
         frm::BaseProc* proc = Manager::findNearestActorToPlayer(actor->name, actor->instance_name);
         if (proc != nullptr) {
             if (actor->is_remains == 1) {
-                actor->link.acquire(proc, false);
+                actor->link.setProc(proc, false);
             }
             continue;
         }
@@ -167,7 +167,7 @@ void Indicator::acquireActors() {
             proc = Manager::findNearestActorToPlayer(s, actor->instance_name);
             if (proc != nullptr) {
                 if (actor->is_remains == 1) {
-                    actor->link.acquire(proc, false);
+                    actor->link.setProc(proc, false);
                 }
             }
         }

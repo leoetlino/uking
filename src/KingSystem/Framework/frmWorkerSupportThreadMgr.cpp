@@ -125,7 +125,7 @@ void WorkerSupportThreadMgr::resumeThreads() {
         worker.task_thread->resume();
 }
 
-void WorkerSupportThreadMgr::destroyThreads() {
+void WorkerSupportThreadMgr::destroySleeperThreads() {
     for (auto& worker : mWorkers) {
         if (worker.thread) {
             worker.thread->quitAndDestroySingleThread(false);

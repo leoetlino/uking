@@ -29,7 +29,7 @@ void GlobalParameter::loadActorPack(sead::Heap* heap) {
 }
 
 bool GlobalParameter::isActorPackReady() const {
-    return mResHandle.checkLoadStatus() || mResHandle.isReady();
+    return mResHandle.hasLoadFailed() || mResHandle.isReadyOrFailed();
 }
 
 bool GlobalParameter::loadActorParams() {

@@ -24,7 +24,7 @@ bool MessageReceiverEx::isWaitingForAck() const {
     return mNumPendingAcks > 0;
 }
 
-void MessageReceiverEx::setFlag(bool ack_requested) {
+void MessageReceiverEx::onMessageSent(bool ack_requested) {
     if (mFlag) {
         if (ack_requested)
             mNumPendingAcks.increment();

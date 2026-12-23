@@ -18,9 +18,9 @@ struct CameraTarget {
 };
 KSYS_CHECK_SIZE_NX150(CameraTarget, 0x20);
 
-struct ActorData {
-    ActorData(sead::Heap* heap);
-    virtual ~ActorData();
+struct CameraTargetInfo {
+    CameraTargetInfo(sead::Heap* heap);
+    virtual ~CameraTargetInfo();
 
     bool init(al::ByamlIter* iter, sead::BufferedSafeString* out_message);
     const CameraTarget* getTarget(int idx) const;
@@ -30,6 +30,6 @@ struct ActorData {
     sead::PtrArray<CameraTarget> targets;
     sead::Heap* heap;
 };
-KSYS_CHECK_SIZE_NX150(ActorData, 0x20);
+KSYS_CHECK_SIZE_NX150(CameraTargetInfo, 0x20);
 
 }  // namespace ksys::qst

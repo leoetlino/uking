@@ -1,7 +1,7 @@
 #include "KingSystem/Quest/qstStep.h"
 #include <memory>
 #include "KingSystem/ActorSystem/actActor.h"
-#include "KingSystem/Quest/qstActorData.h"
+#include "KingSystem/Quest/qstCameraTargetInfo.h"
 #include "KingSystem/Quest/qstIndicator.h"
 
 namespace ksys::qst {
@@ -45,20 +45,21 @@ bool Step::sub_7100FDB538(act::Actor* actor, const sead::SafeString& name) const
     return false;
 }
 
-bool Step::initActorData([[maybe_unused]] u32 unused, sead::BufferedSafeString* out_message) {
-    if (actor_data != nullptr) {
+bool Step::initCameraTargetInfo([[maybe_unused]] u32 unused,
+                                sead::BufferedSafeString* out_message) {
+    if (camera_target_info != nullptr) {
         // The photo object has already been created.
         out_message->format("写真対象は既に作成されています。");
         return false;
     }
 
-    actor_data = new (heap, std::nothrow_t()) ActorData(heap);
-    if (actor_data == nullptr) {
+    camera_target_info = new (heap, std::nothrow_t()) CameraTargetInfo(heap);
+    if (camera_target_info == nullptr) {
         // Due to insufficient memory, photo data could not be created.
         out_message->format("メモリ不足のため、写真情報を作成できませんでした。");
         return false;
     }
-    return actor_data->init(iter, out_message);
+    return camera_target_info->init(iter, out_message);
 }
 
 bool Step::initIndicator([[maybe_unused]] u32 unused, sead::BufferedSafeString* out_message) {

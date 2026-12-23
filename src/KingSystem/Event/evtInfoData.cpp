@@ -54,7 +54,7 @@ bool InfoData::getEntry(al::ByamlIter* iter, const sead::SafeString& event_flow_
     return mRootIter->tryGetIterByKey(iter, formatted_key.cstr());
 }
 
-bool InfoData::getSceneChangeEventTraverseLimit(const sead::SafeString& event_flow_name) {
+bool InfoData::hasSceneChangeEventTraverseLimit(const sead::SafeString& event_flow_name) {
     if (event_flow_name != "ClearRemains") {
         al::ByamlIter dict;
         if (!getEntry(&dict, event_flow_name, "")) {
