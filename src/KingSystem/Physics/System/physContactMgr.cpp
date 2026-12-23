@@ -611,18 +611,18 @@ inline void ContactMgr::processImpulseEntry(const ImpulseEntry& entry) {
     impulse_b = compute_impulse(0, body_a);
     impulse_a = compute_impulse(1, body_b);
 
-    const auto add_impulse = [impulse_a, impulse_b](RigidBody* body1, RigidBody* body2,
-                                                    float impulse) {
+    const auto push_impulse_entry = [impulse_a, impulse_b](RigidBody* body1, RigidBody* body2,
+                                                           float impulse) {
         if (body1->isEntityMotionFlag10Off())
             impulse = impulse_a + impulse_b;
 
         if (body2->isEntityMotionFlag8On() ||
             (body1->getMaxImpulse() >= 0 && impulse > body1->getMaxImpulse())) {
-            System::instance()->getRigidBodyRequestMgr()->addImpulse(body1, body2, impulse);
+            System::instance()->getRigidBodyRequestMgr()->pushImpulseEntry(body1, body2, impulse);
         }
     };
-    add_impulse(body_a, body_b, impulse_a);
-    add_impulse(body_b, body_a, impulse_b);
+    push_impulse_entry(body_a, body_b, impulse_a);
+    push_impulse_entry(body_b, body_a, impulse_b);
 }
 
 void ContactMgr::processImpulseEntries() {

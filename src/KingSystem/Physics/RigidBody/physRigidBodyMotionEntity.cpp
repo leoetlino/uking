@@ -608,7 +608,7 @@ bool RigidBodyMotionEntity::deregisterAllAccessors() {
     return true;
 }
 
-void RigidBodyMotionEntity::copyTransformToAllLinkedBodies() {
+void RigidBodyMotionEntity::copyTransformToLinkedBodiesBeingAdded() {
     auto lock = sead::makeScopedLock(mCS);
 
     for (int i = 0, n = mLinkedAccessors.size(); i < n; ++i) {

@@ -37,7 +37,7 @@ public:
     hkpShape* getHavokShape() override;
     const hkpShape* getHavokShape() const override;
     const hkpShape* updateHavokShape() override;
-    void setScale(float scale) override;
+    void scaleBy(float scale) override;
     ShapeType getType() const override { return ShapeType::CylinderWater; }
 
 private:

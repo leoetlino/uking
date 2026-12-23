@@ -44,9 +44,10 @@ public:
     hkpShape* getHavokShape() override;
     const hkpShape* getHavokShape() const override;
     const hkpShape* updateHavokShape() override;
-    void setScale(float scale) override;
+    void scaleBy(float scale) override;
 
-    void transformVertices(sead::Vector3f* va, sead::Vector3f* vb, const hkTransformf& transform);
+    void getTransformedVertices(sead::Vector3f* va, sead::Vector3f* vb,
+                                const hkTransformf& transform);
 
 private:
     sead::Vector3f mVertexA;

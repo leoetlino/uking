@@ -73,10 +73,9 @@ protected:
         bool do_not_delay_callback;
     };
 
-    virtual bool contactPointCallbackImpl(u32 enabled_layers_a, u32 enabled_layers_b,
-                                          RigidBody* body_a, RigidBody* body_b,
-                                          ContactLayer layer_a, ContactLayer layer_b,
-                                          const hkpContactPointEvent& event);
+    virtual bool filterContactPoint(u32 enabled_layers_a, u32 enabled_layers_b, RigidBody* body_a,
+                                    RigidBody* body_b, ContactLayer layer_a, ContactLayer layer_b,
+                                    const hkpContactPointEvent& event);
 
     virtual void m11(const hkpContactPointEvent& event, const RigidBodyCollisionMasks& masks_a,
                      const RigidBodyCollisionMasks& masks_b, RigidBody* body_a, RigidBody* body_b) {

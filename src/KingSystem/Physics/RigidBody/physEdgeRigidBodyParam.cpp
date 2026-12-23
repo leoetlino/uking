@@ -15,7 +15,7 @@ EdgeRigidBodySetParam::~EdgeRigidBodySetParam() {
     edge_rigid_bodies.freeBuffer();
 }
 
-void EdgeRigidBodySetParam::parse(int num, sead::Heap* heap) {
+void EdgeRigidBodySetParam::init(int num, sead::Heap* heap) {
     if (num <= 0)
         return;
 

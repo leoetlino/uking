@@ -42,13 +42,14 @@ public:
     hkpShape* getHavokShape() override;
     const hkpShape* getHavokShape() const override;
     hkpShape* updateHavokShape() override;
-    void setScale(float scale) override;
+    void scaleBy(float scale) override;
 
     f32 getRadius() const;
     void getVertices(sead::Vector3f* va, sead::Vector3f* vb) const;
     bool setRadius(f32 r);
     bool setVertices(const sead::Vector3f& va, const sead::Vector3f& vb);
-    void transformVertices(sead::Vector3f* veca, sead::Vector3f* vecb, const hkTransformf& rb_vec);
+    void getTransformedVertices(sead::Vector3f* veca, sead::Vector3f* vecb,
+                                const hkTransformf& rb_vec);
     void setMaterialMask(const MaterialMask& mask);
     const MaterialMask& getMaterialMask() const { return material_mask; }
 

@@ -69,7 +69,7 @@ public:
     float getTimeFactor() override;
 
     void freeze(bool freeze, bool preserve_velocities, bool preserve_max_impulse) override;
-    void resetFrozenState() override {
+    void resetFrozenVelocities() override {
         mLinearVelocity.set(0, 0, 0);
         mAngularVelocity.set(0, 0, 0);
     }
@@ -120,7 +120,7 @@ public:
     bool registerAccessor(RigidBodyMotionSensor* accessor);
     bool deregisterAccessor(RigidBodyMotionSensor* accessor);
     bool deregisterAllAccessors();
-    void copyTransformToAllLinkedBodies();
+    void copyTransformToLinkedBodiesBeingAdded();
     void copyMotionToAllLinkedBodies();
 
     bool hasFlag(Flag flag) const { return mFlags.isOn(flag); }

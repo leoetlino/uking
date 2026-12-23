@@ -152,7 +152,7 @@ const hkpShape* BoxShape::updateHavokShape() {
     return nullptr;
 }
 
-void BoxShape::setScale(float scale) {
+void BoxShape::scaleBy(float scale) {
     const auto scaled_extents = mExtents * scale;
     if (mExtents != scaled_extents) {
         mExtents = scaled_extents;
@@ -161,7 +161,7 @@ void BoxShape::setScale(float scale) {
     setTranslate(mTranslate * scale);
 }
 
-void BoxShape::getTranslate(sead::Vector3f* out, const hkTransformf& transform) const {
+void BoxShape::getTransformedTranslate(sead::Vector3f* out, const hkTransformf& transform) const {
     hkVector4f translate;
     if (mFlags.isOn(Flag::HasTransform)) {
         hkVector4f transformed;

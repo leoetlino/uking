@@ -115,7 +115,7 @@ bool RayCastRequestMgr::isRequestQueued(const RayCastForRequest& ray_cast) const
     return ray_cast.mListNode.mList == &mQueuedList;
 }
 
-bool RayCastRequestMgr::isRequestFinished(const RayCastForRequest& ray_cast) const {
+bool RayCastRequestMgr::isRequestReleased(const RayCastForRequest& ray_cast) const {
     return ray_cast.mListNode.mList == &mFreeList;
 }
 

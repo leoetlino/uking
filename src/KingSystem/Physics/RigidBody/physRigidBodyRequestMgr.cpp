@@ -141,7 +141,7 @@ bool RigidBodyRequestMgr::onMaxPositionExceeded(ContactLayerType layer_type, Rig
     return mOobRigidBodies[int(layer_type)].push(body);
 }
 
-bool RigidBodyRequestMgr::addImpulse(RigidBody* body_a, RigidBody* body_b, float impulse) {
+bool RigidBodyRequestMgr::pushImpulseEntry(RigidBody* body_a, RigidBody* body_b, float impulse) {
     int index = mNumActiveImpulseEntries;
     ++mNumActiveImpulseEntries;
     if (mNumActiveImpulseEntries >= MaxNumImpulseEntries)

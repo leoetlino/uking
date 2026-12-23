@@ -106,7 +106,7 @@ hkpShape* CapsuleShape::updateHavokShape() {
     return nullptr;
 }
 
-void CapsuleShape::setScale(float scale) {
+void CapsuleShape::scaleBy(float scale) {
     setRadius(radius * scale);
 
     sead::Vector3f va, vb;
@@ -114,8 +114,8 @@ void CapsuleShape::setScale(float scale) {
     setVertices(va * scale, vb * scale);
 }
 
-void CapsuleShape::transformVertices(sead::Vector3f* veca, sead::Vector3f* vecb,
-                                     const hkTransformf& rb_vec) {
+void CapsuleShape::getTransformedVertices(sead::Vector3f* veca, sead::Vector3f* vecb,
+                                          const hkTransformf& rb_vec) {
     if (veca != nullptr) {
         hkVector4 tmp;
         tmp.setTransformedPos(rb_vec, toHkVec4(vertex_a));

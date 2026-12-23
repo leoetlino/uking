@@ -54,11 +54,11 @@ public:
     void addEntityToWorld(ContactLayerType type, hkpEntity* entity);
     void removeEntityFromWorld(ContactLayerType type, hkpEntity* entity);
     // 0x0000007100fa6ebc
-    void removeRigidBody(ContactLayerType type, RigidBody* body);
+    void cancelRigidBodyRequests(ContactLayerType type, RigidBody* body);
 
     bool onMaxPositionExceeded(ContactLayerType layer_type, RigidBody* body);
 
-    bool addImpulse(RigidBody* body_a, RigidBody* body_b, float impulse);
+    bool pushImpulseEntry(RigidBody* body_a, RigidBody* body_b, float impulse);
 
     bool registerMotionAccessor(MotionAccessor* accessor);
     bool deregisterMotionAccessor(MotionAccessor* accessor);

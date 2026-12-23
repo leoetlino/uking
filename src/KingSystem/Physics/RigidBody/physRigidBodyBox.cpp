@@ -41,7 +41,7 @@ void BoxRigidBody::getTransformedTranslate(sead::Vector3f* translate) {
     lock();
     const auto& transform = getHkBody()->getMotion()->getMotionState()->getTransform();
     unlock();
-    mShape->getTranslate(translate, transform);
+    mShape->getTransformedTranslate(translate, transform);
 }
 
 void BoxRigidBody::setMaterialMask(const MaterialMask& mask) {

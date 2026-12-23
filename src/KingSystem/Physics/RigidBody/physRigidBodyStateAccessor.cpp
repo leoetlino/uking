@@ -76,24 +76,24 @@ float RigidBodyStateAccessor::getTimeFactor() const {
     return getBody()->getTimeFactor();
 }
 
-void RigidBodyStateAccessor::getDeltaCenterOfMass(sead::Vector3f* out_delta_pos,
-                                                  sead::Vector3f* out_delta_angle) const {
+void RigidBodyStateAccessor::getLastStepVelocities(sead::Vector3f* out_linear_velocity,
+                                                   sead::Vector3f* out_angular_velocity) const {
     const hkMotionState* state = getBody()->getMotion()->getMotionState();
     const auto center1 = state->getSweptTransform().m_centerOfMass1;
     const auto center0 = state->getSweptTransform().m_centerOfMass0;
     const auto delta_angle = state->m_deltaAngle;
 
-    if (out_delta_pos != nullptr) {
+    if (out_linear_velocity != nullptr) {
         hkVector4f value;
         value.setSub(center1, center0);
-        value.mul(center1.getW());  // W is the time step
-        value.store<3>(out_delta_pos->e.data());
+        value.mul(center1.getW());  // W is the inverse of the time step
+        value.store<3>(out_linear_velocity->e.data());
     }
 
-    if (out_delta_angle != nullptr) {
+    if (out_angular_velocity != nullptr) {
         hkVector4f value;
         value.setMul(delta_angle, center1.getW());
-        value.store<3>(out_delta_angle->e.data());
+        value.store<3>(out_angular_velocity->e.data());
     }
 }
 

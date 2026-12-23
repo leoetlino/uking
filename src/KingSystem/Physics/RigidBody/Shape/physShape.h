@@ -38,8 +38,8 @@ public:
     /// @return a pointer to the new underlying Havok shape if it was recreated, null otherwise
     virtual const hkpShape* updateHavokShape() = 0;
 
-    /// @param scale New scale (relative to the current scale)
-    virtual void setScale(float scale) = 0;
+    /// @param scale Factor to multiply the current scale by
+    virtual void scaleBy(float scale) = 0;
 
     const hkpShape* getHavokShapeConst() const { return getHavokShape(); }
 };

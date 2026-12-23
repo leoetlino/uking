@@ -15,15 +15,15 @@ public:
     void collisionAddedCallback(const hkpCollisionEvent& event) override;
     void collisionRemovedCallback(const hkpCollisionEvent& event) override;
 
-    static bool isObjectOrGroundOrNPCOrTree(const RigidBody& body);
-    static bool isObjectOrGroundOrNPCOrTree(const hkpCdBody& cd_body);
+    static bool isObjectOrGroundObjectOrNPCOrTree(const RigidBody& body);
+    static bool isObjectOrGroundObjectOrNPCOrTree(const hkpCdBody& cd_body);
 
 protected:
     EntityWorldContactListener(ContactMgr* mgr, sead::Heap* heap);
 
-    bool contactPointCallbackImpl(u32 enabled_layers_a, u32 enabled_layers_b, RigidBody* body_a,
-                                  RigidBody* body_b, ContactLayer layer_a, ContactLayer layer_b,
-                                  const hkpContactPointEvent& event) override;
+    bool filterContactPoint(u32 enabled_layers_a, u32 enabled_layers_b, RigidBody* body_a,
+                            RigidBody* body_b, ContactLayer layer_a, ContactLayer layer_b,
+                            const hkpContactPointEvent& event) override;
 
     void m11(const hkpContactPointEvent& event, const RigidBodyCollisionMasks& masks_a,
              const RigidBodyCollisionMasks& masks_b, RigidBody* body_a, RigidBody* body_b) override;

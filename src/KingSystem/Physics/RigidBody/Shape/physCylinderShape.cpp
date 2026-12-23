@@ -103,7 +103,7 @@ const hkpShape* CylinderShape::updateHavokShape() {
     return nullptr;
 }
 
-void CylinderShape::setScale(float scale) {
+void CylinderShape::scaleBy(float scale) {
     setRadius(mRadius * scale);
 
     sead::Vector3f va, vb;
@@ -111,8 +111,8 @@ void CylinderShape::setScale(float scale) {
     setVertices(va * scale, vb * scale);
 }
 
-void CylinderShape::transformVertices(sead::Vector3f* va, sead::Vector3f* vb,
-                                      const hkTransformf& transform) {
+void CylinderShape::getTransformedVertices(sead::Vector3f* va, sead::Vector3f* vb,
+                                           const hkTransformf& transform) {
     hkVector4f vertex;
 
     vertex.setTransformedPos(transform, toHkVec4(mVertexA));

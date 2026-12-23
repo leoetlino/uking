@@ -127,7 +127,7 @@ bool EntityWorldContactListener::m15(RigidBody* body_a, RigidBody* body_b) {
     return false;
 }
 
-bool EntityWorldContactListener::isObjectOrGroundOrNPCOrTree(const RigidBody& body) {
+bool EntityWorldContactListener::isObjectOrGroundObjectOrNPCOrTree(const RigidBody& body) {
     switch (body.getContactLayer().value()) {
     case ContactLayer::EntityObject:
     case ContactLayer::EntityGroundObject:
@@ -142,12 +142,12 @@ bool EntityWorldContactListener::isObjectOrGroundOrNPCOrTree(const RigidBody& bo
     return false;
 }
 
-bool EntityWorldContactListener::isObjectOrGroundOrNPCOrTree(const hkpCdBody& cd_body) {
+bool EntityWorldContactListener::isObjectOrGroundObjectOrNPCOrTree(const hkpCdBody& cd_body) {
     auto* body = getRigidBody(*cd_body.getRootCollidable());
     if (!body)
         return false;
 
-    return isObjectOrGroundOrNPCOrTree(*body);
+    return isObjectOrGroundObjectOrNPCOrTree(*body);
 }
 
 // TODO: rename
@@ -187,11 +187,10 @@ static bool unkLayerCheck(const RigidBody* body_a, const RigidBody* body_b, Cont
     return false;
 }
 
-bool EntityWorldContactListener::contactPointCallbackImpl(u32 enabled_layers_a,
-                                                          u32 enabled_layers_b, RigidBody* body_a,
-                                                          RigidBody* body_b, ContactLayer layer_a,
-                                                          ContactLayer layer_b,
-                                                          const hkpContactPointEvent& event) {
+bool EntityWorldContactListener::filterContactPoint(u32 enabled_layers_a, u32 enabled_layers_b,
+                                                    RigidBody* body_a, RigidBody* body_b,
+                                                    ContactLayer layer_a, ContactLayer layer_b,
+                                                    const hkpContactPointEvent& event) {
     if (shouldDisableEntityContact(enabled_layers_a, enabled_layers_b, layer_a, layer_b) ||
         (_91 && unkLayerCheck(body_a, body_b, layer_a, layer_b))) {
         disableContact(event);

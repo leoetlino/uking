@@ -22,7 +22,7 @@ struct EdgeRigidBodySetParam : agl::utl::ParameterList {
     EdgeRigidBodySetParam(const EdgeRigidBodySetParam&) = delete;
     auto operator=(const EdgeRigidBodySetParam&) = delete;
 
-    void parse(int num, sead::Heap* heap);
+    void init(int num, sead::Heap* heap);
 
     sead::Buffer<EdgeRigidBodyParam> edge_rigid_bodies;
 };

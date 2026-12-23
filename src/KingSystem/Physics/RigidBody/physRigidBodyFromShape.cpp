@@ -216,7 +216,7 @@ float RigidBodyFromShape::updateScale_(float scale, float old_scale) {
     // Relative scale.
     const float ratio = scale / old_scale;
 
-    getShape_()->setScale(ratio);
+    getShape_()->scaleBy(ratio);
     updateShape();
 
     setCenterOfMassInLocal(getCenterOfMassInLocal() * ratio);

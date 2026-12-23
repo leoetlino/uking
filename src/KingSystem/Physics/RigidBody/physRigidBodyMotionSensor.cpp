@@ -248,13 +248,13 @@ void RigidBodyMotionSensor::setLinkedRigidBody(RigidBody* body) {
 
     if (mLinkedRigidBody) {
         // If we already have a linked rigid body, unlink it first.
-        mLinkedRigidBody->getEntityMotionAccessorForSensor()->deregisterAccessor(this);
+        mLinkedRigidBody->getEntityMotionAccessorInternal()->deregisterAccessor(this);
         mLinkedRigidBody = nullptr;
     }
 
     if (body) {
         if (body->isEntity() && mFlags.isOff(Flag::HasLinkedRigidBodyWithoutFlag10)) {
-            RigidBodyMotionEntity* accessor = body->getEntityMotionAccessorForSensor();
+            RigidBodyMotionEntity* accessor = body->getEntityMotionAccessorInternal();
             if (accessor && accessor->registerAccessor(this)) {
                 mLinkedRigidBody = body;
                 if (mBody->hasFlag(RigidBody::Flag::_10))
@@ -275,7 +275,7 @@ void RigidBodyMotionSensor::resetLinkedRigidBody() {
 
     auto lock = mBody->makeScopedLock();
     if (mLinkedRigidBody) {
-        mLinkedRigidBody->getEntityMotionAccessorForSensor()->deregisterAccessor(this);
+        mLinkedRigidBody->getEntityMotionAccessorInternal()->deregisterAccessor(this);
         mLinkedRigidBody = nullptr;
         mFlags.reset(Flag::HasLinkedRigidBodyWithoutFlag10);
     }
@@ -292,7 +292,7 @@ bool RigidBodyMotionSensor::isFlag40000Set() const {
 void RigidBodyMotionSensor::copyMotionFromLinkedRigidBody() {
     auto lock = mBody->makeScopedLock();
 
-    auto* accessor = mLinkedRigidBody->getEntityMotionAccessorForSensor();
+    auto* accessor = mLinkedRigidBody->getEntityMotionAccessorInternal();
     auto* linked_hk_body = mLinkedRigidBody->getHkBody();
     auto* this_hk_body = mBody->getHkBody();
 

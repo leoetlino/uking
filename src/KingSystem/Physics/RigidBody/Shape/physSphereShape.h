@@ -51,11 +51,11 @@ public:
     hkpShape* getHavokShape() override;
     const hkpShape* getHavokShape() const override;
     const hkpShape* updateHavokShape() override;
-    void setScale(float scale) override;
+    void scaleBy(float scale) override;
 
     /// Get the transform's translation or mTranslate transformed by the matrix
     /// (if we have a non-zero translation vector).
-    void getTranslate(sead::Vector3f* out, const hkTransformf& transform) const;
+    void getTransformedTranslate(sead::Vector3f* out, const hkTransformf& transform) const;
 
     float mRadius;
     hkpSphereShape* mHavokShape{};

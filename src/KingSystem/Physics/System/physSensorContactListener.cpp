@@ -57,7 +57,7 @@ bool SensorContactListener::manifoldContactPointCallback(const hkpContactPointEv
     const auto layer_a = body_a->getContactLayer();
     const auto layer_b = body_b->getContactLayer();
 
-    return contactPointCallbackImpl(0, 0, body_a, body_b, layer_a, layer_b, event);
+    return filterContactPoint(0, 0, body_a, body_b, layer_a, layer_b, event);
 }
 
 bool SensorContactListener::regularContactPointCallback(
@@ -79,7 +79,7 @@ bool SensorContactListener::regularContactPointCallback(
     const auto rlayer_b = layer_b - int(mLayerBase);
     const auto& entries = mTrackedContactPointLayers[rlayer_a][rlayer_b];
 
-    const bool result = contactPointCallbackImpl(0, 0, body_a, body_b, layer_a, layer_b, event);
+    const bool result = filterContactPoint(0, 0, body_a, body_b, layer_a, layer_b, event);
 
     if (body_a->getEnabledLayers().isOnBit(rlayer_b) &&
         body_b->getEnabledLayers().isOnBit(rlayer_a)) {

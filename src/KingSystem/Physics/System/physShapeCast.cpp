@@ -159,7 +159,7 @@ bool ShapeCast::registerContactPoint(const hkpRootCdPoint& point, RigidBody* bod
     auto* hit_body = getRigidBody(*hit_entity);
 
     if (System::instance()->getEntityContactListenerField91() && hit_body->isEntity() &&
-        EntityWorldContactListener::isObjectOrGroundOrNPCOrTree(*hit_body)) {
+        EntityWorldContactListener::isObjectOrGroundObjectOrNPCOrTree(*hit_body)) {
         return false;
     }
 
@@ -219,7 +219,7 @@ void FilteredClosestCdPointCollector::addCdPoint(const hkpCdPoint& point) {
     auto* hit_body = getRigidBody(*hit_entity);
 
     if (System::instance()->getEntityContactListenerField91() && hit_body->isEntity() &&
-        EntityWorldContactListener::isObjectOrGroundOrNPCOrTree(*hit_body)) {
+        EntityWorldContactListener::isObjectOrGroundObjectOrNPCOrTree(*hit_body)) {
         return;
     }
 

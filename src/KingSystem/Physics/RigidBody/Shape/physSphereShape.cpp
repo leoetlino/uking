@@ -125,7 +125,7 @@ bool SphereShape::setRadius(float radius) {
     return true;
 }
 
-void SphereShape::setScale(float scale) {
+void SphereShape::scaleBy(float scale) {
     setRadius(mRadius * scale);
     setTranslate(mTranslate * scale);
 }
@@ -146,7 +146,8 @@ bool SphereShape::setTranslate(const sead::Vector3f& translate) {
     return true;
 }
 
-void SphereShape::getTranslate(sead::Vector3f* out, const hkTransformf& transform) const {
+void SphereShape::getTransformedTranslate(sead::Vector3f* out,
+                                          const hkTransformf& transform) const {
     hkVector4f translate;
     if (mFlags.isOn(Flag::HasTransform)) {
         hkVector4f transformed;

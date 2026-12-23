@@ -21,7 +21,7 @@ public:
 
     float getRadius() const;
     void getVertices(sead::Vector3f* va, sead::Vector3f* vb) const;
-    void transformVertices(sead::Vector3f* va, sead::Vector3f* vb);
+    void getTransformedVertices(sead::Vector3f* va, sead::Vector3f* vb);
 
     void setMaterialMask(const MaterialMask& mask);
     const MaterialMask& getMaterialMask() const;

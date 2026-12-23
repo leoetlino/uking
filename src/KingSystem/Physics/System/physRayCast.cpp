@@ -236,7 +236,7 @@ bool RayCast::postCast(const hkpWorldRayCastOutput& output) {
     mHasHit = output.hasHit();
     if (mHasHit) {
         updateHitInformation(output);
-        updateStaticCompoundObjectInfo(output);
+        updateHitMaterialAndMapObject(output);
     }
     _98 = false;
     _70 = 1;
@@ -376,7 +376,7 @@ void RayCast::phantomRayCastImpl(hkpWorldRayCastOutput* output, CollisionPhantom
     }
 }
 
-void RayCast::updateStaticCompoundObjectInfo(const hkpWorldRayCastOutput& output) {
+void RayCast::updateHitMaterialAndMapObject(const hkpWorldRayCastOutput& output) {
     hkpShapeKeyPath path{output};
     auto iterator = path.getIterator();
 
@@ -502,7 +502,7 @@ void RayHitCollector::addRayHit(const hkpCdBody& cdBody,
 
     if (System::instance()->getEntityContactListenerField91() &&
         mLayerType == ContactLayerType::Entity &&
-        EntityWorldContactListener::isObjectOrGroundOrNPCOrTree(cdBody)) {
+        EntityWorldContactListener::isObjectOrGroundObjectOrNPCOrTree(cdBody)) {
         // XXX: Similar checks show up in various other collectors. Can this be refactored?
         return;
     }
@@ -532,7 +532,7 @@ void NormalCheckingRayHitCollector::addRayHit(const hkpCdBody& cdBody,
 
     if (System::instance()->getEntityContactListenerField91() &&
         mLayerType == ContactLayerType::Entity &&
-        EntityWorldContactListener::isObjectOrGroundOrNPCOrTree(cdBody)) {
+        EntityWorldContactListener::isObjectOrGroundObjectOrNPCOrTree(cdBody)) {
         return;
     }
 

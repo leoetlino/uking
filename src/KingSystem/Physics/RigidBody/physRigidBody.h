@@ -181,7 +181,7 @@ public:
     RigidBodyMotionEntity* getEntityMotionAccessor() const;
     /// Get the motion accessor if it is a RigidBodyMotionEntity. Returns nullptr otherwise.
     /// For internal use by the physics system.
-    RigidBodyMotionEntity* getEntityMotionAccessorForSensor() const;
+    RigidBodyMotionEntity* getEntityMotionAccessorInternal() const;
 
     /// Get the motion accessor if it is a RigidBodyMotionSensor. Returns nullptr otherwise.
     RigidBodyMotionSensor* getSensorMotionAccessor() const;
@@ -214,7 +214,7 @@ public:
                 PreserveMaxImpulse preserve_max_impulse);
     void setFixedAndPreserveImpulse(Fixed fixed, MarkLinearVelAsDirty mark_linear_vel_as_dirty);
     void setFixed(Fixed fixed, PreserveVelocities preserve_velocities);
-    void resetFrozenState();
+    void resetFrozenVelocities();
 
     // 0x0000007100f8ee50 - FIXME: figure out what type is
     void requestSuspendGravity(u8 type);
@@ -472,16 +472,16 @@ public:
     void setColImpulseScale(float scale);
     float getColImpulseScale() const;
 
-    void clearEntityMotionFlag4(bool clear);
+    void clearEntityMotionFlag4(bool off);
     bool isEntityMotionFlag4Off() const;
 
     void setEntityMotionFlag8(bool set);
     bool isEntityMotionFlag8On() const;
 
-    void clearEntityMotionFlag10(bool clear);
+    void clearEntityMotionFlag10(bool off);
     bool isEntityMotionFlag10Off() const;
 
-    void clearEntityMotionFlag20(bool clear);
+    void clearEntityMotionFlag20(bool off);
     bool isEntityMotionFlag20Off() const;
 
     void setEntityMotionFlag80(bool set);

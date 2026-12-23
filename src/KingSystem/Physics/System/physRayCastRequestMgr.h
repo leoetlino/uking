@@ -23,7 +23,7 @@ public:
     RayCastForRequest* allocRequest(SystemGroupHandler* group_handler, GroundHit ground_hit);
     bool submitRequest(RayCastForRequest& ray_cast, ContactLayerType layer_type);
     bool isRequestQueued(const RayCastForRequest& ray_cast) const;
-    bool isRequestFinished(const RayCastForRequest& ray_cast) const;
+    bool isRequestReleased(const RayCastForRequest& ray_cast) const;
 
     void scheduleRequestProcessing();
 

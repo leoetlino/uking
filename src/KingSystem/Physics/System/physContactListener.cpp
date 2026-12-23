@@ -83,8 +83,8 @@ void ContactListener::contactPointCallback(const hkpContactPointEvent& event) {
 
         static_cast<void>(System::instance()->getGroupFilter(mLayerType));
 
-        contactPointCallbackImpl(enabled_layers_a, enabled_layers_b, body_a, body_b, layer_a,
-                                 layer_b, event);
+        filterContactPoint(enabled_layers_a, enabled_layers_b, body_a, body_b, layer_a, layer_b,
+                           event);
 
     } else if (event.m_type == hkpContactPointEvent::TYPE_MANIFOLD) {
         manifoldContactPointCallback(event, body_a, body_b);
@@ -109,8 +109,8 @@ bool ContactListener::manifoldContactPointCallback(const hkpContactPointEvent& e
     const auto layer_a = filter->getCollisionFilterInfoLayer(masks_a.collision_filter_info);
     const auto layer_b = filter->getCollisionFilterInfoLayer(masks_b.collision_filter_info);
 
-    if (!contactPointCallbackImpl(masks_a.enabled_layers, masks_b.enabled_layers, body_a, body_b,
-                                  layer_a, layer_b, event)) {
+    if (!filterContactPoint(masks_a.enabled_layers, masks_b.enabled_layers, body_a, body_b, layer_a,
+                            layer_b, event)) {
         return false;
     }
 
@@ -178,8 +178,8 @@ bool ContactListener::regularContactPointCallback(const hkpContactPointEvent& ev
     const auto i = layer_a - int(mLayerBase);
     const auto j = layer_b - int(mLayerBase);
 
-    const bool result = contactPointCallbackImpl(masks_a.enabled_layers, masks_b.enabled_layers,
-                                                 body_a, body_b, layer_a, layer_b, event);
+    const bool result = filterContactPoint(masks_a.enabled_layers, masks_b.enabled_layers, body_a,
+                                           body_b, layer_a, layer_b, event);
     if (result)
         m11(event, masks_a, masks_b, body_a, body_b);
 
@@ -483,10 +483,9 @@ void ContactListener::unregisterCollisionWithBody(RigidBody* body) {
     }
 }
 
-bool ContactListener::contactPointCallbackImpl(u32 enabled_layers_a, u32 enabled_layers_b,
-                                               RigidBody* body_a, RigidBody* body_b,
-                                               ContactLayer layer_a, ContactLayer layer_b,
-                                               const hkpContactPointEvent& event) {
+bool ContactListener::filterContactPoint(u32 enabled_layers_a, u32 enabled_layers_b,
+                                         RigidBody* body_a, RigidBody* body_b, ContactLayer layer_a,
+                                         ContactLayer layer_b, const hkpContactPointEvent& event) {
     disableContact(event);
     return false;
 }

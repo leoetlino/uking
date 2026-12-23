@@ -24,8 +24,7 @@ u32 TeraMeshRigidBody::getCollisionMasks(RigidBody::CollisionMasks* masks, const
     const auto* collidable = getHkBody()->getCollidable();
     masks->enabled_layers = ~mContactMask;
     if (unk != nullptr) {
-        getCollisionFilterInfoFromCollidable(masks, &masks->collision_filter_info, *collidable,
-                                             unk);
+        getCollisionMasksFromCollidable(masks, &masks->collision_filter_info, *collidable, unk);
         return 0;
     }
     masks->material_mask = collidable->getShape()->getUserData();

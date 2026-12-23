@@ -38,10 +38,10 @@ void CapsuleRigidBody::getVertices(sead::Vector3f* va, sead::Vector3f* vb) const
     mShape->getVertices(va, vb);
 }
 
-void CapsuleRigidBody::transformVertices(sead::Vector3f* va, sead::Vector3f* vb) {
+void CapsuleRigidBody::getTransformedVertices(sead::Vector3f* va, sead::Vector3f* vb) {
     lock();
     const hkTransform& transform = getHkBody()->getMotion()->getTransform();
-    mShape->transformVertices(va, vb, transform);
+    mShape->getTransformedVertices(va, vb, transform);
     unlock();
 }
 
