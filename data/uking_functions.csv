@@ -75787,7 +75787,7 @@ Address,Quality,Size,Name
 0x0000007100da06a0,U,000348,ksys::eft::updatePlayerWaterSurfaceXLinkProperties
 0x0000007100da07fc,U,000164,ksys::eft::searchAndEmitELink
 0x0000007100da08a0,U,000180,ksys::eft::searchAndEmitELinkOnLinkedActor
-0x0000007100da0954,U,000132,ksys::eft::searchAndEmitELinkOnHolder
+0x0000007100da0954,U,000132,ksys::eft::searchAndEmitELink_0
 0x0000007100da09d8,U,000296,ksys::eft::getTerrainAndGrassHeightAt
 0x0000007100da0b00,U,000452,ksys::eft::emitItemKirakira
 0x0000007100da0cc4,U,000080,
@@ -81629,7 +81629,7 @@ Address,Quality,Size,Name
 0x0000007100f06864,U,000080,ksys::gfx::ForestRenderer::markTreeCut
 0x0000007100f068b4,U,000080,ksys::gfx::ForestRenderer::isTreeStreamingPending
 0x0000007100f06904,U,000152,ksys::gfx::ForestRenderer::flushDrawArrayUBOs
-0x0000007100f0699c,U,000428,ksys::gfx::ForestRenderer::setTreeDrawDistanceRate
+0x0000007100f0699c,U,000428,ksys::gfx::ForestRenderer::setLodRatio
 0x0000007100f06b48,U,000196,ksys::gfx::ForestRenderer::allocTreeCountBuffers
 0x0000007100f06c0c,U,000164,ksys::gfx::ForestRenderer::countTreeInstance
 0x0000007100f06cb0,U,000376,ksys::gfx::ForestCellGroup::countTreeInstance
@@ -81716,8 +81716,8 @@ Address,Quality,Size,Name
 0x0000007100f10bec,U,000004,nullsub_4094
 0x0000007100f10bf0,U,007224,ksys::gfx::LocationalLightMgr::drawLights
 0x0000007100f12828,U,002104,ksys::gfx::LocationalLightMgr::drawDebugShapes
-0x0000007100f13060,U,000352,ksys::gfx::LocationalLightMgr::bindModelScene
-0x0000007100f131c0,U,000396,ksys::gfx::LocationalLightMgr::unbindModelScene
+0x0000007100f13060,U,000352,ksys::gfx::LocationalLightMgr::bindModel
+0x0000007100f131c0,U,000396,ksys::gfx::LocationalLightMgr::unbindModel
 0x0000007100f1334c,U,000028,ksys::gfx::LocationalLightMgr::raiseRequestFlagMaybe
 0x0000007100f13368,U,000184,ksys::gfx::LocationalLightMgr::releaseModelList
 0x0000007100f13420,U,000200,ksys::gfx::LocationalLightMgr::detachObjRigsUsingModel
@@ -81735,8 +81735,8 @@ Address,Quality,Size,Name
 0x0000007100f142b0,U,000308,ksys::gfx::LocationalLightMgr::acquireDepthCubeByPos
 0x0000007100f143e4,U,000024,ksys::gfx::LocationalLightMgr::getCutoffIntensityMaybe
 0x0000007100f143fc,U,000012,ksys::gfx::LocationalLightMgr::getScreenSizeThresholdMaybe
-0x0000007100f14408,U,000396,ksys::gfx::LocationalLightMgr::bindDebugShapeShader
-0x0000007100f14594,U,000396,ksys::gfx::LocationalLightMgr::bindDebugShapeShader_0
+0x0000007100f14408,U,000396,ksys::gfx::LocationalLightMgr::bindDebugDepthCubeShader
+0x0000007100f14594,U,000396,ksys::gfx::LocationalLightMgr::bindDebugDepthCubeShader_0
 0x0000007100f14720,U,001348,ksys::gfx::SphereLightLut::computeTexels
 0x0000007100f14c64,U,000004,nullsub_4095
 0x0000007100f14c68,U,000060,
@@ -82015,7 +82015,7 @@ Address,Quality,Size,Name
 0x0000007100f2a270,U,000660,ksys::gfx::createGsysSystemTask
 0x0000007100f2a504,U,000440,ksys::gfx::SystemTask_factory
 0x0000007100f2a6bc,U,000076,ksys::gfx::getScreenSize1920x1080
-0x0000007100f2a708,U,000076,ksys::gfx::getDefaultScreenResolution
+0x0000007100f2a708,U,000076,ksys::gfx::getScreenSize1280x720
 0x0000007100f2a754,U,001332,ksys::gfx::System::ctor
 0x0000007100f2ac88,U,000204,
 0x0000007100f2ad54,U,000540,
@@ -82043,7 +82043,7 @@ Address,Quality,Size,Name
 0x0000007100f2de64,U,000028,
 0x0000007100f2de80,U,000132,
 0x0000007100f2df04,U,000124,
-0x0000007100f2df80,U,000064,ksys::gfx::drawTextureWithShaderCb
+0x0000007100f2df80,U,000064,ksys::gfx::composeHdrCb
 0x0000007100f2dfc0,U,000024,
 0x0000007100f2dfd8,U,000004,nullsub_4130
 0x0000007100f2dfdc,U,000004,nullsub_4131
@@ -82124,7 +82124,7 @@ Address,Quality,Size,Name
 0x0000007100f35f50,U,000024,ksys::gfx::System::setLayerVisible
 0x0000007100f35f68,U,000060,ksys::gfx::System::setItemFilterFlag
 0x0000007100f35fa4,U,000064,ksys::gfx::System::setReducedRenderResolutionFlags
-0x0000007100f35fe4,U,000580,ksys::gfx::System::drawTextureWithShader
+0x0000007100f35fe4,U,000580,ksys::gfx::System::composeHdr
 0x0000007100f36228,U,000188,ksys::gfx::System::updateDemoCutGraphicsOverride
 0x0000007100f362e4,U,000108,ksys::gfx::System::resetDemoCutGraphicsOverride
 0x0000007100f36350,U,000004,gsys::IResourceEditorCallback::unloadAttachFile
@@ -87885,7 +87885,7 @@ Address,Quality,Size,Name
 0x0000007101061704,U,000172,ksys::tera::GrassMowMap::destroyTextures
 0x00000071010617b0,U,000448,ksys::tera::GrassMowWideMap::init
 0x0000007101061970,U,000496,ksys::tera::GrassMowWideMap::updateOrigin
-0x0000007101061b60,U,000276,ksys::tera::GrassMowWideMap::setUniformIndex
+0x0000007101061b60,U,000276,ksys::tera::GrassMowWideMap::setUniformBufferIndex
 0x0000007101061c74,U,000476,ksys::tera::GrassMowWideMap::updateUniformBlocks
 0x0000007101061e50,U,001612,ksys::tera::GrassMowWideMap::draw
 0x000000710106249c,U,004736,ksys::tera::GrassMowWideMap::drawDebug
@@ -87899,7 +87899,7 @@ Address,Quality,Size,Name
 0x00000071010643b4,U,000428,ksys::tera::GrassInteractMap::initVertexBuffer
 0x0000007101064560,U,000020,
 0x0000007101064574,U,000368,ksys::tera::GrassInteractMap::finalize
-0x00000071010646e4,U,000200,ksys::tera::GrassLieMap::destroyTextures
+0x00000071010646e4,U,000200,ksys::tera::GrassLieMap::finalize
 0x00000071010647ac,U,000660,ksys::tera::GrassInteractMap::requestLieForCollidingBodies
 0x0000007101064a40,U,001732,ksys::tera::GrassInteractMap::requestLieForBox
 0x0000007101065104,U,001752,ksys::tera::GrassInteractMap::applyChemicalElement
@@ -87907,8 +87907,8 @@ Address,Quality,Size,Name
 0x00000071010658e8,U,000940,ksys::tera::GrassInteractMap::calcView
 0x0000007101065c94,U,000312,ksys::tera::GrassMowList::moveRequestsToDrawOrFreeList
 0x0000007101065dcc,U,000328,ksys::tera::GrassLieMap::swapRequestListsAndUpdateOrigin
-0x0000007101065f14,U,000744,ksys::tera::GrassInteractMap::setUniformIndex
-0x00000071010661fc,U,000264,ksys::tera::GrassLieMap::setUniformIndex
+0x0000007101065f14,U,000744,ksys::tera::GrassInteractMap::setUniformBufferIndex
+0x00000071010661fc,U,000264,ksys::tera::GrassLieMap::setUniformBufferIndex
 0x0000007101066304,U,001752,ksys::tera::GrassInteractMap::updateUniformBlocks
 0x00000071010669dc,U,001080,ksys::tera::GrassLieMap::updateUniformBlocks
 0x0000007101066e14,U,003264,ksys::tera::GrassInteractMap::draw
@@ -87956,7 +87956,7 @@ Address,Quality,Size,Name
 0x0000007101072258,U,000368,ksys::tera::GrassNearCellGridSortedList::heapSortByDistanceKey
 0x00000071010723c8,U,001340,ksys::tera::GrassNearCellGrid::getCellVegeDensity
 0x0000007101072904,U,001680,ksys::tera::getStatsSubCellMask3x3
-0x0000007101072f94,U,000208,ksys::tera::GrassNearCellGrid::setUniformIndex
+0x0000007101072f94,U,000208,ksys::tera::GrassNearCellGrid::setUniformBufferIndex
 0x0000007101073064,U,002664,ksys::tera::GrassNearCellGrid::updateUniformBlocks
 0x0000007101073acc,U,004724,ksys::tera::GrassNearCellGrid::drawDebug
 0x0000007101074d40,U,000760,ksys::tera::GrassNearCellGrid::getFlowerTypeAtPos
@@ -87964,7 +87964,7 @@ Address,Quality,Size,Name
 0x00000071010751c0,U,001480,ksys::tera::GrassNearCellGrid::updateGrassCutMaskInRadius
 0x0000007101075788,U,000932,ksys::tera::GrassNearCellGrid::requestCreateGrassCutAreaItem
 0x0000007101075b2c,U,000996,ksys::tera::GrassNearCellGrid::tryCheckCutGrassInRadius
-0x0000007101075f10,U,000468,ksys::tera::GrassNearCellGrid::getGrassSubCellMaskBitAtPos
+0x0000007101075f10,U,000468,ksys::tera::GrassNearCellGrid::getTerrainHiddenFlagAtPos
 0x00000071010760e4,U,000372,ksys::tera::GrassNearCellGrid::getWitheredGrassFlagAtPos
 0x0000007101076258,U,000560,ksys::tera::GrassNearCellGrid::clearGrassCellFlag8InRadius
 0x0000007101076488,U,000560,ksys::tera::GrassNearCellGrid::clearGrassCellFlag10InRadius
@@ -87993,7 +87993,7 @@ Address,Quality,Size,Name
 0x0000007101078358,U,000392,ksys::tera::GrassSummaryLayers::init
 0x00000071010784e0,U,000404,ksys::tera::GrassSummaryLayers::updateForArea
 0x0000007101078674,U,000040,ksys::tera::GrassSummaryLayers::markDirty
-0x000000710107869c,U,000088,ksys::tera::GrassSummaryLayers::setUniformIndex
+0x000000710107869c,U,000088,ksys::tera::GrassSummaryLayers::setUniformBufferIndex
 0x00000071010786f4,U,000072,ksys::tera::GrassSummaryLayers::updateUniformBlocks
 0x000000710107873c,U,000248,ksys::tera::GrassSummaryLayers::draw
 0x0000007101078834,U,000004,nullsub_4440
@@ -88093,7 +88093,7 @@ Address,Quality,Size,Name
 0x0000007101080a6c,U,001852,ksys::tera::Core::Tree::updateViewCulling
 0x00000071010811a8,U,000780,_ZN3agl4cull18ViewFrustumCullingaSERKS1_
 0x00000071010814b4,U,000540,ksys::tera::classifySphereAgainstFrustumPlanes
-0x00000071010816d0,U,000244,ksys::tera::Core::Tree::swapUniformBuffers
+0x00000071010816d0,U,000244,ksys::tera::Core::Tree::swapBuffers
 0x00000071010817c4,U,000528,ksys::tera::Core::Tree::updateDrawUniforms
 0x00000071010819d4,U,000004,ksys::tera::Core::Tree::drawViewTextures
 0x00000071010819d8,U,001544,ksys::tera::Core::Tree::drawTrees
@@ -90284,7 +90284,7 @@ Address,Quality,Size,Name
 0x0000007101100f08,U,001648,ksys::tera::ApertureMapsCollector::calc
 0x0000007101101578,U,000380,ksys::tera::ApertureMapsCollector::releaseMapNodeImageRefsByMask
 0x00000071011016f4,U,000016,
-0x0000007101101704,U,000528,ksys::tera::ApertureMapsCollector::updateLevelUniforms
+0x0000007101101704,U,000528,ksys::tera::ApertureMapsCollector::updateUniforms
 0x0000007101101914,U,000080,ksys::tera::ApertureMapsCollector::overrideLodLevels
 0x0000007101101964,U,000172,ksys::tera::ApertureMapsCollector::resetLodLevels
 0x0000007101101a10,U,000108,ksys::tera::ApertureMapsCollector::setNormalDegeneracyLodShapes
@@ -90293,7 +90293,7 @@ Address,Quality,Size,Name
 0x0000007101101adc,U,000800,
 0x0000007101101dfc,U,000708,ksys::tera::ApertureMapsCollector::releaseMapNodeImageRefs
 0x00000071011020c0,U,000292,ksys::tera::ApertureMapsCollector::isReadyUpToLevel
-0x00000071011021e4,U,000360,ksys::tera::ApertureMapsCollector::reloadArea
+0x00000071011021e4,U,000360,ksys::tera::ApertureMapsCollector::recenterArea
 0x000000710110234c,U,000016,
 0x000000710110235c,U,000524,ksys::tera::ApertureMapsCollector::collectTileNodes
 0x0000007101102568,U,000576,ksys::tera::ApertureMapsCollector::beginMipLevelDrawPass
@@ -90399,11 +90399,11 @@ Address,Quality,Size,Name
 0x000000710110ac74,U,000388,ksys::tera::ApertureMapSliceSampler::calcGridCellAndFraction
 0x000000710110adf8,U,000752,ksys::tera::calcWaterHeightAndNormalAtImpl
 0x000000710110b0e8,U,000676,ksys::tera::calcWaterFlowAtImpl
-0x000000710110b38c,U,000280,ksys::tera::calcWaterAttributeAtImpl
+0x000000710110b38c,U,000280,ksys::tera::calcWaterMaterialAtImpl
 0x000000710110b4a4,U,000136,ksys::tera::getWaterHeightAt
 0x000000710110b52c,U,000144,ksys::tera::getWaterHeightAndNormalAt
 0x000000710110b5bc,U,000120,ksys::tera::getWaterFlowAt
-0x000000710110b634,U,000112,ksys::tera::getWaterAttributeAt
+0x000000710110b634,U,000112,ksys::tera::getWaterMaterialAt
 0x000000710110b6a4,U,000256,ksys::tera::getWaterMaterialAttributesAt
 0x000000710110b7a4,U,000112,ksys::tera::getWaterMaterialAttributes
 0x000000710110b814,U,000600,ksys::tera::CpuTextureSampler::sampleMaterial
@@ -90545,13 +90545,13 @@ Address,Quality,Size,Name
 0x0000007101115338,U,000588,ksys::tera::Scene::markVisibleNodesRecursive
 0x0000007101115584,U,000240,ksys::tera::Scene::calcAreaForView
 0x0000007101115674,U,000312,ksys::tera::Scene::markNodePathAtAreaCenter
-0x00000071011157ac,U,001024,ksys::tera::Scene::collectVisibleNodeDrawData
+0x00000071011157ac,U,001024,ksys::tera::Scene::collectModelInstances
 0x0000007101115bac,U,003072,ksys::tera::Scene::processImageRequestQueue
 0x00000071011167ac,U,001040,ksys::tera::Scene::updateAreaUniformBlock
 0x0000007101116bbc,U,000392,ksys::tera::Scene::calcTerrainMaterialTexelParams
 0x0000007101116d44,U,000304,ksys::tera::Scene::swapUniformAndPatchBuffers
 0x0000007101116e74,U,000468,ksys::tera::Scene::updateAreaDrawUniforms
-0x0000007101117048,U,000172,ksys::tera::Scene::reloadArea
+0x0000007101117048,U,000172,ksys::tera::Scene::recenterArea
 0x00000071011170f4,U,000072,ksys::tera::Scene::isAreaReadyUpToLevel
 0x000000710111713c,U,000040,ksys::tera::Scene::x_1
 0x0000007101117164,U,000040,ksys::tera::Scene::collectApertureMapTileNodes
@@ -90561,7 +90561,7 @@ Address,Quality,Size,Name
 0x000000710111731c,U,000328,ksys::tera::Scene::releaseNodeImageRef
 0x0000007101117464,U,000600,ksys::tera::Scene::updateNodeTreeImageRefs
 0x00000071011176bc,U,000440,ksys::tera::Scene::setNodeImageRefs
-0x0000007101117874,U,000112,ksys::tera::Scene::releaseAllNodeGroups
+0x0000007101117874,U,000112,ksys::tera::Scene::releaseMapNodeImageRefs
 0x00000071011178e4,U,000292,ksys::tera::Scene::setMaterialUVWInfo
 0x0000007101117a08,U,003336,ksys::tera::Scene::getOrCreateNodeAtPos
 0x0000007101118710,U,000444,ksys::tera::Scene::markAreasDirtyForImageKeys
@@ -90597,7 +90597,7 @@ Address,Quality,Size,Name
 0x000000710111ef8c,U,001380,
 0x000000710111f4f0,U,000020,ksys::tera::Scene::getAreaHeightApertureMap
 0x000000710111f504,U,000020,ksys::tera::Scene::getAreaWaterApertureMap
-0x000000710111f518,U,000128,ksys::tera::Scene::setLodLevelRangeForAll
+0x000000710111f518,U,000128,ksys::tera::Scene::setDrawLevelRangeForAllAreas
 0x000000710111f598,U,000128,ksys::tera::Scene::setApertureMapsFlagsForAllAreas
 0x000000710111f618,U,000044,ksys::tera::Scene::x_0
 0x000000710111f644,U,000080,ksys::tera::Scene::setCullingViewTransformForAllAreas
@@ -90678,7 +90678,7 @@ Address,Quality,Size,Name
 0x0000007101128ac0,U,000100,ksys::tera::transformRectScaleOffset
 0x0000007101128b24,U,000124,ksys::tera::transformBoxScaleOffsetLerpY
 0x0000007101128ba0,U,000248,ksys::tera::TerrainPatchRenderer::swapUniformBuffers
-0x0000007101128c98,U,000152,ksys::tera::TerrainPatchRenderer::updateLevelUniforms
+0x0000007101128c98,U,000152,ksys::tera::TerrainPatchRenderer::updateUniforms
 0x0000007101128d30,U,001616,ksys::tera::TerrainPatchRenderer::updateLevelUniformBlock
 0x0000007101129380,U,001172,ksys::tera::TerrainPatchRenderer::updateRoadSegmentUniforms
 0x0000007101129814,U,001380,ksys::tera::TerrainPatchRenderer::allocLodCuller
@@ -90693,7 +90693,7 @@ Address,Quality,Size,Name
 0x000000710112af64,U,003712,ksys::tera::TerrainPatchRenderer::drawLodLevelsWithOcclusionQuery
 0x000000710112bde4,U,000236,ksys::tera::TerrainPatchOcclusionQuerySet::setupOcclusionQueryBoxShader
 0x000000710112bed0,U,000520,ksys::tera::TerrainPatchOcclusionQuerySet::drawCellOcclusionQueryBox
-0x000000710112c0d8,U,003184,ksys::tera::TerrainPatchRenderer::drawLodLevelsDirect
+0x000000710112c0d8,U,003184,ksys::tera::TerrainPatchRenderer::drawLodLevelsWithoutOcclusionQuery
 0x000000710112cd48,U,000208,ksys::tera::TerrainPatchRenderer::drawLodLevels
 0x000000710112ce18,U,000516,ksys::tera::TerrainPatchRenderer::drawLodWithParams
 0x000000710112d01c,U,000360,ksys::tera::TerrainPatchRenderer::drawLod
@@ -90771,7 +90771,7 @@ Address,Quality,Size,Name
 0x0000007101131b14,U,000456,ksys::tera::ImageResourceMgr::finalize
 0x0000007101131cdc,U,000136,ksys::tera::ImageResourceMgr::registerOwnerSlot
 0x0000007101131d64,U,000004,ksys::tera::ImageResourceMgr::processCompletedRequests
-0x0000007101131d68,U,000276,ksys::tera::ImageResourceMgr::releaseCompletedRequests
+0x0000007101131d68,U,000276,ksys::tera::ImageResourceMgr::processCompletedRequestsImpl
 0x0000007101131e7c,U,000340,ksys::tera::ImageResourceMgr::findImageEntry
 0x0000007101131fd0,U,000228,ksys::tera::ImageResourceMgr::moveToLoadedList
 0x00000071011320b4,U,000444,ksys::tera::ImageResourceMgr::discardImage
@@ -91047,9 +91047,9 @@ Address,Quality,Size,Name
 0x000000710114c20c,U,000336,ksys::tera::calcImageMemorySizes
 0x000000710114c35c,U,000104,ksys::tera::System::setImageTypeLevelFlag
 0x000000710114c3c4,U,000644,ksys::tera::System::bindColorRenderTarget
-0x000000710114c648,U,000228,ksys::tera::System::bindAndClearCoreFrameBuffer
+0x000000710114c648,U,000228,ksys::tera::System::bindFrameBufferAndClearDepth
 0x000000710114c72c,U,000676,ksys::tera::System::bindDepthRenderTarget
-0x000000710114c9d0,U,000148,ksys::tera::System::unbindRenderTargets
+0x000000710114c9d0,U,000148,ksys::tera::System::invalidateColorTargetCaches
 0x000000710114ca64,U,000400,ksys::tera::System::getTextureSampler
 0x000000710114cbf4,U,000596,ksys::tera::System::drawTextureQuad
 0x000000710114ce48,U,000340,ksys::tera::System::drawQuadWithTexture
@@ -91139,7 +91139,7 @@ Address,Quality,Size,Name
 0x00000071011501c8,U,000008,ksys::tera::Core::Grass::clearFireGridCells
 0x00000071011501d0,U,000008,ksys::tera::Core::Grass::resetFireGridCells
 0x00000071011501d8,U,000068,ksys::tera::Core::Grass::calcInteractMapView
-0x000000710115021c,U,000216,ksys::tera::Core::Grass::setUniformIndex
+0x000000710115021c,U,000216,ksys::tera::Core::Grass::setUniformBufferIndex
 0x00000071011502f4,U,000216,ksys::tera::Core::Grass::updateUniformBlocks
 0x00000071011503cc,U,000240,ksys::tera::Core::Grass::drawViewTextures
 0x00000071011504bc,U,000760,ksys::tera::Core::Grass::drawPass
@@ -91148,12 +91148,12 @@ Address,Quality,Size,Name
 0x00000071011509ec,U,000132,ksys::tera::Core::Grass::reset
 0x0000007101150a70,U,000012,ksys::tera::Core::Grass::markDrawLayersDirty
 0x0000007101150a7c,U,000296,ksys::tera::Core::Grass::addGrassBendImpulseNearGround
-0x0000007101150ba4,U,000052,ksys::tera::Core::Grass::isPosWithinViews
+0x0000007101150ba4,U,000052,ksys::tera::Core::Grass::isPosWithinMowWideMaps_0
 0x0000007101150bd8,U,000008,ksys::tera::Core::Grass::isPosWithinMowWideMaps
 0x0000007101150be0,U,000068,ksys::tera::Core::Grass::cutGrassAndLowTreesWithEffect
 0x0000007101150c24,U,000740,ksys::tera::Core::Grass::applyInteraction
 0x0000007101150f08,U,000064,ksys::tera::Core::Grass::applyBurnInteraction
-0x0000007101150f48,U,000064,ksys::tera::Core::Grass::cutBurntGrassWithEffect
+0x0000007101150f48,U,000064,ksys::tera::Core::Grass::cutGrassAndClusters
 0x0000007101150f88,U,000068,ksys::tera::Core::Grass::cutGrass
 0x0000007101150fcc,U,000008,ksys::tera::Core::Grass::requestFastMow
 0x0000007101150fd4,U,000072,ksys::tera::Core::Grass::applyScorchInteraction
@@ -91174,10 +91174,10 @@ Address,Quality,Size,Name
 0x0000007101152000,U,000448,ksys::tera::Core::Grass::calcGrassHeightLevelAt
 0x00000071011521c0,U,000096,ksys::tera::Core::Grass::getTerrainGrassHeightLevelAt
 0x0000007101152220,U,000828,ksys::tera::Core::Grass::calcGrassHeightLevelAndColorAt
-0x000000710115255c,U,000160,ksys::tera::Core::Grass::calcCellColors
+0x000000710115255c,U,000160,ksys::tera::Core::Grass::calcGrassColor
 0x00000071011525fc,U,000188,ksys::tera::Core::Grass::getTerrainGrassColorAt
 0x00000071011526b8,U,001156,ksys::tera::Core::Grass::calcGrassColors
-0x0000007101152b3c,U,000612,ksys::tera::Core::Grass::setCullingCameraOverride
+0x0000007101152b3c,U,000612,ksys::tera::Core::Grass::setViewCameraOverride
 0x0000007101152da0,U,000032,ksys::tera::Core::Grass::getViewCameraPos
 0x0000007101152dc0,U,000080,ksys::tera::GrassMgrView::calcTanHalfFovY
 0x0000007101152e10,U,000044,ksys::tera::GrassMgrView::calcMinTanHalfFovY
@@ -91194,7 +91194,7 @@ Address,Quality,Size,Name
 0x0000007101153524,U,003672,ksys::tera::GrassBladeDrawer::draw
 0x000000710115437c,U,000352,ksys::tera::GrassBladeDrawer::printDebugStats
 0x00000071011544dc,U,000040,ksys::tera::GrassBladeDrawer::getFadeFarDistanceInv
-0x0000007101154504,U,000196,ksys::tera::GrassBladeDrawer::calcDistanceFade
+0x0000007101154504,U,000196,ksys::tera::GrassBladeDrawer::calcNearRatio
 0x00000071011545c8,U,000052,ksys::tera::GrassFarCellDrawer::ctor
 0x00000071011545fc,U,000204,ksys::tera::GrassFarCellDrawer::dtor
 0x00000071011546c8,U,000200,ksys::tera::GrassFarCellDrawer::dtorDelete
@@ -92190,7 +92190,7 @@ Address,Quality,Size,Name
 0x00000071011b3744,U,000160,ksys::eft::ELinkActorEventCallback::effectEmited
 0x00000071011b37e4,U,000136,ksys::eft::System::updateParticleUbo
 0x00000071011b386c,U,001560,ksys::eft::System::fillParticleUboParams
-0x00000071011b3e84,U,000092,ksys::eft::System::interpolateTable15
+0x00000071011b3e84,U,000092,ksys::eft::System::remapWindStrength
 0x00000071011b3ee0,U,000100,ksys::eft::System::SingletonDisposer_::dtor
 0x00000071011b3f44,U,000108,ksys::eft::System::SingletonDisposer_::dtorDelete
 0x00000071011b3fb0,U,000140,ksys::eft::System::createInstance
@@ -92214,7 +92214,7 @@ Address,Quality,Size,Name
 0x00000071011b6b48,U,001200,ksys::eft::System::calcGsysParallel
 0x00000071011b6ff8,U,001036,ksys::eft::System::updateNearestWaterType
 0x00000071011b7404,U,000040,ksys::eft::System::debugLog
-0x00000071011b742c,U,001284,ksys::eft::System::updateCameraTerrainClipDistMaybe
+0x00000071011b742c,U,001284,ksys::eft::System::updateCameraSkyOcclusionDist
 0x00000071011b7930,U,000476,ksys::eft::System::updateFieldEnvEffect
 0x00000071011b7b0c,U,000660,ksys::eft::System::calcEnvAndXLinkSystem
 0x00000071011b7da0,U,000320,ksys::eft::System::isTerrainInDoorAt
@@ -95487,7 +95487,7 @@ Address,Quality,Size,Name
 0x000000710128d550,U,000148,ksys::gfx::GrudgeRenderer::onTextureHandleReadyCb
 0x000000710128d5e4,U,000328,ksys::gfx::GrudgeRenderer::dtor
 0x000000710128d72c,U,000036,ksys::gfx::GrudgeRenderer::dtorDelete
-0x000000710128d750,U,002472,ksys::gfx::GrudgeRenderer::loadX
+0x000000710128d750,U,002472,ksys::gfx::GrudgeRenderer::init
 0x000000710128e0f8,U,000848,ksys::gfx::GrudgeRenderer::drawShapeCb
 0x000000710128e448,U,000528,ksys::gfx::GrudgeRenderer::setupShape
 0x000000710128e658,U,000428,ksys::gfx::GrudgeRenderer::enableGrudgeModelUserQueueFlag
@@ -95497,7 +95497,7 @@ Address,Quality,Size,Name
 0x000000710128f41c,U,000160,ksys::gfx::GrudgeRenderer::updateViewFrustum
 0x000000710128f4bc,U,000084,ksys::gfx::GrudgeRenderer::requestDraw
 0x000000710128f510,U,000392,ksys::gfx::GrudgeRenderer::calcModel
-0x000000710128f698,U,000256,ksys::gfx::GrudgeRenderer::updateMaterialTextures
+0x000000710128f698,U,000256,ksys::gfx::GrudgeRenderer::updateModelTextures
 0x000000710128f798,U,000240,ksys::gfx::GrudgeRenderer::draw
 0x000000710128f888,U,000004,ksys::gfx::GrudgeRenderer::drawDebug
 0x000000710128f88c,U,000280,ksys::gfx::GrudgeRenderer::isMergedGrudgeMaterial
@@ -95741,7 +95741,7 @@ Address,Quality,Size,Name
 0x000000710129f984,U,000288,ksys::gfx::PreShadingFilter::setupShaderProgram
 0x000000710129faa4,U,000352,ksys::gfx::PreShadingFilter::init
 0x000000710129fc04,U,000120,ksys::gfx::PreShadingFilter::swapUniformBuffer
-0x000000710129fc7c,U,002400,ksys::gfx::PreShadingFilter::drawInnerMask
+0x000000710129fc7c,U,002400,ksys::gfx::PreShadingFilter::drawInnerMaskBlur
 0x00000071012a05dc,U,003796,ksys::gfx::PreShadingFilter::drawShadowBufferBlur
 0x00000071012a14b0,U,002892,ksys::gfx::PreShadingFilter::drawLightPrepassBlur
 0x00000071012a1ffc,U,000228,_ZN4sead6BufferIN4ksys3gfx16PreShadingFilter9ViewEntryEE14tryAllocBufferEiPNS_4HeapEi
@@ -95761,7 +95761,7 @@ Address,Quality,Size,Name
 0x00000071012a33e0,U,000356,_ZN4ksys3gfx4Star8finalizeEv
 0x00000071012a3544,U,001384,_ZN4ksys3gfx4Star10initializeERKNS1_13InitializeArgE
 0x00000071012a3aac,U,000480,_ZN4ksys3gfx4Star12allocateUnitEPN4sead4HeapEj
-0x00000071012a3c8c,U,000736,_ZN4ksys3gfx4Star10updateUnitEff
+0x00000071012a3c8c,U,000736,_ZN4ksys3gfx4Star9initUnitsEff
 0x00000071012a3f6c,U,001172,_ZN4ksys3gfx4Star9updateUBOEjRKN4sead8Matrix44IfEERKNS2_8Matrix34IfEE
 0x00000071012a4400,U,000528,_ZNK4ksys3gfx4Star4drawEPN3agl11DrawContextEj
 0x00000071012a4610,U,000056,ksys::MovieDecoderMgr::SingletonDisposer_::dtor
@@ -96583,13 +96583,13 @@ Address,Quality,Size,Name
 0x00000071012d21c4,U,000532,ksys::tera::FlowerMeshDrawer::init
 0x00000071012d23d8,U,000028,
 0x00000071012d23f4,U,000004,nullsub_4819
-0x00000071012d23f8,U,000180,ksys::tera::FlowerMeshDrawer::setUniformIndex
+0x00000071012d23f8,U,000180,ksys::tera::FlowerMeshDrawer::setUniformBufferIndex
 0x00000071012d24ac,U,000572,ksys::tera::FlowerMeshDrawer::updateUniformBlocks
 0x00000071012d26e8,U,007652,ksys::tera::FlowerMeshDrawer::drawPass
 0x00000071012d44cc,U,000004,nullsub_4820
 0x00000071012d44d0,U,000140,_ZNK4sead15RuntimeTypeInfo6DeriveIN4ksys4tera10FlowerMeshEE9isDerivedEPKNS0_9InterfaceE
 0x00000071012d455c,U,000036,ksys::tera::FlowerMesh::dtorDelete
-0x00000071012d4580,U,000448,ksys::tera::FlowerMesh::initLodArrays
+0x00000071012d4580,U,000448,ksys::tera::FlowerMesh::init
 0x00000071012d4740,U,001156,ksys::tera::FlowerMesh::drawLod
 0x00000071012d4bc4,U,000376,ksys::tera::FlowerMesh::drawLodBuckets
 0x00000071012d4d3c,U,002704,ksys::tera::FlowerMesh::buildMesh
@@ -96940,7 +96940,7 @@ Address,Quality,Size,Name
 0x00000071012e5f9c,U,001136,ksys::tera::GrassFarCellGrid::scroll
 0x00000071012e640c,U,000476,ksys::tera::getVisibleAabbQuadrantsInGrassFrustum
 0x00000071012e65e8,U,000368,ksys::tera::GrassFarCellGridSortedList::heapSort
-0x00000071012e6758,U,000188,ksys::tera::GrassFarCellGrid::setUniformIndex
+0x00000071012e6758,U,000188,ksys::tera::GrassFarCellGrid::setUniformBufferIndex
 0x00000071012e6814,U,001652,ksys::tera::GrassFarCellGrid::updateUniformBlocks
 0x00000071012e6e88,U,000008,
 0x00000071012e6e90,U,002516,ksys::tera::GrassFarCellGrid::drawDebug
@@ -97028,7 +97028,7 @@ Address,Quality,Size,Name
 0x00000071012eace8,U,000088,ksys::tera::GridMesh::init
 0x00000071012ead40,U,000208,ksys::tera::GridMesh::writeVertices
 0x00000071012eae10,U,000780,ksys::tera::writeGridVertexCoordsU16
-0x00000071012eb11c,U,000048,ksys::tera::normalizedToU16
+0x00000071012eb11c,U,000048,ksys::tera::normalizeToU16
 0x00000071012eb14c,U,000136,ksys::tera::GridMesh::writeIndices
 0x00000071012eb1d4,U,000212,ksys::tera::GridMesh::buildMesh
 0x00000071012eb2a8,U,000204,ksys::tera::GridMesh::checkDerivedRuntimeTypeInfo
@@ -97036,7 +97036,7 @@ Address,Quality,Size,Name
 0x00000071012eb3d0,U,000008,ksys::tera::GridMesh::getCellCountX
 0x00000071012eb3d8,U,000008,ksys::tera::GridMesh::getCellCountY
 0x00000071012eb3e0,U,000016,
-0x00000071012eb3f0,U,000076,sead::Delegate2RFunc_normalizedToU16::clone
+0x00000071012eb3f0,U,000076,sead::Delegate2RFunc_normalizeToU16::clone
 0x00000071012eb43c,U,000008,
 0x00000071012eb444,U,000008,
 0x00000071012eb44c,U,000036,ksys::tera::PrimitiveMesh::ctor
@@ -97504,7 +97504,7 @@ Address,Quality,Size,Name
 0x0000007101300bf0,U,000352,ksys::tera::Core::sanitizeViewAreaMap
 0x0000007101300d50,U,000460,ksys::tera::Core::applyCenterPos
 0x0000007101300f1c,U,000240,ksys::tera::Core::setCenterPosAndReloadAreas
-0x000000710130100c,U,000092,ksys::tera::Core::releaseAllNodeGroups
+0x000000710130100c,U,000092,ksys::tera::Core::releaseMapNodeImageRefs
 0x0000007101301068,U,000108,ksys::tera::Core::invalidateAllAreas
 0x00000071013010d4,U,000044,ksys::tera::Core::setViewAreaEntry
 0x0000007101301100,U,001124,ksys::tera::Core::updateViewParams
