@@ -10,7 +10,7 @@ EnvMgr::EnvMgr() {
     mForcedBloodMoonRequested = false;
     mDeactivateForcedBloodMoon = false;
     mForcedBloodMoonReady = false;
-    mBloodMoonProhibited = false;
+    mForcedBloodMoonProhibited = false;
     mForcedBloodMoonStatus = {};
     mForcedBloodMoonTimer = {};
 
@@ -227,9 +227,9 @@ KSYS_ALWAYS_INLINE void EnvMgr::initDungeonFog() {
 EnvMgr::~EnvMgr() = default;
 
 void EnvMgr::init_(sead::Heap* heap) {
-    mBloodMoonEndState = {};
-    mBloodMoonStartState = {};
-    mBloodMoonProgress = 1.0;
+    mPrevEnvAttributeState = {};
+    mEnvAttributeState = {};
+    mEnvAttributeTransition = 1.0;
 }
 
 void EnvMgr::calc_() {}
@@ -294,7 +294,7 @@ void EnvMgr::updateTimeDivision() {
     mEnvTimeTransition = transition;
 }
 
-bool EnvMgr::isBloodMoonNight() const {
+bool EnvMgr::isBloodMoonDay() const {
     auto* wm = Manager::instance();
     const auto time = wm->getTimeMgr()->getTimeForSkyEnv();
 
@@ -316,12 +316,12 @@ float EnvMgr::getConcentrationBM() const {
 void EnvMgr::activateForcedBloodMoon() {
     if (Manager::instance()->isMainField())
         mForcedBloodMoonRequested = true;
-    mBloodMoonProhibited = false;
+    mForcedBloodMoonProhibited = false;
 }
 
-void EnvMgr::setBloodMoonProhibition(bool prohibited) {
+void EnvMgr::setForcedBloodMoonProhibition(bool prohibited) {
     if (!mDeactivateForcedBloodMoon)
-        mBloodMoonProhibited = prohibited;
+        mForcedBloodMoonProhibited = prohibited;
 }
 
 // FIXME: remove this once EnvMgr::isLoadingScreenOpened is implemented
@@ -344,7 +344,7 @@ void EnvMgr::updateForcedBloodMoon() {
 
     case 1:
         // Update the forced blood moon timer
-        if (evt::Manager::instance()->hasActiveEvent() || mBloodMoonProhibited) {
+        if (evt::Manager::instance()->hasActiveEvent() || mForcedBloodMoonProhibited) {
             mForcedBloodMoonTimer -= VFR::instance()->getDeltaFrame();
             if (mForcedBloodMoonTimer <= 0.0f) {
                 mForcedBloodMoonTimer = 0.0f;
@@ -363,7 +363,7 @@ void EnvMgr::updateForcedBloodMoon() {
 
     case 2:
         // Wait for the blood moon cutscene to be triggered externally
-        if (mBloodMoonProhibited && !mDeactivateForcedBloodMoon) {
+        if (mForcedBloodMoonProhibited && !mDeactivateForcedBloodMoon) {
             mForcedBloodMoonStatus = 4;
             mForcedBloodMoonReady = false;
             break;
@@ -388,7 +388,7 @@ void EnvMgr::updateForcedBloodMoon() {
 
     case 4:
         // [Alternative state 2] Wait for blood moons to be allowed again
-        if (mBloodMoonProhibited && !mDeactivateForcedBloodMoon) {
+        if (mForcedBloodMoonProhibited && !mDeactivateForcedBloodMoon) {
             mForcedBloodMoonTimer -= VFR::instance()->getDeltaFrame();
             if (mForcedBloodMoonTimer <= 0.0f) {
                 mForcedBloodMoonTimer = 0.0f;
@@ -408,32 +408,32 @@ void EnvMgr::updateForcedBloodMoon() {
 
     if (mForcedBloodMoonStatus == 1) {
         const float progress = mForcedBloodMoonTimer / BloodMoonTimerDuration;
-        if (mBloodMoonStartState != 2) {
-            mBloodMoonEndState = mBloodMoonStartState;
-            mBloodMoonStartState = 2;
+        if (mEnvAttributeState != 2) {
+            mPrevEnvAttributeState = mEnvAttributeState;
+            mEnvAttributeState = 2;
         }
-        mBloodMoonProgress = progress;
+        mEnvAttributeTransition = progress;
     } else if (mForcedBloodMoonStatus >= 2) {
         const float progress = mForcedBloodMoonTimer / -BloodMoonTimerDuration + 1.0f;
-        if (mBloodMoonEndState != 2) {
-            mBloodMoonStartState = mBloodMoonEndState;
-            mBloodMoonEndState = 2;
+        if (mPrevEnvAttributeState != 2) {
+            mEnvAttributeState = mPrevEnvAttributeState;
+            mPrevEnvAttributeState = 2;
         }
-        mBloodMoonProgress = progress;
+        mEnvAttributeTransition = progress;
     }
 }
 
-void EnvMgr::updateBloodMoonFlags() {
+void EnvMgr::updateBloodMoonConcentration() {
     auto* wm = Manager::instance();
     const auto time = wm->getTimeMgr()->getTimeForSkyEnv();
     if (!wm->isMainField())
         return;
 
     bool bloody_night = false;
-    bloody_night |= time >= 21_h && isBloodMoonNight();
+    bloody_night |= time >= 21_h && isBloodMoonDay();
     bloody_night |= wm->getTimeMgr()->wasBloodyDay() && time < 1_h;
     bloody_night |= wm->getTimeMgr()->isBloodMoonForced();
-    bloody_night &= !wm->getTimeMgr()->isInRelicBattle();
+    bloody_night &= !wm->getTimeMgr()->isInRelicBattleOrYigaClanHideout();
 
     float concentration = 0.0;
     if (bloody_night) {
@@ -551,10 +551,10 @@ void EnvMgr::setFogDirect(bool fog_near_use, bool fog_instant_sw, bool fog_far_u
 }
 
 float EnvMgr::getBloodMoonProgress() const {
-    if (mBloodMoonStartState == 2)
-        return mBloodMoonProgress;
-    if (mBloodMoonEndState == 2)
-        return 1.0f - mBloodMoonProgress;
+    if (mEnvAttributeState == 2)
+        return mEnvAttributeTransition;
+    if (mPrevEnvAttributeState == 2)
+        return 1.0f - mEnvAttributeTransition;
     return 0.0f;
 }
 

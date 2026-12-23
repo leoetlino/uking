@@ -20,7 +20,6 @@ public:
     void rerollClimateWindPowers();
 
     static bool isExposureZero();
-    void loadInfo();
     WeatherType rollNewWeather(Climate climate);
     bool saveClimateWeathersToGameData();
 

@@ -37,7 +37,7 @@ void TimeMgr::init_(sead::Heap* heap) {
     mBloodyEndReserveTimer = 0;
 }
 
-void TimeMgr::resetForStageUnload() {
+void TimeMgr::resetAfterGameDataReload() {
     mNewTime = -1.0;
     mNeedToHandleNewDay = false;
     mWasBloodyDay = false;
@@ -167,7 +167,7 @@ bool TimeMgr::isBloodMoonProhibitionFlagSet() const {
     return value;
 }
 
-bool TimeMgr::isInRelicBattle() const {
+bool TimeMgr::isInRelicBattleOrYigaClanHideout() const {
     auto* wm = Manager::instance();
     bool in_battle = false;
 
@@ -206,8 +206,8 @@ void TimeMgr::handleNewDay(HandleNewDayMode mode) {
 
     ++mNumberOfDays;
 
-    if (mode == HandleNewDayMode::Normal && wm->getEnvMgr()->isBloodMoonNight()) {
-        if (isBloodMoonProhibited() || isInRelicBattle()) {
+    if (mode == HandleNewDayMode::Normal && wm->getEnvMgr()->isBloodMoonDay()) {
+        if (isBloodMoonProhibited() || isInRelicBattleOrYigaClanHideout()) {
             mBloodMoonTimer = 8_days;
         } else {
             callBloodMoonDemo();
@@ -270,7 +270,7 @@ void TimeMgr::calc_() {
         (mTimeUpdateMode == TimeUpdateMode::Forced || mTimeUpdateMode == TimeUpdateMode::Normal)) {
         mTime = mNewTime;
         mNewTime = -1.0;
-        wm->getSkyMgr()->onTimeUpdate();
+        wm->getSkyMgr()->onTimeSet();
     }
 
     if (mNeedToHandleNewDay) {
@@ -745,7 +745,7 @@ bool TimeMgr::willBloodMoonHappenTonight() const {
     return Manager::instance()->getTimeMgr()->getHour() >= 4 && isBloodyDay();
 }
 
-float TimeMgr::getTemperatureMultiplier() const {
+float TimeMgr::getNightRatio() const {
     const auto time = Manager::instance()->getTimeMgr()->getTime();
 
     if (time > 4_h && time < 9_h)

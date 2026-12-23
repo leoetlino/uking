@@ -62,8 +62,8 @@ bool isValidTemp(float temp) {
 
 SEAD_SINGLETON_DISPOSER_IMPL(Manager)
 
-WeatherType Manager::getWeatherType() const {
-    return mWeatherType;
+WeatherType Manager::getWeatherTypeOverride() const {
+    return mWeatherTypeOverride;
 }
 
 void Manager::setWeatherType(u32 weather_type, bool x, bool y, bool for_demo) {
@@ -74,10 +74,10 @@ void Manager::setWeatherType(u32 weather_type, bool x, bool y, bool for_demo) {
     if (mWeatherSetForDemo && !for_demo)
         return;
 
-    if (mWeatherTypeTimer != 0 && y && mWeatherType > WeatherType(weather_type))
+    if (mWeatherTypeTimer != 0 && y && mWeatherTypeOverride > WeatherType(weather_type))
         return;
 
-    mWeatherType = WeatherType(weather_type);
+    mWeatherTypeOverride = WeatherType(weather_type);
     mWeatherTypeTimer = 4;
     _7d5 = x;
     mWeatherSetForDemo = for_demo;
@@ -382,9 +382,9 @@ void Manager::init(sead::Heap* heap) {
     mWorldInfoLoadStatus = WorldInfoLoadStatus::NotLoaded;
 }
 
-void Manager::resetForStageUnload() {
-    getTimeMgr()->resetForStageUnload();
-    getEnvMgr()->resetForStageUnload();
+void Manager::resetAfterGameDataReload() {
+    getTimeMgr()->resetAfterGameDataReload();
+    getEnvMgr()->resetForcedBloodMoonState();
 }
 
 void Manager::loadWorldInfoRes() {
@@ -630,7 +630,7 @@ void Manager::onStageInit(game::StageType stage_type, bool is_demo, bool is_main
     mWorldInfoLoadStatus = WorldInfoLoadStatus::Loaded;
     mManualWindSpeed = 5.0f;
     mEnableAutoWind = true;
-    mWeatherType = WeatherType::Invalid;
+    mWeatherTypeOverride = WeatherType::Invalid;
     mTempDirectDayExtra = PlaceholderTemp;
 #ifdef MATCHING_HACK_NX_CLANG
     auto s = mMgrs.size();
@@ -673,7 +673,7 @@ void Manager::onStageInit(game::StageType stage_type, bool is_demo, bool is_main
     mIgnitedRadius = -1.0f;
     mIgnitedCenter = {0, 0, 0};
     updateRemainsType();
-    updateGraphicsMap(mStageType);
+    updateRenderMode(mStageType);
     _720 = 0;
     _7b8 = 0;
     mFocusDist = 100.0f;

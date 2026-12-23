@@ -69,12 +69,12 @@ public:
     JobType getType() const override { return JobType::Time; }
 
     void reset();
-    void resetForStageUnload();
+    void resetAfterGameDataReload();
 
     void callBloodMoonDemo();
     bool isBloodMoonProhibited() const;
     bool isBloodMoonProhibitionFlagSet() const;
-    bool isInRelicBattle() const;
+    bool isInRelicBattleOrYigaClanHideout() const;
 
     void resetBloodMoonTimer();
     void setTimeWithoutDayChecks(float time);
@@ -87,7 +87,7 @@ public:
     int getMinute() const;
     MoonType getMoonType() const;
     bool willBloodMoonHappenTonight() const;
-    float getTemperatureMultiplier() const;
+    float getNightRatio() const;
     bool isTimeFlowingNormally() const;
 
     int getTimeDivision() const { return mTimeDivision; }

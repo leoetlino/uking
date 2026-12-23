@@ -20,12 +20,12 @@ public:
 
     static void setScheduled(bool enable);
     void initSchedule();
-    static bool isScheduledTime();
+    static bool isOutsideShootingStarHours();
 
     bool tryGetStarPosition(sead::Vector3f* out) const;
     static void setStarPosition(f32 x, f32 y, f32 z);
     static void spawnShootingStar();
-    void spawnStar();
+    void respawnFallenStar();
 
     static bool checkCamera();
     bool isStarPositionValid();
