@@ -274,8 +274,8 @@ public:
     Personal::SexAge getSexAge() const { return Personal::SexAge(*personal.sex_age); }
     Personal::Age getAge() const;
     void setKorokValues(const Korok& info);
-    int sub_7100F4BE94() const;
-    int sub_7100F4BF0C() const;
+    int getBodyCorrectSexAgeIndex() const;
+    int getFaceSexAgeIndex() const;
 
 private:
     void reset();
