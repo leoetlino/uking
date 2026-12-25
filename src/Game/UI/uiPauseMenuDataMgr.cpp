@@ -237,7 +237,7 @@ PauseMenuDataMgr::PauseMenuDataMgr() {
         mTabs[i] = nullptr;
         mTabsType[i] = PouchItemType::Invalid;
     }
-    for (auto& x : mGrabbedItems)
+    for (auto& x : mHeldItems)
         x = {};
     resetEquippedItemArray();
 }
@@ -299,7 +299,7 @@ void PauseMenuDataMgr::initForNewSave() {
     _444fc = {};
     resetItemAndPointers();
     mIsPouchForQuest = false;
-    for (auto& x : mGrabbedItems)
+    for (auto& x : mHeldItems)
         x = {};
     _44504 = {};
     _44508 = {};
@@ -327,7 +327,7 @@ void PauseMenuDataMgr::initForNewSave() {
 void PauseMenuDataMgr::loadFromGameData() {
     doLoadFromGameData();
 
-    for (auto& x : mGrabbedItems)
+    for (auto& x : mHeldItems)
         x = {};
     resetItemAndPointers();
     _444fc = 0;
@@ -1148,7 +1148,7 @@ void PauseMenuDataMgr::saveToGameData(const sead::OffsetList<PouchItem>& list) c
 
         sead::FixedSafeString<64> name{item->getName()};
         s32 value = item->getValue();
-        for (const auto& entry : mGrabbedItems) {
+        for (const auto& entry : mHeldItems) {
             if (entry.item == item) {
                 value +=
                     ksys::act::InfoData::instance()->hasTag(name.cstr(), ksys::act::tags::CanStack);
@@ -1584,10 +1584,10 @@ PouchItem* PauseMenuDataMgr::getMasterSword() const {
     return nullptr;
 }
 
-void PauseMenuDataMgr::removeGrabbedItems() {
+void PauseMenuDataMgr::removeHeldItems() {
     const auto lock = sead::makeScopedLock(mCritSection);
-    for (s32 i = 0, n = mGrabbedItems.size(); i < n; ++i) {
-        auto& entry = mGrabbedItems[i];
+    for (s32 i = 0, n = mHeldItems.size(); i < n; ++i) {
+        auto& entry = mHeldItems[i];
         auto* item = entry.item;
         if (item && item->getValue() == 0 && !entry._9)
             destroyAndRecycleItem(mItemLists, item);
@@ -1601,7 +1601,7 @@ void PauseMenuDataMgr::removeGrabbedItems() {
     saveToGameData(items);
 }
 
-bool PauseMenuDataMgr::removeGrabbedItem(ksys::frm::BaseProcLink* link) {
+bool PauseMenuDataMgr::removeHeldItem(ksys::frm::BaseProcLink* link) {
     bool found = false;
     if (link && link->hasProc()) {
         ksys::act::ActorLinkConstDataAccess accessor;
@@ -1610,12 +1610,12 @@ bool PauseMenuDataMgr::removeGrabbedItem(ksys::frm::BaseProcLink* link) {
         auto& cs = mCritSection;
         const auto& items = getItems();
 
-        for (s32 i = 0; i < NumGrabbableItems; ++i) {
-            auto& entry = mGrabbedItems[i];
+        for (s32 i = 0; i < NumHoldableItems; ++i) {
+            auto& entry = mHeldItems[i];
             if (found) {
-                mGrabbedItems[i - 1].item = entry.item;
-                mGrabbedItems[i - 1]._8 = entry._8;
-                mGrabbedItems[i - 1]._9 = entry._9;
+                mHeldItems[i - 1].item = entry.item;
+                mHeldItems[i - 1]._8 = entry._8;
+                mHeldItems[i - 1]._9 = entry._9;
                 continue;
             }
 
@@ -1635,7 +1635,7 @@ bool PauseMenuDataMgr::removeGrabbedItem(ksys::frm::BaseProcLink* link) {
             found = true;
             entry = {};
         }
-        mGrabbedItems[4] = {};
+        mHeldItems[4] = {};
     }
     return found;
 }
@@ -2058,7 +2058,7 @@ void PauseMenuDataMgr::initPouchForQuest() {
 void PauseMenuDataMgr::restorePouchForQuest() {
     mIsPouchForQuest = false;
     doLoadFromGameData();
-    for (auto& entry : mGrabbedItems)
+    for (auto& entry : mHeldItems)
         entry = {};
     resetItemAndPointers();
     createPlayerEquipment();
@@ -2567,21 +2567,21 @@ int PauseMenuDataMgr::countAlreadyDyedArmor() const {
     return count;
 }
 
-int PauseMenuDataMgr::getNextGrabbedItemIndex() const {
-    for (int i = 0; i < mGrabbedItems.size(); ++i) {
-        if (mGrabbedItems[i].item == nullptr)
+int PauseMenuDataMgr::getNextHeldItemIndex() const {
+    for (int i = 0; i < mHeldItems.size(); ++i) {
+        if (mHeldItems[i].item == nullptr)
             return i;
     }
-    return mGrabbedItems.size();
+    return mHeldItems.size();
 }
 
-bool PauseMenuDataMgr::canGrabAnotherItem() const {
-    return std::any_of(mGrabbedItems.begin(), mGrabbedItems.end(),
+bool PauseMenuDataMgr::canHoldAnotherItem() const {
+    return std::any_of(mHeldItems.begin(), mHeldItems.end(),
                        [](const auto& entry) { return entry.item == nullptr; });
 }
 
-bool PauseMenuDataMgr::isNothingBeingGrabbed() const {
-    return std::all_of(mGrabbedItems.begin(), mGrabbedItems.end(),
+bool PauseMenuDataMgr::isNothingBeingHeld() const {
+    return std::all_of(mHeldItems.begin(), mHeldItems.end(),
                        [](const auto& entry) { return entry.item == nullptr; });
 }
 
@@ -3039,7 +3039,7 @@ bool PauseMenuDataMgr::useItemFromRecipeAndSave(void* unk, int multiplier, Pouch
     return true;
 }
 
-void PauseMenuDataMgr::grabbedItemStuff(PouchItem* item) {
+void PauseMenuDataMgr::holdItem(PouchItem* item) {
     auto lock = sead::makeScopedLock(mCritSection);
 
     for (auto& cur : getItems()) {
@@ -3051,7 +3051,7 @@ void PauseMenuDataMgr::grabbedItemStuff(PouchItem* item) {
                 item->mValue = 0;
             }
 
-            for (auto& info : mGrabbedItems) {
+            for (auto& info : mHeldItems) {
                 if (info.item) {
                     if (info.item == item) {
                         info._9 = true;
