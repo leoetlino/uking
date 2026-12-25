@@ -104,12 +104,12 @@ void E3Mgr::setDemoMode(s32 demoMode) {
     mDemoMode = demoMode;
 }
 
-void E3Mgr::setTimerMaybe(s32 a2) {
-    _2C = a2;
+void E3Mgr::setPlayTime(s32 play_time) {
+    mPlayTime = play_time;
 }
 
-s32 E3Mgr::get2C() const {
-    return _2C;
+s32 E3Mgr::getPlayTime() const {
+    return mPlayTime;
 }
 
 void E3Mgr::loadBuildTimeStubbed() {

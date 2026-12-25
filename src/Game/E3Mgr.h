@@ -39,10 +39,10 @@ public:
     void setDemoStage(s32 demoStage);
     void setDemoMode(s32 demoMode);
 
-    void setTimerMaybe(s32 a2);
+    void setPlayTime(s32 play_time);
     s32 resIsReady();
 
-    s32 get2C() const;
+    s32 getPlayTime() const;
     s32 getDemoStage() const;
 
     bool is28One() const;
@@ -59,7 +59,7 @@ private:
     bool mForceDemoMode = false;
     u32 mDemoMode = 0;
     u32 _28 = 0;
-    s32 _2C = 1200;
+    s32 mPlayTime = 1200;
     s32 _30 = -2;
     sead::TickTime mTick1;
     sead::TickTime mTick2;
