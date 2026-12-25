@@ -97,7 +97,7 @@ bool ActorParam::isSignalSet() const {
 int ActorParam::updateResource(const char* data, char* data1, char* data2) {
     for (int i = 0; i < mRes.mArray.size(); ++i) {
         if (mRes.mArray[i] && mRes.mArray[i]->getPath().include(data)) {
-            if (mRes.mArray[i]->ParamIO_m0(data1))
+            if (mRes.mArray[i]->shouldSkipParamUpdate(data1))
                 return 1;
             if (mRes.mArray[i]->applyResourceUpdate(data1, data2))
                 return 0;
@@ -107,7 +107,7 @@ int ActorParam::updateResource(const char* data, char* data1, char* data2) {
     for (int i = 0; i < mRes.mASList->getASDefines().size(); ++i) {
         if (mRes.mASList->getASDefines()[i].as &&
             mRes.mASList->getASDefines()[i].as->getPath().include(data)) {
-            if (mRes.mASList->getASDefines()[i].as->ParamIO_m0(data1))
+            if (mRes.mASList->getASDefines()[i].as->shouldSkipParamUpdate(data1))
                 return 1;
             if (mRes.mASList->getASDefines()[i].as->applyResourceUpdate(data1, data2))
                 return 0;
@@ -118,7 +118,7 @@ int ActorParam::updateResource(const char* data, char* data1, char* data2) {
     for (int i = 0; i < atcllist->getClients().size(); ++i) {
         auto* client = atcllist->getClients()[i].client;
         if (client->getPath().include(data)) {
-            if (client->ParamIO_m0(data1))
+            if (client->shouldSkipParamUpdate(data1))
                 return 1;
             if (client->applyResourceUpdate(data1, data2))
                 return 0;
@@ -129,7 +129,7 @@ int ActorParam::updateResource(const char* data, char* data1, char* data2) {
     for (int i = 0; i < rgconfiglist->getImpulseParams().size(); ++i) {
         auto* config = rgconfiglist->getImpulseParams()[i].config;
         if (config->getPath().include(data)) {
-            if (config->ParamIO_m0(data1))
+            if (config->shouldSkipParamUpdate(data1))
                 return 1;
             if (config->applyResourceUpdate(data1, data2))
                 return 0;
