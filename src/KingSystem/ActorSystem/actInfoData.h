@@ -70,9 +70,9 @@ public:
     KSYS_CHECK_SIZE_NX150(HomeAreas, 0x18);
 
     struct InvalidLifeConditions {
-        s32 num_times;
+        s32 num_times{};
         sead::SafeArray<sead::SafeString, 16> times;
-        s32 num_weathers;
+        s32 num_weathers{};
         sead::SafeArray<sead::SafeString, 16> weathers;
 
         bool containsCurrentTimeOrWeather(const sead::Vector3f& pos) const;
@@ -130,7 +130,6 @@ public:
     u32 getModelFlags(const char* actor) const;
     bool getVariationMatAnim(const char* actor, const char** anim, f32* frame) const;
     bool getActorIterByIndex(al::ByamlIter* iter, const char** name, s32 idx) const;
-    bool sub_7100D30DF8(InvalidLifeConditions& info, const sead::Vector3f& vec);
 
     const char* getString(const char* actor, const char* key,
                           const sead::SafeString& default_ = sead::SafeString::cEmptyString,

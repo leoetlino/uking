@@ -403,7 +403,6 @@ void PreActor::setRevivalFlagValue(bool value) {
     gdt::Manager::instance()->setBoolNoCheck(value, mRevivalGameDataFlagHash);
 }
 
-// NON_MATCHING
 bool PreActor::x_18() const {
     act::InfoData::InvalidLifeConditions info;
     const char* s;
@@ -418,8 +417,8 @@ bool PreActor::x_18() const {
         s = getUnitConfigNameFromByaml();
     id->getInvalidLifeConditions(s, info);
 
-    sead::Vector3f temp = mTranslate;
-    return !id->sub_7100D30DF8(info, temp);
+    const sead::Vector3f pos{mTranslate.x, mTranslate.y, mTranslate.z};
+    return !info.containsCurrentTimeOrWeather(pos);
 }
 
 bool PreActor::addLinkToSelf(PreActor* src, PreActorLink* link, sead::Heap* heap) {
