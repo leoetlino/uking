@@ -82,7 +82,7 @@ bool CookPotRoot::handleMessage_(const ksys::Message& message) {
                             }
                         }
                         if (true /* TODO: callCookingDemo */) {
-                            ui::PauseMenuDataMgr::instance()->removeGrabbedItems();
+                            ui::PauseMenuDataMgr::instance()->removeHeldItems();
                             cooking_mgr->setCookItem(mCookItem);
                             mHasFinishedCookItem = true;
                             return true;

@@ -58,7 +58,7 @@ constexpr int ItemStackSizeMax = 999;
 // Going beyond this limit will glitch the menu.
 constexpr int NumTabMax = 50;
 
-constexpr int NumGrabbableItems = 5;
+constexpr int NumHoldableItems = 5;
 
 enum class PouchItemType {
     Sword = 0,
@@ -311,8 +311,8 @@ public:
     bool hasItem(const sead::SafeString& name) const;
     PouchItem* getMasterSword() const;
 
-    void removeGrabbedItems();
-    bool removeGrabbedItem(ksys::frm::BaseProcLink* link);
+    void removeHeldItems();
+    bool removeHeldItem(ksys::frm::BaseProcLink* link);
 
     bool getEquippedArrowType(sead::BufferedSafeString* name, int* count) const;
     int getArrowCount(const sead::SafeString& name) const;
@@ -358,9 +358,9 @@ public:
     int countArmorDye() const;
     int countAlreadyDyedArmor() const;
 
-    int getNextGrabbedItemIndex() const;
-    bool canGrabAnotherItem() const;
-    bool isNothingBeingGrabbed() const;
+    int getNextHeldItemIndex() const;
+    bool canHoldAnotherItem() const;
+    bool isNothingBeingHeld() const;
 
     bool isHeroSoulEnabled(const sead::SafeString& name) const;
     bool hasRitoSoulPlus() const;
@@ -395,16 +395,16 @@ public:
     // FIXME: types
     bool useItemFromRecipeAndSave(void* unk, int multiplier, PouchItem* item);
 
-    void grabbedItemStuff(PouchItem* item);
+    void holdItem(PouchItem* item);
 
 private:
     // TODO: rename
-    struct GrabbedItemInfo {
+    struct HeldItemInfo {
         PouchItem* item{};
         bool _8{};
         bool _9{};
     };
-    KSYS_CHECK_SIZE_NX150(GrabbedItemInfo, 0x10);
+    KSYS_CHECK_SIZE_NX150(HeldItemInfo, 0x10);
 
     struct Lists {
         Lists() {
@@ -519,7 +519,7 @@ private:
     s32 mLastAddedItemTab = -1;
     s32 mLastAddedItemSlot = -1;
     s32 mNumTabs = 0;
-    sead::SafeArray<GrabbedItemInfo, NumGrabbableItems> mGrabbedItems;
+    sead::SafeArray<HeldItemInfo, NumHoldableItems> mHeldItems;
     PouchItem* mItem_444f0{};
     s32 _444f8 = -1;
     s32 _444fc{};
