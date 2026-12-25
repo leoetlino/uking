@@ -285,7 +285,7 @@ void UMii::setKorokValues(const UMii::Korok& info) {
     korok.right_plant = *info.right_plant;
 }
 
-int UMii::sub_7100F4BE94() const {
+int UMii::getBodyCorrectSexAgeIndex() const {
     const auto age = getAge();
 
     if (age == Personal::Age_Child)
@@ -307,7 +307,7 @@ int UMii::sub_7100F4BE94() const {
     return isFemale() + 1;
 }
 
-int UMii::sub_7100F4BF0C() const {
+int UMii::getFaceSexAgeIndex() const {
     switch (getSexAge()) {
     case Personal::SexAge_Boy:
         return 0;
