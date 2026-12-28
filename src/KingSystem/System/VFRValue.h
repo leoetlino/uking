@@ -10,6 +10,11 @@ struct VFRValue {
     VFRValue();
     explicit VFRValue(const f32& value);
 
+    void reset(f32 new_value) {
+        value = new_value;
+        prev_value = new_value;
+    }
+
     void updateStats();
     void operator+=(const f32& rhs);
     void operator*=(f32 scalar);
